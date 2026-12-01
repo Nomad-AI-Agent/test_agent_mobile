@@ -1,7 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
-import 'package:test_agent_mobile/features/onboarding/presentation/widgets/logo_and_name.dart';
+import 'package:test_agent_mobile/core/widgets/logo_and_name.dart';
 
 /// Brand mark on the left, "Skip" on the right (faded out when hidden).
 class OnboardingTopBar extends StatelessWidget {
