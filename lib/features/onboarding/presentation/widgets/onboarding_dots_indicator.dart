@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class OnboardingDotsIndicator extends StatelessWidget {
   final int count;
@@ -25,8 +25,8 @@ class OnboardingDotsIndicator extends StatelessWidget {
           height: 6.h,
           decoration: BoxDecoration(
             color: isActive
-                ? AppColorsLight.primary
-                : AppColorsLight.outlineVariant,
+                ? context.colors.primary
+                : context.colors.outlineVariant,
             borderRadius: BorderRadius.circular(99.r),
           ),
         );

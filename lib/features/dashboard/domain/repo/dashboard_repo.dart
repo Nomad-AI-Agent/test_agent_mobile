@@ -2,5 +2,4 @@ import 'package:test_agent_mobile/features/dashboard/domain/entity/dashboard_res
 
 abstract class DashboardRepo {
   Future<DashboardResult> getDashboardStatus();
-  
 }

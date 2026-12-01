@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/features/projects/data/helper/app_inout_decoration.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class LabeledFormField extends StatelessWidget {
   final String label;
@@ -31,23 +31,23 @@ class LabeledFormField extends StatelessWidget {
           style: TextStyle(
             fontSize: 13.sp,
             fontWeight: FontWeight.w500,
-            color: Colors.grey.shade700,
+            color: context.colors.textSecondary,
           ),
         ),
         SizedBox(height: 6.h),
         TextFormField(
-          cursorColor: AppColorsDark.surface,
+          cursorColor: context.colors.primary,
           controller: controller,
           maxLines: maxLines,
-          style: TextStyle(fontSize: 14.sp),
-          decoration: buildFormFieldDecoration(hint),
+          style: TextStyle(fontSize: 14.sp, color: context.colors.onSurface),
+          decoration: buildFormFieldDecoration(context, hint),
           validator: validator,
         ),
         if (helperText != null) ...[
           SizedBox(height: 6.h),
           Text(
             helperText!,
-            style: TextStyle(fontSize: 12.sp, color: Colors.grey.shade400),
+            style: TextStyle(fontSize: 12.sp, color: context.colors.textMuted),
           ),
         ],
       ],

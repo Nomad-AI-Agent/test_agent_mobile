@@ -23,5 +23,4 @@ class AuthDataSourceImpl implements AuthDataSource {
   Future<void> register(RegisterRequestModel body) async {
     await apiService.register(body.toJson());
   }
-
 }

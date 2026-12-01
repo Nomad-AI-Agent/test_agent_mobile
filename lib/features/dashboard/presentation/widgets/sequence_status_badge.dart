@@ -1,32 +1,32 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/features/dashboard/domain/entity/sequence_item.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class SequenceStatusBadge extends StatelessWidget {
   final SequenceStatus status;
 
   const SequenceStatusBadge({super.key, required this.status});
 
-  Color _textColor(SequenceStatus status) {
+  Color _textColor(BuildContext context, SequenceStatus status) {
     switch (status) {
       case SequenceStatus.pass:
-        return AppColorsLight.pass;
+        return context.colors.pass;
       case SequenceStatus.fail:
-        return AppColorsLight.fail;
+        return context.colors.fail;
       case SequenceStatus.canceled:
-        return AppColorsLight.warn;
+        return context.colors.warn;
     }
   }
 
-  Color _bgColor(SequenceStatus status) {
+  Color _bgColor(BuildContext context, SequenceStatus status) {
     switch (status) {
       case SequenceStatus.pass:
-        return AppColorsLight.passDim;
+        return context.colors.passDim;
       case SequenceStatus.fail:
-        return AppColorsLight.failDim;
+        return context.colors.failDim;
       case SequenceStatus.canceled:
-        return AppColorsLight.warnDim;
+        return context.colors.warnDim;
     }
   }
 
@@ -46,7 +46,7 @@ class SequenceStatusBadge extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
       decoration: BoxDecoration(
-        color: _bgColor(status),
+        color: _bgColor(context, status),
         borderRadius: BorderRadius.circular(99.r),
       ),
       child: Text(
@@ -55,7 +55,7 @@ class SequenceStatusBadge extends StatelessWidget {
           fontSize: 11.sp,
           fontWeight: FontWeight.w700,
           letterSpacing: 0.5,
-          color: _textColor(status),
+          color: _textColor(context, status),
         ),
       ),
     );

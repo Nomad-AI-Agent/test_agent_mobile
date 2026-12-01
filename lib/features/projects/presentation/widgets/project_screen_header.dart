@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:test_agent_mobile/core/network/connectivity_provider.dart';
 import 'package:test_agent_mobile/core/widgets/connectivity_indicator.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class ProjectsScreenHeader extends ConsumerWidget {
   const ProjectsScreenHeader({super.key});
@@ -24,6 +25,7 @@ class ProjectsScreenHeader extends ConsumerWidget {
                   fontWeight: FontWeight.w600,
                   fontFamily: "Newsreader",
                   fontSize: 24.sp,
+                  color: context.colors.onSurface,
                 ),
               ),
             ),
@@ -35,7 +37,7 @@ class ProjectsScreenHeader extends ConsumerWidget {
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.w400,
-            color: Colors.grey,
+            color: context.colors.textSecondary,
           ),
         ),
       ],

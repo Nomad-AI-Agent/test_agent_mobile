@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class SheetActionButtons extends StatelessWidget {
   final bool isLoading;
@@ -25,14 +25,20 @@ class SheetActionButtons extends StatelessWidget {
             onPressed: isLoading ? null : onCancel,
             style: OutlinedButton.styleFrom(
               padding: EdgeInsets.symmetric(vertical: 14.h),
-              side: BorderSide(color: Colors.grey.shade300),
+              side: BorderSide(
+                color: context.colors.outlineVariant,
+                width: 1.5,
+              ),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10.r),
               ),
             ),
             child: Text(
               "Cancel",
-              style: TextStyle(fontSize: 15.sp, color: Colors.grey.shade700),
+              style: TextStyle(
+                fontSize: 15.sp,
+                color: context.colors.textSecondary,
+              ),
             ),
           ),
         ),
@@ -42,7 +48,7 @@ class SheetActionButtons extends StatelessWidget {
           child: ElevatedButton(
             onPressed: isLoading ? null : onSubmit,
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColorsDark.surface,
+              backgroundColor: context.colors.primary,
               padding: EdgeInsets.symmetric(vertical: 14.h),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10.r),
@@ -52,16 +58,16 @@ class SheetActionButtons extends StatelessWidget {
                 ? SizedBox(
                     width: 18.w,
                     height: 18.h,
-                    child: const CircularProgressIndicator(
+                    child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Colors.white,
+                      color: context.colors.surface,
                     ),
                   )
                 : Text(
                     submitLabel,
                     style: TextStyle(
                       fontSize: 15.sp,
-                      color: Colors.white,
+                      color: context.colors.surface,
                       fontWeight: FontWeight.w600,
                     ),
                   ),

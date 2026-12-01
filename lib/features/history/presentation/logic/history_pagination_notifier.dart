@@ -20,5 +20,5 @@ class HistoryPaginationNotifier extends Notifier<int> {
 
 final historyPaginationProvider =
     NotifierProvider<HistoryPaginationNotifier, int>(
-  HistoryPaginationNotifier.new,
-);
+      HistoryPaginationNotifier.new,
+    );

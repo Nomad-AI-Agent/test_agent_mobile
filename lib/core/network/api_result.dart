@@ -1,6 +1,5 @@
 import 'api_error_model.dart';
 
-
 sealed class ApiResult<T> {
   const ApiResult();
 

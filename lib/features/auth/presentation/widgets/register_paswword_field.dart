@@ -1,9 +1,9 @@
 // register_password_field.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/core/widgets/app_text_form_field.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/password_strength_indicator.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class RegisterPasswordField extends StatefulWidget {
   const RegisterPasswordField({super.key, required this.controller});
@@ -57,15 +57,15 @@ class _RegisterPasswordFieldState extends State<RegisterPasswordField> {
           obscureText: obscurePassword,
           hintText: "Password",
           borderRadius: 12,
-          enabledBorderColor: AppColorsLight.outlineVariant,
-          focusedBorderColor: AppColorsLight.onSurface,
-          backgroundColor: AppColorsLight.surfaceContainerLow,
+          enabledBorderColor: context.colors.outlineVariant,
+          focusedBorderColor: context.colors.onSurface,
+          backgroundColor: context.colors.surfaceContainerLow,
           suffixIcon: IconButton(
             icon: Icon(
               obscurePassword
                   ? Icons.visibility_off_outlined
                   : Icons.visibility_outlined,
-              color: AppColorsLight.textMuted,
+              color: context.colors.textMuted,
             ),
             onPressed: () => setState(() => obscurePassword = !obscurePassword),
           ),

@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class PaginationControls extends StatelessWidget {
-  final int currentPage; 
+  final int currentPage;
   final int totalPages;
   final ValueChanged<int> onPageChanged;
 
@@ -94,13 +94,13 @@ class _PageButton extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: isActive
-              ? AppColorsLight.primary
-              : AppColorsLight.surfaceContainerLowest,
+              ? context.colors.primary
+              : context.colors.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(8.r),
           border: Border.all(
             color: isActive
-                ? AppColorsLight.primary
-                : AppColorsLight.outlineVariant,
+                ? context.colors.primary
+                : context.colors.outlineVariant,
           ),
         ),
         child: Text(
@@ -109,8 +109,8 @@ class _PageButton extends StatelessWidget {
             fontSize: 14.sp,
             fontWeight: FontWeight.w600,
             color: isActive
-                ? AppColorsLight.surface
-                : AppColorsLight.textSecondary,
+                ? context.colors.surface
+                : context.colors.textSecondary,
           ),
         ),
       ),
@@ -141,16 +141,16 @@ class _NavButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(8.r),
           border: Border.all(
             color: enabled
-                ? AppColorsLight.outlineVariant
-                : AppColorsLight.surfaceContainerHighest,
+                ? context.colors.outlineVariant
+                : context.colors.surfaceContainerHighest,
           ),
         ),
         child: Icon(
           icon,
           size: 18.sp,
           color: enabled
-              ? AppColorsLight.textSecondary
-              : AppColorsLight.textMuted,
+              ? context.colors.textSecondary
+              : context.colors.textMuted,
         ),
       ),
     );

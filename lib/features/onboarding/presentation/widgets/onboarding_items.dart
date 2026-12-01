@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/features/onboarding/data/onboarding_page_model.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class OnboardingItems extends StatelessWidget {
   final OnboardingPageModel data;
@@ -38,7 +38,7 @@ class OnboardingItems extends StatelessWidget {
             fontSize: 16.sp,
             fontWeight: FontWeight.w400,
             height: 1.5,
-            color: AppColorsDark.primaryFixed,
+            color: context.colors.textMuted,
           ),
           textAlign: TextAlign.center,
         ),

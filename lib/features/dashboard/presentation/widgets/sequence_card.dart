@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/features/dashboard/domain/entity/sequence_item.dart';
 import 'package:test_agent_mobile/features/dashboard/presentation/widgets/sequence_meta_row.dart';
 import 'package:test_agent_mobile/features/dashboard/presentation/widgets/sequence_status_badge.dart';
 import 'package:test_agent_mobile/features/dashboard/presentation/widgets/sequence_status_indicator.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class SequenceCard extends StatelessWidget {
   final SequenceItem sequence;
@@ -20,7 +20,7 @@ class SequenceCard extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10.r),
-          color: AppColorsLight.surfaceContainerLow,
+          color: context.colors.surfaceContainerLow,
         ),
         child: IntrinsicHeight(
           child: Row(
@@ -47,7 +47,7 @@ class SequenceCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight.w600,
-                                color: AppColorsLight.onSurface,
+                                color: context.colors.onSurface,
                               ),
                             ),
                             SizedBox(height: 6.h),

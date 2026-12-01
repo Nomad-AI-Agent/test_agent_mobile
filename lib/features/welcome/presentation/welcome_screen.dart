@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:test_agent_mobile/core/routing/routes.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
-import 'package:test_agent_mobile/core/utils/app_assets.dart';
 import 'package:test_agent_mobile/core/widgets/animation/staggered_fade_slide_mixin.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
@@ -33,7 +32,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   }
 
   void _onStartPressed() {
-   context.go(Routes.onboardingScreen);
+    context.go(Routes.onboardingScreen);
   }
 
   Widget _infoCard(IconData icon, String text) {
@@ -41,13 +40,13 @@ class _WelcomeScreenState extends State<WelcomeScreen>
       margin: EdgeInsets.only(bottom: 14.h),
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColorsLight.surface,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        boxShadow:const [
+        boxShadow: [
           BoxShadow(
-            color: Colors.black,
+            color: context.colors.shadow,
             blurRadius: 20,
-            offset:  Offset(0, 8),
+            offset: const Offset(0, 8),
           ),
         ],
       ),
@@ -57,10 +56,10 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           Container(
             padding: EdgeInsets.all(8.r),
             decoration: BoxDecoration(
-              color: AppColorsLight.surfaceContainerLow,
+              color: context.colors.surfaceContainerLow,
               borderRadius: BorderRadius.circular(10.r),
             ),
-            child: Icon(icon, size: 18.sp, color: AppColorsLight.onSurface),
+            child: Icon(icon, size: 18.sp, color: context.colors.onSurface),
           ),
           SizedBox(width: 14.w),
           Expanded(
@@ -69,7 +68,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w400,
-                color: AppColorsLight.textSecondary,
+                color: context.colors.textSecondary,
                 height: 1.5,
               ),
             ),
@@ -82,7 +81,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColorsLight.surface,
+      backgroundColor: context.colors.surface,
       body: SafeArea(
         child: Column(
           children: [
@@ -95,7 +94,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                   animatedItem(
                     index: _logoIndex,
                     child: Image.asset(
-                      Assets.assetsImagesLogoWhite,
+                      context.logoAsset,
                       fit: BoxFit.contain,
                       height: 120.h,
                     ),
@@ -110,7 +109,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                         fontFamily: 'Newsreader',
                         fontSize: 24.sp,
                         fontWeight: FontWeight.w500,
-                        color: AppColorsLight.onSurface,
+                        color: context.colors.onSurface,
                         letterSpacing: -0.015,
                       ),
                     ),
@@ -148,8 +147,8 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                   child: ElevatedButton(
                     onPressed: _onStartPressed,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColorsLight.primary,
-                      foregroundColor: AppColorsLight.surface,
+                      backgroundColor: context.colors.primary,
+                      foregroundColor: context.colors.surface,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12.r),

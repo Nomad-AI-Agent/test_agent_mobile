@@ -32,5 +32,5 @@ class LatestRunsNotifier extends AsyncNotifier<RunsResult> {
 
 final latestRunsProvider =
     AsyncNotifierProvider<LatestRunsNotifier, RunsResult>(
-  LatestRunsNotifier.new,
-);
+      LatestRunsNotifier.new,
+    );

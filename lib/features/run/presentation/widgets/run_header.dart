@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class RunHeader extends StatelessWidget {
   const RunHeader({super.key});
@@ -16,13 +16,16 @@ class RunHeader extends StatelessWidget {
             fontFamily: "Newsreader",
             fontSize: 26.sp,
             fontWeight: FontWeight.bold,
-            color: AppColorsLight.onSurface,
+            color: context.colors.onSurface,
           ),
         ),
         SizedBox(height: 6.h),
         Text(
           "Establish the parameters and starting point for your automated testing.",
-          style: TextStyle(fontSize: 14.sp, color: AppColorsLight.textSecondary),
+          style: TextStyle(
+            fontSize: 14.sp,
+            color: context.colors.textSecondary,
+          ),
         ),
       ],
     );

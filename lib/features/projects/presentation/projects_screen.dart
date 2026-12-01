@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/create_project_fab.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/project_screen_header.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/projects_list_view.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/projects_search_bar.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class ProjectsScreen extends StatelessWidget {
   const ProjectsScreen({super.key});
@@ -12,7 +12,7 @@ class ProjectsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColorsLight.surface,
+      backgroundColor: context.colors.surface,
       floatingActionButton: const CreateProjectFab(),
       body: SafeArea(
         child: Padding(

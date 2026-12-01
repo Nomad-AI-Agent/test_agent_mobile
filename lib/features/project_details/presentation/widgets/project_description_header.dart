@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class ProjectDescriptionHeader extends StatelessWidget {
   final String description;
@@ -12,7 +12,7 @@ class ProjectDescriptionHeader extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12.r),
-        color: AppColorsLight.surfaceContainerLow,
+        color: context.colors.surfaceContainerLow,
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
@@ -22,7 +22,7 @@ class ProjectDescriptionHeader extends StatelessWidget {
             Icon(
               Icons.description,
               size: 18.sp,
-              color: AppColorsLight.onSurface,
+              color: context.colors.onSurface,
             ),
             SizedBox(width: 8.w),
             Expanded(
@@ -34,7 +34,7 @@ class ProjectDescriptionHeader extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 15.sp,
                       fontWeight: FontWeight.w700,
-                      color: AppColorsLight.onSurface,
+                      color: context.colors.onSurface,
                     ),
                   ),
                   SizedBox(height: 4.h),
@@ -42,7 +42,7 @@ class ProjectDescriptionHeader extends StatelessWidget {
                     description,
                     style: TextStyle(
                       fontSize: 13.sp,
-                      color: AppColorsLight.textMuted,
+                      color: context.colors.textMuted,
                       height: 1.4,
                     ),
                   ),

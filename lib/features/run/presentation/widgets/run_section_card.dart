@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class RunSectionCard extends StatelessWidget {
   final String sectionLabel;
@@ -18,7 +18,7 @@ class RunSectionCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
       decoration: BoxDecoration(
-        color: AppColorsLight.surfaceContainerLow,
+        color: context.colors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Column(
@@ -27,7 +27,7 @@ class RunSectionCard extends StatelessWidget {
           Text(
             sectionLabel,
             style: TextStyle(
-              color: AppColorsLight.textSecondary,
+              color: context.colors.textSecondary,
               fontSize: 12.sp,
               fontWeight: FontWeight.w700,
               letterSpacing: 1.2,

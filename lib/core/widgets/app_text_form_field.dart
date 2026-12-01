@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class AppTextFormField extends StatelessWidget {
   final String? hintText;
@@ -32,7 +33,7 @@ class AppTextFormField extends StatelessWidget {
     this.validator,
     this.label,
     this.labelStyle,
-    this.keyboardType, 
+    this.keyboardType,
   });
 
   @override
@@ -42,11 +43,11 @@ class AppTextFormField extends StatelessWidget {
       validator: validator,
       obscureText: obscureText,
       style: textStyle,
-      cursorColor: Colors.black,
+      cursorColor: context.colors.primary,
       keyboardType: keyboardType ?? TextInputType.text,
       decoration: InputDecoration(
         filled: true,
-        fillColor: backgroundColor ,
+        fillColor: backgroundColor,
         isDense: true,
         contentPadding:
             contentPadding ??
@@ -54,8 +55,8 @@ class AppTextFormField extends StatelessWidget {
         // Borders
         enabledBorder: textFieldBorder(borderRadius, enabledBorderColor),
         focusedBorder: textFieldBorder(borderRadius, focusedBorderColor),
-        errorBorder: textFieldBorder(borderRadius, Colors.red),
-        focusedErrorBorder: textFieldBorder(borderRadius, Colors.red),
+        errorBorder: textFieldBorder(borderRadius, context.colors.fail),
+        focusedErrorBorder: textFieldBorder(borderRadius, context.colors.fail),
         border: textFieldBorder(borderRadius, enabledBorderColor),
         // Text / Icons
         hintText: hintText,

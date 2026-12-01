@@ -33,5 +33,5 @@ class ProjectsListNotifier extends AsyncNotifier<ProjectsResult> {
 
 final projectsListProvider =
     AsyncNotifierProvider<ProjectsListNotifier, ProjectsResult>(
-  ProjectsListNotifier.new,
-);
+      ProjectsListNotifier.new,
+    );

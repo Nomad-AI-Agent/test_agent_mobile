@@ -4,7 +4,6 @@ import 'package:test_agent_mobile/core/local_storage/tables/run_steps_table.dart
 import 'package:test_agent_mobile/core/local_storage/tables/run_targets_table.dart';
 import 'package:test_agent_mobile/core/local_storage/tables/runs_table.dart';
 
-
 part 'runs_dao.g.dart';
 
 @DriftAccessor(tables: [Runs, RunTargets, RunSteps])
@@ -40,7 +39,6 @@ class RunsDao extends DatabaseAccessor<AppDatabase> with _$RunsDaoMixin {
         .get();
   }
 
-
   Future<void> upsertRunWithDetails({
     required RunsCompanion run,
     required List<RunTargetsCompanion> targets,
@@ -69,15 +67,15 @@ class RunsDao extends DatabaseAccessor<AppDatabase> with _$RunsDaoMixin {
   Future<void> clearAll() => delete(runs).go();
 
   Future<List<Run>> getAll() {
-  return (select(runs)
-        ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
-      .get();
-}
+    return (select(
+      runs,
+    )..orderBy([(t) => OrderingTerm.desc(t.createdAt)])).get();
+  }
 
-Future<List<Run>> getLatest(int limit) {
-  return (select(runs)
-        ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
-        ..limit(limit))
-      .get();
-}
+  Future<List<Run>> getLatest(int limit) {
+    return (select(runs)
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
+          ..limit(limit))
+        .get();
+  }
 }

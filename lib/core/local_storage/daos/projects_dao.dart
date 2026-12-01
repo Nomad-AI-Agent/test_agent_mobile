@@ -10,17 +10,16 @@ class ProjectsDao extends DatabaseAccessor<AppDatabase>
     with _$ProjectsDaoMixin {
   ProjectsDao(super.db);
 
-
   Stream<List<Project>> watchAll() {
-    return (select(projects)
-          ..orderBy([(t) => OrderingTerm.desc(t.lastRunDate)]))
-        .watch();
+    return (select(
+      projects,
+    )..orderBy([(t) => OrderingTerm.desc(t.lastRunDate)])).watch();
   }
 
   Future<List<Project>> getAll() {
-    return (select(projects)
-          ..orderBy([(t) => OrderingTerm.desc(t.lastRunDate)]))
-        .get();
+    return (select(
+      projects,
+    )..orderBy([(t) => OrderingTerm.desc(t.lastRunDate)])).get();
   }
 
   Future<List<Project>> search(String query) {
@@ -29,8 +28,7 @@ class ProjectsDao extends DatabaseAccessor<AppDatabase>
   }
 
   Future<Project?> getById(String id) {
-    return (select(projects)..where((t) => t.id.equals(id)))
-        .getSingleOrNull();
+    return (select(projects)..where((t) => t.id.equals(id))).getSingleOrNull();
   }
 
   /// Upsert (insert or replace) — used when refreshing the cache from

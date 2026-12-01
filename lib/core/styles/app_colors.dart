@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppColorsDark {
   AppColorsDark._();
@@ -28,8 +28,8 @@ class AppColorsDark {
 
   // Text colors
   static const Color textPrimary = onSurface;
-  static const Color textSecondary = Color(0xB3FFFFFF); 
-  static const Color textMuted = Color(0x80FFFFFF); 
+  static const Color textSecondary = Color(0xB3FFFFFF);
+  static const Color textMuted = Color(0x80FFFFFF);
 }
 
 class AppColorsLight {
@@ -61,7 +61,7 @@ class AppColorsLight {
   // Text colors
   static const Color textPrimary = onSurface;
   static const Color textSecondary = Color(0xB3000000);
-  static const Color textMuted = Color(0x80000000); 
+  static const Color textMuted = Color(0x80000000);
 }
 
 class AppColors {

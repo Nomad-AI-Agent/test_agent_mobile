@@ -1,7 +1,7 @@
 // lib/features/run/presentation/widgets/section_label.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class SectionLabel extends StatelessWidget {
   final IconData icon;
@@ -22,14 +22,14 @@ class SectionLabel extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(icon, size: 18.sp, color: AppColorsLight.onSurface),
+            Icon(icon, size: 18.sp, color: context.colors.onSurface),
             SizedBox(width: 6.w),
             Text(
               title,
               style: TextStyle(
                 fontSize: 15.sp,
                 fontWeight: FontWeight.w600,
-                color: AppColorsLight.onSurface,
+                color: context.colors.onSurface,
               ),
             ),
           ],
@@ -37,7 +37,10 @@ class SectionLabel extends StatelessWidget {
         SizedBox(height: 6.h),
         Text(
           description,
-          style: TextStyle(fontSize: 12.sp, color: AppColorsLight.textSecondary),
+          style: TextStyle(
+            fontSize: 12.sp,
+            color: context.colors.textSecondary,
+          ),
         ),
       ],
     );

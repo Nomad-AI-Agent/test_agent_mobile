@@ -14,7 +14,8 @@ abstract class LatestRunModel with _$LatestRunModel {
     List<RunTargetModel>? targets,
     required String url,
     required String story,
-    @JsonKey(name: 'created_at') required int createdAt,   // ⚠️ TS بيقول string مش int!
+    @JsonKey(name: 'created_at')
+    required int createdAt, // ⚠️ TS بيقول string مش int!
     @JsonKey(name: 'created_at_seconds') double? createdAtSeconds,
     @JsonKey(name: 'created_at_iso') String? createdAtIso,
     @JsonKey(name: 'overall_status') required String overallStatus,

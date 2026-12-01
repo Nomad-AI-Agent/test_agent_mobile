@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:test_agent_mobile/core/utils/app_assets.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class AnimatedSplashScreen extends StatefulWidget {
   final Future<void> Function() onAnimationComplete;
@@ -31,14 +31,9 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
     _scaleAnimation = Tween<double>(
       begin: 0.5,
       end: 1.0,
-    ).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
-    );
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
 
-    _fadeAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(
+    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
         parent: _controller,
         curve: const Interval(0.0, 0.5, curve: Curves.easeIn),
@@ -62,7 +57,7 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    final logoSize = size.width ;
+    final logoSize = size.width;
 
     return Scaffold(
       body: Center(
@@ -74,7 +69,7 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
               child: ScaleTransition(
                 scale: _scaleAnimation,
                 child: Image.asset(
-                  Assets.assetsImagesLogoWhite,
+                  context.logoAsset,
                   width: logoSize,
                   height: logoSize,
                 ),

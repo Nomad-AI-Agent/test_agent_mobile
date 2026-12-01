@@ -6,7 +6,7 @@ extension ProjectModelMapper on ProjectModel {
     return ProjectData(
       id: id,
       name: name,
-      description: description??"",
+      description: description ?? "",
       runsCount: runsCount,
       lastRunDate: lastRunDate,
     );

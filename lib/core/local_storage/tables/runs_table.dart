@@ -3,9 +3,12 @@ import 'projects_table.dart';
 
 @TableIndex(name: 'idx_runs_project_id', columns: {#projectId})
 class Runs extends Table {
-  TextColumn get id => text()(); 
-  TextColumn get projectId =>
-      text().nullable().references(Projects, #id, onDelete: KeyAction.cascade)();
+  TextColumn get id => text()();
+  TextColumn get projectId => text().nullable().references(
+    Projects,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
 
   TextColumn get story => text()();
   TextColumn get url => text()();

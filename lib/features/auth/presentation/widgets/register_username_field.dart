@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/widgets/app_text_form_field.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class RegisterUsernameField extends StatelessWidget {
   const RegisterUsernameField({super.key, required this.controller});
@@ -24,9 +24,9 @@ class RegisterUsernameField extends StatelessWidget {
       validator: _validate,
       hintText: "Username",
       borderRadius: 12,
-      enabledBorderColor: AppColorsLight.outlineVariant,
-      focusedBorderColor: AppColorsLight.onSurface,
-      backgroundColor: AppColorsLight.surfaceContainerLow,
+      enabledBorderColor: context.colors.outlineVariant,
+      focusedBorderColor: context.colors.onSurface,
+      backgroundColor: context.colors.surfaceContainerLow,
       keyboardType: TextInputType.text,
     );
   }

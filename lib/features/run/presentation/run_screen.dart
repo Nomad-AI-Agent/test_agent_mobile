@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/features/projects/presentation/logic/notifiers/get_projects_notifier.dart';
 import 'package:test_agent_mobile/features/run/presentation/logic/run_form_notifier.dart';
 import 'package:test_agent_mobile/features/run/presentation/logic/run_providers.dart';
@@ -9,6 +8,7 @@ import 'package:test_agent_mobile/features/run/presentation/widgets/narrtive_sec
 import 'package:test_agent_mobile/features/run/presentation/widgets/run_action_bar.dart';
 import 'package:test_agent_mobile/features/run/presentation/widgets/run_header.dart';
 import 'package:test_agent_mobile/features/run/presentation/widgets/scope_section.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class RunScreen extends ConsumerWidget {
   const RunScreen({super.key});
@@ -21,7 +21,7 @@ class RunScreen extends ConsumerWidget {
     final recentUrls = ref.watch(recentUrlsProvider);
 
     return Scaffold(
-      backgroundColor: AppColorsLight.surface,
+      backgroundColor: context.colors.surface,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 22.w),

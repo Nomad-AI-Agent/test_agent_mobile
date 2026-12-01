@@ -26,8 +26,9 @@ class RunFormState {
     bool? isSubmitting,
   }) {
     return RunFormState(
-      selectedProjectId:
-          selectedProjectId != null ? selectedProjectId() : this.selectedProjectId,
+      selectedProjectId: selectedProjectId != null
+          ? selectedProjectId()
+          : this.selectedProjectId,
       multiRoleEnabled: multiRoleEnabled ?? this.multiRoleEnabled,
       targets: targets ?? this.targets,
       userStory: userStory ?? this.userStory,

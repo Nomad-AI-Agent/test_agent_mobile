@@ -1,20 +1,29 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:test_agent_mobile/core/network/connectivity_provider.dart';
 import 'package:test_agent_mobile/core/widgets/connectivity_indicator.dart';
 
 class ConnectivityAwareHeader extends ConsumerStatefulWidget {
   final Widget titleContent;
 
-  const ConnectivityAwareHeader({super.key, required this.titleContent});
+  /// Extra widgets shown after the connectivity indicator (e.g. theme toggle).
+  final List<Widget> trailing;
+
+  const ConnectivityAwareHeader({
+    super.key,
+    required this.titleContent,
+    this.trailing = const [],
+  });
 
   @override
   ConsumerState<ConnectivityAwareHeader> createState() =>
       _ConnectivityAwareHeaderState();
 }
 
-class _ConnectivityAwareHeaderState extends ConsumerState<ConnectivityAwareHeader> {
+class _ConnectivityAwareHeaderState
+    extends ConsumerState<ConnectivityAwareHeader> {
   final GlobalKey<TooltipState> _tooltipKey = GlobalKey<TooltipState>();
   bool? _wasConnected;
   Timer? _hideTimer;
@@ -53,6 +62,7 @@ class _ConnectivityAwareHeaderState extends ConsumerState<ConnectivityAwareHeade
       children: [
         Expanded(child: widget.titleContent),
         ConnectivityIndicator(isConnected: isConnected),
+        for (final w in widget.trailing) ...[SizedBox(width: 10.w), w],
       ],
     );
   }

@@ -1,17 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/features/dashboard/domain/entity/stat_item.dart';
 import 'package:test_agent_mobile/core/widgets/state_card.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class ProjectDetailsDashboard extends StatelessWidget {
   const ProjectDetailsDashboard({super.key});
 
-  static const List<Color> _valueColors = [
-    AppColorsLight.onSurface,
-    Colors.green,
-    Colors.red,
-    Colors.amber,
+  static List<Color> _valueColors(AppPalette c) => [
+    c.onSurface,
+    c.pass,
+    c.fail,
+    c.warn,
   ];
   static List<StatItem> stats = const [
     StatItem(label: "Total Runs", value: "12"),
@@ -37,7 +37,7 @@ class ProjectDetailsDashboard extends StatelessWidget {
         return StatCard(
           label: stat.label,
           value: stat.value,
-          color: _valueColors[index % _valueColors.length],
+          color: _valueColors(context.colors)[index % 4],
         );
       },
     );

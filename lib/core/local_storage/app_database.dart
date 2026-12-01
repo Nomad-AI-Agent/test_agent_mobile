@@ -12,7 +12,6 @@ import 'tables/projects_table.dart';
 import 'tables/runs_table.dart';
 import 'tables/run_targets_table.dart';
 
-
 part 'app_database.g.dart';
 
 @DriftDatabase(
@@ -29,15 +28,15 @@ class AppDatabase extends _$AppDatabase {
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (m) async {
-          await m.createAll();
-        },
-        beforeOpen: (details) async {
-          // SQLite doesn't enforce foreign keys by default — this makes
-          // the cascade deletes we declared in the tables actually work.
-          await customStatement('PRAGMA foreign_keys = ON');
-        },
-      );
+    onCreate: (m) async {
+      await m.createAll();
+    },
+    beforeOpen: (details) async {
+      // SQLite doesn't enforce foreign keys by default — this makes
+      // the cascade deletes we declared in the tables actually work.
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
 }
 
 LazyDatabase _openConnection() {

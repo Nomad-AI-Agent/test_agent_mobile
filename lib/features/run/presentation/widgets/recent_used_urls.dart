@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class RecentlyUsedUrls extends StatelessWidget {
   final List<String> urls;
@@ -29,7 +29,7 @@ class RecentlyUsedUrls extends StatelessWidget {
             fontSize: 11.sp,
             fontWeight: FontWeight.w700,
             letterSpacing: 0.8,
-            color: AppColorsLight.textMuted,
+            color: context.colors.textMuted,
           ),
         ),
         SizedBox(height: 8.h),
@@ -42,12 +42,15 @@ class RecentlyUsedUrls extends StatelessWidget {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
                 decoration: BoxDecoration(
-                  color: AppColorsLight.surfaceContainerHighest,
+                  color: context.colors.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(99.r),
                 ),
                 child: Text(
                   _truncate(url),
-                  style: TextStyle(fontSize: 12.sp, color: AppColorsLight.textSecondary),
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: context.colors.textSecondary,
+                  ),
                 ),
               ),
             );

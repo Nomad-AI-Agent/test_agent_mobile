@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/core/widgets/error_state_view.dart';
 import 'package:test_agent_mobile/features/dashboard/data/mapper/run_to_sequence_mapper.dart';
 import 'package:test_agent_mobile/features/dashboard/domain/entity/stat_item.dart';
@@ -11,6 +10,7 @@ import 'package:test_agent_mobile/features/dashboard/presentation/logic/latest_r
 import 'package:test_agent_mobile/features/dashboard/presentation/widgets/dashboard_header.dart';
 import 'package:test_agent_mobile/features/dashboard/presentation/widgets/sequence_card.dart';
 import 'package:test_agent_mobile/features/dashboard/presentation/widgets/stats_grid.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -22,7 +22,7 @@ class DashboardScreen extends ConsumerWidget {
     final isLoading = ref.watch(isDashboardLoadingProvider);
 
     return Scaffold(
-      backgroundColor: AppColorsLight.surface,
+      backgroundColor: context.colors.surface,
       body: SafeArea(
         child: Builder(
           builder: (context) {
@@ -78,7 +78,7 @@ class DashboardScreen extends ConsumerWidget {
                       fontWeight: FontWeight.w600,
                       fontFamily: "Newsreader",
                       fontSize: 20.sp,
-                      color: AppColorsLight.onSurface,
+                      color: context.colors.onSurface,
                     ),
                   ),
                   SizedBox(height: 12.h),

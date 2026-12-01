@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/features/projects/domain/entities/projects_result.dart';
 import 'package:test_agent_mobile/features/run/data/models/target_row.dart';
 import 'package:test_agent_mobile/features/run/presentation/widgets/multi_role_toggle.dart';
@@ -11,6 +10,7 @@ import 'package:test_agent_mobile/features/run/presentation/widgets/recent_used_
 import 'package:test_agent_mobile/features/run/presentation/widgets/run_section_card.dart';
 import 'package:test_agent_mobile/features/run/presentation/widgets/section_label.dart';
 import 'package:test_agent_mobile/features/run/presentation/widgets/target_url.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class ScopeSection extends StatelessWidget {
   final String? selectedProjectId;
@@ -106,7 +106,7 @@ class _ProjectSelectorPlaceholder extends StatelessWidget {
     return Container(
       height: 48.h,
       decoration: BoxDecoration(
-        color: AppColorsLight.surfaceContainerHighest,
+        color: context.colors.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(10.r),
       ),
       alignment: Alignment.centerLeft,
@@ -129,19 +129,18 @@ class _ProjectSelectorError extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
       decoration: BoxDecoration(
-        color: AppColorsLight.surface,
+        color: context.colors.failDim,
         borderRadius: BorderRadius.circular(10.r),
-        // ignore: deprecated_member_use
-        border: Border.all(color: Colors.redAccent.withOpacity(0.4)),
+        border: Border.all(color: context.colors.fail, width: 1.5),
       ),
       child: Row(
         children: [
-          Icon(Icons.error_outline, size: 16.sp, color: Colors.redAccent),
+          Icon(Icons.error_outline, size: 16.sp, color: context.colors.fail),
           SizedBox(width: 8.w),
           Expanded(
             child: Text(
               "Failed to load projects",
-              style: TextStyle(fontSize: 12.sp, color: Colors.redAccent),
+              style: TextStyle(fontSize: 12.sp, color: context.colors.fail),
             ),
           ),
           TextButton(onPressed: onRetry, child: const Text("Retry")),

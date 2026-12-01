@@ -9,9 +9,6 @@ class RunsResult {
   const RunsResult({required this.runs, required this.source});
 
   RunsResult copyWith({List<LatestRunModel>? runs, RunsSource? source}) {
-    return RunsResult(
-      runs: runs ?? this.runs,
-      source: source ?? this.source,
-    );
+    return RunsResult(runs: runs ?? this.runs, source: source ?? this.source);
   }
 }

@@ -1,8 +1,8 @@
 // register_terms_row.dart
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class RegisterTermsRow extends StatelessWidget {
   const RegisterTermsRow({super.key, this.onTermsTap, this.onPrivacyTap});
@@ -18,26 +18,26 @@ class RegisterTermsRow extends StatelessWidget {
         text: TextSpan(
           style: TextStyle(
             fontSize: 12.sp,
-            color: AppColorsLight.textSecondary,
+            color: context.colors.textSecondary,
           ),
           children: [
             const TextSpan(text: "By signing up, you agree to our "),
             TextSpan(
               text: "Terms",
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w600,
                 decoration: TextDecoration.underline,
-                color: AppColorsLight.textPrimary,
+                color: context.colors.textPrimary,
               ),
               recognizer: TapGestureRecognizer()..onTap = onTermsTap,
             ),
             const TextSpan(text: " and "),
             TextSpan(
               text: "Privacy Policy",
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w600,
                 decoration: TextDecoration.underline,
-                color: AppColorsLight.textPrimary,
+                color: context.colors.textPrimary,
               ),
               recognizer: TapGestureRecognizer()..onTap = onPrivacyTap,
             ),

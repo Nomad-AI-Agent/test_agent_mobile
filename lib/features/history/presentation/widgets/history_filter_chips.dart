@@ -1,10 +1,10 @@
 // lib/features/history/presentation/widgets/history_filter_chips.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/features/history/domain/entity/history_page_data.dart';
 import 'package:test_agent_mobile/features/history/presentation/logic/history_providers.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class HistoryFilterChips extends ConsumerWidget {
   const HistoryFilterChips({super.key});
@@ -37,13 +37,13 @@ class HistoryFilterChips extends ConsumerWidget {
             padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
             decoration: BoxDecoration(
               color: isActive
-                  ? AppColorsLight.onSurface
-                  : AppColorsLight.surfaceContainerLowest,
+                  ? context.colors.onSurface
+                  : context.colors.surfaceContainerLowest,
               borderRadius: BorderRadius.circular(99.r),
               border: Border.all(
                 color: isActive
-                    ? AppColorsLight.onSurface
-                    : AppColorsLight.outlineVariant,
+                    ? context.colors.onSurface
+                    : context.colors.outlineVariant,
               ),
             ),
             child: Text(
@@ -52,8 +52,8 @@ class HistoryFilterChips extends ConsumerWidget {
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w600,
                 color: isActive
-                    ? AppColorsLight.surface
-                    : AppColorsLight.textSecondary,
+                    ? context.colors.surface
+                    : context.colors.textSecondary,
               ),
             ),
           ),

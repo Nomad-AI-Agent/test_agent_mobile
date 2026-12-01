@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class SheetDragHandle extends StatelessWidget {
   const SheetDragHandle({super.key});
@@ -12,7 +13,7 @@ class SheetDragHandle extends StatelessWidget {
         height: 4.h,
         margin: EdgeInsets.only(bottom: 18.h),
         decoration: BoxDecoration(
-          color: Colors.grey.shade300,
+          color: context.colors.outlineVariant,
           borderRadius: BorderRadius.circular(10.r),
         ),
       ),

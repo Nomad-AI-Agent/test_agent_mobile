@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:test_agent_mobile/core/styles/app_text_sizes.dart';
-import 'package:test_agent_mobile/core/utils/app_assets.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class LogoAndName extends StatelessWidget {
   const LogoAndName({super.key});
@@ -10,7 +10,7 @@ class LogoAndName extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Image.asset(Assets.assetsImagesLogoWhite, width: 40.w, height: 40.h),
+        Image.asset(context.logoAsset, width: 40.w, height: 40.h),
         SizedBox(width: 8.w),
         Text(
           'Nomad',
@@ -18,7 +18,7 @@ class LogoAndName extends StatelessWidget {
             fontFamily: 'Newsreader',
             fontSize: AppTextSizes.xxl.sp,
             fontWeight: FontWeight.w700,
-            color: Colors.black,
+            color: context.colors.onSurface,
           ),
         ),
       ],

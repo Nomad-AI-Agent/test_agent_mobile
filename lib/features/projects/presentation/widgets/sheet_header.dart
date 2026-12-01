@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class SheetHeader extends StatelessWidget {
   final String title;
@@ -19,14 +19,14 @@ class SheetHeader extends StatelessWidget {
               width: 32.w,
               height: 32.h,
               decoration: BoxDecoration(
-                color: AppColorsLight.surfaceContainerLow,
+                color: context.colors.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(8.r),
               ),
               alignment: Alignment.center,
               child: Icon(
                 Icons.create_new_folder_outlined,
                 size: 18.sp,
-                color: AppColorsDark.surface,
+                color: context.colors.primary,
               ),
             ),
             SizedBox(width: 10.w),
@@ -36,6 +36,7 @@ class SheetHeader extends StatelessWidget {
                 fontSize: 17.sp,
                 fontFamily: "newsreader",
                 fontWeight: FontWeight.w600,
+                color: context.colors.textPrimary,
               ),
             ),
           ],
@@ -46,7 +47,11 @@ class SheetHeader extends StatelessWidget {
             width: 30.w,
             height: 30.h,
             alignment: Alignment.center,
-            child: Icon(Icons.close, size: 18.sp, color: Colors.grey.shade600),
+            child: Icon(
+              Icons.close,
+              size: 18.sp,
+              color: context.colors.textMuted,
+            ),
           ),
         ),
       ],

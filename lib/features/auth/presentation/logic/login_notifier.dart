@@ -1,4 +1,3 @@
-
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,5 +25,5 @@ class LoginNotifier extends AsyncNotifier<LoginResponseModel?> {
 
 final loginNotifierProvider =
     AsyncNotifierProvider<LoginNotifier, LoginResponseModel?>(
-  LoginNotifier.new,
-);
+      LoginNotifier.new,
+    );

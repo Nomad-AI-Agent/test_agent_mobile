@@ -5,7 +5,6 @@ import 'package:test_agent_mobile/features/dashboard/data/models/dashboard_statu
 
 abstract class DashboardRemoteDataSource {
   Future<ApiResult<DashboardStatusModel>> getDashboardStatus();
-
 }
 
 class DashboardRemoteDataSourceImpl extends DashboardRemoteDataSource {
@@ -22,6 +21,4 @@ class DashboardRemoteDataSourceImpl extends DashboardRemoteDataSource {
       return ApiResult.error(ApiErrorHandler.handle(e));
     }
   }
-
-
 }

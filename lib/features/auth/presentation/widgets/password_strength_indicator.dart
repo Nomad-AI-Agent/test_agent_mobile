@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 enum PasswordStrength { empty, weak, medium, strong }
 
@@ -51,8 +51,8 @@ class PasswordStrengthIndicator extends StatelessWidget {
                 height: 4.h,
                 decoration: BoxDecoration(
                   color: isFilled
-                      ? AppColorsLight.primary
-                      : AppColorsLight.outlineVariant,
+                      ? context.colors.primary
+                      : context.colors.outlineVariant,
                   borderRadius: BorderRadius.circular(2.r),
                 ),
               ),
@@ -62,7 +62,7 @@ class PasswordStrengthIndicator extends StatelessWidget {
         SizedBox(height: 6.h),
         Text(
           "At least 8 characters",
-          style: TextStyle(fontSize: 12.sp, color: AppColorsLight.textMuted),
+          style: TextStyle(fontSize: 12.sp, color: context.colors.textMuted),
         ),
       ],
     );

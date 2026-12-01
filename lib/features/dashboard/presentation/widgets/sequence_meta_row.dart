@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class SequenceMetaRow extends StatelessWidget {
   final String url;
@@ -14,11 +14,16 @@ class SequenceMetaRow extends StatelessWidget {
     required this.failedSteps,
   });
 
-  Widget _metaChip(IconData icon, String text, {bool truncate = false}) {
+  Widget _metaChip(
+    BuildContext context,
+    IconData icon,
+    String text, {
+    bool truncate = false,
+  }) {
     final child = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 12.sp, color: AppColorsLight.textMuted),
+        Icon(icon, size: 12.sp, color: context.colors.textMuted),
         SizedBox(width: 4.w),
         truncate
             ? Flexible(
@@ -28,7 +33,7 @@ class SequenceMetaRow extends StatelessWidget {
                   maxLines: 1,
                   style: TextStyle(
                     fontSize: 11.sp,
-                    color: AppColorsLight.textMuted,
+                    color: context.colors.textMuted,
                   ),
                 ),
               )
@@ -36,7 +41,7 @@ class SequenceMetaRow extends StatelessWidget {
                 text,
                 style: TextStyle(
                   fontSize: 11.sp,
-                  color: AppColorsLight.textMuted,
+                  color: context.colors.textMuted,
                 ),
               ),
       ],
@@ -44,9 +49,7 @@ class SequenceMetaRow extends StatelessWidget {
 
     if (truncate) {
       return ConstrainedBox(
-        constraints: BoxConstraints(
-          maxWidth: 180.w,
-        ), //
+        constraints: BoxConstraints(maxWidth: 180.w), //
         child: child,
       );
     }
@@ -60,8 +63,12 @@ class SequenceMetaRow extends StatelessWidget {
       runSpacing: 4.h,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        _metaChip(Icons.link, url, truncate: true),
-        _metaChip(Icons.checklist_rtl, "${passedSteps}p / ${failedSteps}f"),
+        _metaChip(context, Icons.link, url, truncate: true),
+        _metaChip(
+          context,
+          Icons.checklist_rtl,
+          "${passedSteps}p / ${failedSteps}f",
+        ),
       ],
     );
   }

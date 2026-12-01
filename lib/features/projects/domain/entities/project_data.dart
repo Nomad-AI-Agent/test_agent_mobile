@@ -13,4 +13,3 @@ class ProjectData {
     this.id,
   });
 }
-

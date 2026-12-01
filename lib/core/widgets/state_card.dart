@@ -1,13 +1,18 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class StatCard extends StatelessWidget {
   final String label;
   final String value;
   final Color color;
 
-  const StatCard({super.key, required this.label, required this.value, required this.color});
+  const StatCard({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +21,7 @@ class StatCard extends StatelessWidget {
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12.r),
-        color: AppColorsLight.surfaceContainerLow,
+        color: context.colors.surfaceContainerLow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -27,7 +32,7 @@ class StatCard extends StatelessWidget {
               fontSize: 11.sp,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.5,
-              color: AppColorsLight.textMuted,
+              color: context.colors.textMuted,
             ),
           ),
           SizedBox(height: 10.h),

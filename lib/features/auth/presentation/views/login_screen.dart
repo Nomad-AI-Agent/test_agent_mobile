@@ -1,14 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:test_agent_mobile/core/routing/routes.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/core/styles/app_text_sizes.dart';
 import 'package:test_agent_mobile/features/auth/data/models/login/login_response_model.dart';
 import 'package:test_agent_mobile/features/auth/presentation/logic/login_notifier.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/auth_header.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/login_form.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -62,14 +62,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     });
 
     return Scaffold(
-      backgroundColor: AppColorsLight.surface,
+      backgroundColor: context.colors.surface,
       appBar: AppBar(
-        backgroundColor: AppColorsLight.surface,
+        backgroundColor: context.colors.surface,
         elevation: 0,
         title: Text(
           "Login",
           style: TextStyle(
-            color: AppColorsLight.textPrimary,
+            color: context.colors.textPrimary,
             fontFamily: "Newsreader",
             fontSize: AppTextSizes.xxl.sp,
             fontWeight: FontWeight.w600,
@@ -89,10 +89,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 16.h),
-              const AuthHeader(
+              AuthHeader(
                 title: 'Welcome Back!',
                 subtitle: 'Log in to continue testing with Nomad.',
-                subtitleColor: AppColorsDark.primaryFixed,
+                subtitleColor: context.colors.textMuted,
               ),
               SizedBox(height: 32.h),
               LoginFrom(

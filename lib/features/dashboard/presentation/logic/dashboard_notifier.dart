@@ -32,5 +32,5 @@ class DashboardNotifier extends AsyncNotifier<DashboardResult> {
 
 final dashboardProvider =
     AsyncNotifierProvider<DashboardNotifier, DashboardResult>(
-  DashboardNotifier.new,
-);
+      DashboardNotifier.new,
+    );

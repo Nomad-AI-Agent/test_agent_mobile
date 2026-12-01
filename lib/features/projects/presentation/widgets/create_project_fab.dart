@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/create_project_sheet.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class CreateProjectFab extends StatelessWidget {
   const CreateProjectFab({super.key});
@@ -18,8 +18,8 @@ class CreateProjectFab extends StatelessWidget {
   Widget build(BuildContext context) {
     return FloatingActionButton(
       onPressed: () => _showCreateProjectSheet(context),
-      backgroundColor: AppColorsDark.surface,
-      child: const Icon(Icons.add, color: Colors.white),
+      backgroundColor: context.colors.primary,
+      child: Icon(Icons.add, color: context.colors.surface),
     );
   }
 }

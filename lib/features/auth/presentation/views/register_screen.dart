@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/core/styles/app_text_sizes.dart';
 import 'package:test_agent_mobile/features/auth/presentation/logic/register_notifier.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/auth_header.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/register_form.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -61,14 +61,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     });
 
     return Scaffold(
-      backgroundColor: AppColorsLight.surface,
+      backgroundColor: context.colors.surface,
       appBar: AppBar(
-        backgroundColor: AppColorsLight.surface,
+        backgroundColor: context.colors.surface,
         elevation: 0,
         title: Text(
           "Sign Up",
           style: TextStyle(
-            color: AppColorsLight.textPrimary,
+            color: context.colors.textPrimary,
             fontFamily: "Newsreader",
             fontSize: AppTextSizes.xxl.sp,
             fontWeight: FontWeight.w600,
@@ -86,12 +86,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 16.h),
-              const AuthHeader(
+              AuthHeader(
                 title: 'Create your account',
                 subtitle:
                     'Start testing your product like a real user, in minutes',
-                titleColor: AppColorsLight.textPrimary,
-                subtitleColor: AppColorsLight.textSecondary,
+                titleColor: context.colors.textPrimary,
+                subtitleColor: context.colors.textSecondary,
               ),
               RegisterForm(
                 fullNameController: fullNameController,

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class NavigationScreen extends StatefulWidget {
   final int currentIndex;
@@ -31,11 +31,8 @@ class _NavigationScreenState extends State<NavigationScreen> {
       width: double.infinity,
       height: 64.h,
       decoration: BoxDecoration(
-        gradient:const LinearGradient(
-          colors: [
-            AppColorsLight.primary,
-            AppColorsLight.primaryContainer,
-          ],
+        gradient: LinearGradient(
+          colors: [context.colors.primary, context.colors.primaryContainer],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -93,7 +90,7 @@ class _AnimatedNavItem extends StatelessWidget {
               width: isActive ? 18.w : 0,
               margin: EdgeInsets.only(bottom: 8.h),
               decoration: BoxDecoration(
-                color: Colors.blueAccent,
+                color: context.colors.surface,
                 borderRadius: BorderRadius.circular(10.r),
               ),
             ),
@@ -106,14 +103,15 @@ class _AnimatedNavItem extends StatelessWidget {
                 padding: EdgeInsets.all(8.w),
                 decoration: BoxDecoration(
                   color: isActive
-                      // ignore: deprecated_member_use
-                      ? Colors.white.withOpacity(0.12)
+                      ? context.colors.surface.withValues(alpha: 0.12)
                       : Colors.transparent,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   icon,
-                  color: isActive ? Colors.white : Colors.white54,
+                  color: isActive
+                      ? context.colors.surface
+                      : context.colors.surface.withValues(alpha: 0.5),
                   size: 24.sp,
                 ),
               ),

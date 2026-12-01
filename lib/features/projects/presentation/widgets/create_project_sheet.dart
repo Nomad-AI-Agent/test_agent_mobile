@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:test_agent_mobile/features/projects/data/models/create_project_model.dart';
@@ -7,6 +7,7 @@ import 'package:test_agent_mobile/features/projects/presentation/widgets/labeled
 import 'package:test_agent_mobile/features/projects/presentation/widgets/sheet_action_button.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/sheet_drag_handle.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/sheet_header.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class CreateProjectSheet extends ConsumerStatefulWidget {
   const CreateProjectSheet({super.key});
@@ -65,7 +66,7 @@ class _CreateProjectSheetState extends ConsumerState<CreateProjectSheet> {
       ),
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.colors.surfaceContainerLow,
           borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
         ),
         padding: EdgeInsets.fromLTRB(20.w, 10.h, 20.w, 24.h),
@@ -83,7 +84,10 @@ class _CreateProjectSheetState extends ConsumerState<CreateProjectSheet> {
               SizedBox(height: 4.h),
               Text(
                 "Give your project a name and a short description.",
-                style: TextStyle(fontSize: 13.sp, color: Colors.grey.shade500),
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  color: context.colors.textMuted,
+                ),
               ),
               SizedBox(height: 20.h),
               LabeledFormField(

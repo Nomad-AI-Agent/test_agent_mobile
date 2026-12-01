@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/features/dashboard/domain/entity/stat_item.dart';
 import 'package:test_agent_mobile/core/widgets/state_card.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class StatsGrid extends StatelessWidget {
   final List<StatItem> stats;
@@ -26,7 +26,7 @@ class StatsGrid extends StatelessWidget {
         return StatCard(
           label: stat.label,
           value: stat.value,
-          color: AppColorsLight.onSurface,
+          color: context.colors.onSurface,
         );
       },
     );

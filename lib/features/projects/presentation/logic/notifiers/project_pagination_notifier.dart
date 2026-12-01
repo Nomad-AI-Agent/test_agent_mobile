@@ -19,5 +19,5 @@ class ProjectsPaginationNotifier extends Notifier<int> {
 
 final projectsPaginationProvider =
     NotifierProvider<ProjectsPaginationNotifier, int>(
-  ProjectsPaginationNotifier.new,
-);
+      ProjectsPaginationNotifier.new,
+    );

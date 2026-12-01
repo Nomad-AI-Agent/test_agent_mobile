@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/styles/app_colors.dart';
 import 'package:test_agent_mobile/core/widgets/error_state_view.dart';
 import 'package:test_agent_mobile/features/dashboard/presentation/logic/latest_run_notifier.dart';
 import 'package:test_agent_mobile/features/history/presentation/logic/history_pagination_notifier.dart';
@@ -11,6 +10,7 @@ import 'package:test_agent_mobile/features/history/presentation/widgets/history_
 import 'package:test_agent_mobile/features/history/presentation/widgets/history_filter_chips.dart';
 import 'package:test_agent_mobile/features/history/presentation/widgets/history_list.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/pagination_controls.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class HistoryScreen extends ConsumerWidget {
   const HistoryScreen({super.key});
@@ -20,7 +20,7 @@ class HistoryScreen extends ConsumerWidget {
     final runsState = ref.watch(latestRunsProvider);
 
     return Scaffold(
-      backgroundColor: AppColorsLight.surface,
+      backgroundColor: context.colors.surface,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 20.h),

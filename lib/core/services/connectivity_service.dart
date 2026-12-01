@@ -8,7 +8,7 @@ abstract class ConnectivityService {
 class ConnectivityServiceImpl implements ConnectivityService {
   final Connectivity _connectivity;
   ConnectivityServiceImpl({Connectivity? connectivity})
-      : _connectivity = connectivity ?? Connectivity();
+    : _connectivity = connectivity ?? Connectivity();
 
   @override
   Future<bool> get isConnected async {

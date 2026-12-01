@@ -9,7 +9,7 @@ class SequenceItem {
   final int passedSteps;
   final int failedSteps;
   final SequenceStatus status;
-  final String? statusReason; 
+  final String? statusReason;
 
   const SequenceItem({
     required this.id,
