@@ -4,7 +4,7 @@ import 'package:test_agent_mobile/core/services/secure_storage_service.dart';
 Future<String> determineInitialRoute() async {
   final hasToken = await SecureStorageService.hasValidToken();
   if (hasToken) {
-    return Routes.projectScreen;
+    return Routes.navigationScreen;
   }
   return Routes.onboardingScreen;
 }

@@ -1,28 +1,44 @@
-import 'package:test_agent_mobile/core/utils/app_assets.dart';
 import 'package:test_agent_mobile/features/onboarding/data/onboarding_page_model.dart';
 
 const List<OnboardingPageModel> pages = [
   OnboardingPageModel(
-    image: Assets.assetsImagesOnboarding1,
-    title: 'No Configuration\nfiles or brittle\nselectors',
-    subtitle: 'Just give it the URL — Nomad\nexplores the rest.',
+    eyebrow: 'WELCOME TO NOMAD',
+    title: 'Your AI tester\nthat never sleeps',
+    description:
+        'Nomad is an AI agent that tests your web app the way a real person '
+        'would, and tells you exactly what broke.',
+    visual: OnboardingVisual.intro,
   ),
   OnboardingPageModel(
-    image: Assets.assetsImagesOnboarding2,
-    title: 'AI navigates your\nproduct like a real\nuser',
-    subtitle:
-        'Interprets interface context and validates\njourneys with the patience of a careful\nhuman tester.',
+    eyebrow: '01 — NO SETUP',
+    title: 'Just paste a URL',
+    description:
+        'No config files, no brittle selectors. Give Nomad a link and it '
+        'takes it from there.',
+    visual: OnboardingVisual.url,
   ),
   OnboardingPageModel(
-    image: Assets.assetsImagesOnboarding3,
-    title: 'Watch it happen\nin real time',
-    subtitle:
-        'Insightful observation, not noisy reporting\n— see pass/fail status instantly.',
+    eyebrow: '02 — REAL USER BEHAVIOUR',
+    title: 'Explores like a human',
+    description:
+        'Nomad reads the interface, walks through your user journeys and '
+        'validates every step with the patience of a careful tester.',
+    visual: OnboardingVisual.explore,
   ),
   OnboardingPageModel(
-    image: Assets.assetsImagesOnboarding4,
-    title: 'Detailed logs,\nscreenshots, and\nclear verdicts',
-    subtitle:
-        'Everything your team needs to\ntriage faster, without drowning in logs.',
+    eyebrow: '03 — LIVE RUNS',
+    title: 'Watch every run live',
+    description:
+        'Follow each step as it happens and see pass or fail status '
+        'the moment it is known.',
+    visual: OnboardingVisual.live,
+  ),
+  OnboardingPageModel(
+    eyebrow: '04 — CLEAR VERDICTS',
+    title: 'Reports your team\ncan act on',
+    description:
+        'Screenshots, logs and a clear verdict for every run, so you can '
+        'triage faster without drowning in noise.',
+    visual: OnboardingVisual.report,
   ),
 ];

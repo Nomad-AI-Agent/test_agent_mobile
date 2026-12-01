@@ -100,6 +100,9 @@ flutter_assets:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/images/logo_white.png"
-  adaptive_icon_background: "#1A1A1A"
-  adaptive_icon_foreground: "assets/images/logo_dark.png"
+  remove_alpha_ios: true
+  image_path: "assets/icon/app_icon.png"
+  adaptive_icon_background: "assets/icon/app_icon_background.png"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  # Android 13+ themed (monochrome) icons
+  adaptive_icon_monochrome: "assets/icon/app_icon_foreground.png"
