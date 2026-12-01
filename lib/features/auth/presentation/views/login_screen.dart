@@ -50,7 +50,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       next.whenOrNull(
         data: (data) {
           if (data != null) {
-            context.go(Routes.projectScreen);
+            context.go(Routes.navigationScreen);
           }
         },
         error: (error, stackTrace) {
@@ -75,12 +75,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             fontWeight: FontWeight.w600,
           ),
         ),
-        leading: IconButton(
-          onPressed: () {
-            context.pop();
-          },
-          icon: const Icon(Icons.arrow_back_ios_new),
-        ),
+        // Login is a root screen (reached with `go`), so there's no back.
+        automaticallyImplyLeading: false,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
