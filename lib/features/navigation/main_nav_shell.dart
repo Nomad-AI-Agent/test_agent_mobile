@@ -1,10 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:test_agent_mobile/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:test_agent_mobile/features/history/presentation/history_screen.dart';
-import 'package:test_agent_mobile/features/navigation/navigation_screen.dart';
+import 'package:test_agent_mobile/features/navigation/widgets/app_nav_bar.dart';
 import 'package:test_agent_mobile/features/projects/presentation/projects_screen.dart';
 import 'package:test_agent_mobile/features/run/presentation/run_screen.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
@@ -29,9 +28,7 @@ class _MainNavShellState extends State<MainNavShell> {
   @override
   Widget build(BuildContext context) {
     final mediaQuery = MediaQuery.of(context);
-    // Total height the nav bar occupies (bar + vertical margins). Keep in sync
-    // with NavigationScreen.
-    final navBarHeight = 64.h + 30.h;
+    final navBarHeight = AppNavBar.totalHeight(context);
     // The keyboard overlaps the nav bar first, so the tab screens above it
     // only need to make room for the part of the keyboard that reaches them.
     final contentBottomInset = math.max(
@@ -56,7 +53,7 @@ class _MainNavShellState extends State<MainNavShell> {
               child: IndexedStack(index: _currentIndex, children: _screens),
             ),
           ),
-          NavigationScreen(
+          AppNavBar(
             currentIndex: _currentIndex,
             onTap: (index) => setState(() => _currentIndex = index),
           ),
