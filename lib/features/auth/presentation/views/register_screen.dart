@@ -1,12 +1,11 @@
+import 'package:test_agent_mobile/features/auth/presentation/widgets/common/auth_header.dart';
+import 'package:test_agent_mobile/features/auth/presentation/widgets/common/auth_scaffold.dart';
+import 'package:test_agent_mobile/features/auth/presentation/widgets/register/register_form.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:test_agent_mobile/core/styles/app_text_sizes.dart';
 import 'package:test_agent_mobile/features/auth/presentation/logic/register_notifier.dart';
-import 'package:test_agent_mobile/features/auth/presentation/widgets/auth_header.dart';
-import 'package:test_agent_mobile/features/auth/presentation/widgets/register_form.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -60,51 +59,25 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       );
     });
 
-    return Scaffold(
-      backgroundColor: context.colors.surface,
-      appBar: AppBar(
-        backgroundColor: context.colors.surface,
-        elevation: 0,
-        title: Text(
-          "Sign Up",
-          style: TextStyle(
-            color: context.colors.textPrimary,
-            fontFamily: "Newsreader",
-            fontSize: AppTextSizes.xxl.sp,
-            fontWeight: FontWeight.w600,
-          ),
+    return AuthScaffold(
+      onBack: () => context.pop(),
+      children: [
+        SizedBox(height: 16.h),
+        const AuthHeader(
+          eyebrow: 'GET STARTED',
+          title: 'Create your\naccount',
+          description:
+              'Start testing your product like a real user, in minutes.',
         ),
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_ios_new),
+        SizedBox(height: 28.h),
+        RegisterForm(
+          fullNameController: fullNameController,
+          usernameController: usernameController,
+          emailController: emailController,
+          passwordController: passwordController,
+          formKey: formKey,
         ),
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 24.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 16.h),
-              AuthHeader(
-                title: 'Create your account',
-                subtitle:
-                    'Start testing your product like a real user, in minutes',
-                titleColor: context.colors.textPrimary,
-                subtitleColor: context.colors.textSecondary,
-              ),
-              RegisterForm(
-                fullNameController: fullNameController,
-                usernameController: usernameController,
-                emailController: emailController,
-                passwordController: passwordController,
-                formKey: formKey,
-              ),
-              SizedBox(height: 24.h),
-            ],
-          ),
-        ),
-      ),
+      ],
     );
   }
 }
