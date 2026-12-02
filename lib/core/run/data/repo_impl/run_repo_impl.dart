@@ -1,6 +1,5 @@
-import 'package:test_agent_mobile/core/network/api_error_model.dart';
-import 'package:test_agent_mobile/core/network/api_exception.dart';
-import 'package:test_agent_mobile/core/network/local_status_codes.dart';
+import 'package:test_agent_mobile/core/data/network_with_cache.dart';
+import 'package:test_agent_mobile/core/run/data/models/runs/latest_run_model.dart';
 import 'package:test_agent_mobile/core/run/data/data_sources/run_local_data_source.dart';
 import 'package:test_agent_mobile/core/run/data/data_sources/run_remote_data_source.dart';
 import 'package:test_agent_mobile/core/run/domain/entity/runs_result.dart';
@@ -19,64 +18,33 @@ class RunRepoImpl extends RunRepo {
   });
 
   @override
-  Future<RunsResult> getAllRuns() async {
-    final hasConnection = await connectivity.isConnected;
-    if (!hasConnection) {
-      return _fromCacheOrThrow(() => local.getAll());
-    }
-
-    final result = await remote.getAllRuns();
-    return result.when(
-      onSuccess: (data) async {
-        await local.cacheRuns(data);
-        return RunsResult(runs: data, source: RunsSource.network);
-      },
-      onError: (error) async {
-        final cached = await local.getAll();
-        if (cached.isNotEmpty) {
-          return RunsResult(runs: cached, source: RunsSource.cache);
-        }
-        throw ApiException(error);
-      },
+  Future<RunsResult> getRuns({int? limit, int offset = 0}) async {
+    final result = await networkWithCache(
+      connectivity: connectivity,
+      fetch: () => remote.getRuns(limit: limit, offset: offset),
+      save: local.cacheRuns, // upserts, so pages accumulate in the cache
+      readCache: () => local.getPage(limit: limit, offset: offset),
+      // An empty first page offline means "nothing cached"; an empty later
+      // page just means "no more".
+      hasData: (runs) => offset > 0 || runs.isNotEmpty,
     );
+    return _toResult(result);
   }
 
   @override
   Future<RunsResult> getRunsByProjectId(String projectId) async {
-    final hasConnection = await connectivity.isConnected;
-    if (!hasConnection) {
-      return _fromCacheOrThrow(() => local.getByProject(projectId));
-    }
-
-    final result = await remote.getALlRunByProjectId(projectId);
-    return result.when(
-      onSuccess: (data) async {
-        await local.cacheRuns(data);
-        return RunsResult(runs: data, source: RunsSource.network);
-      },
-      onError: (error) async {
-        final cached = await local.getByProject(projectId);
-        if (cached.isNotEmpty) {
-          return RunsResult(runs: cached, source: RunsSource.cache);
-        }
-        throw ApiException(error);
-      },
+    final result = await networkWithCache(
+      connectivity: connectivity,
+      fetch: () => remote.getRunsByProject(projectId),
+      save: local.cacheRuns,
+      readCache: () => local.getByProject(projectId),
+      hasData: isNotEmptyList,
     );
+    return _toResult(result);
   }
 
-  Future<RunsResult> _fromCacheOrThrow(
-    Future<List<dynamic>> Function() getCached,
-  ) async {
-    final cached = await getCached();
-    if (cached.isNotEmpty) {
-      return RunsResult(runs: cached.cast(), source: RunsSource.cache);
-    }
-    throw const ApiException(
-      ApiErrorModel(
-        type: ApiErrorType.connectionError,
-        message: 'No internet connection.',
-        statusCode: LocalStatusCodes.connectionError,
-      ),
-    );
-  }
+  RunsResult _toResult(CachedData<List<LatestRunModel>> result) => RunsResult(
+    runs: result.data,
+    source: result.fromCache ? RunsSource.cache : RunsSource.network,
+  );
 }

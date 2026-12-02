@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:test_agent_mobile/core/network/api_const.dart';
-import 'package:test_agent_mobile/core/services/secure_storage_service.dart';
+import 'package:test_agent_mobile/core/auth/token_store.dart';
 
 /// Listens to a run's live events: GET /runs/{id}/stream (Server-Sent Events).
 ///
@@ -10,6 +10,10 @@ import 'package:test_agent_mobile/core/services/secure_storage_service.dart';
 /// (`step`, `paused`, `resumed`, `cancel_requested`, `pause_requested`,
 /// `finished`, `error`, `done`). Cancel [cancelToken] to disconnect.
 class RunStreamDataSource {
+  RunStreamDataSource({required this.tokenStore});
+
+  final TokenStore tokenStore;
+
   // Separate client: no receive timeout, since the stream stays open for the
   // whole run, and no body logging.
   final Dio _dio = Dio(
@@ -23,7 +27,7 @@ class RunStreamDataSource {
     String runId, {
     required CancelToken cancelToken,
   }) async* {
-    final token = await SecureStorageService.getToken();
+    final token = await tokenStore.read();
     final response = await _dio.get<ResponseBody>(
       ApiConst.runStreamUrl(runId),
       cancelToken: cancelToken,

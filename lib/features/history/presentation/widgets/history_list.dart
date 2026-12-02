@@ -2,18 +2,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/logic/latest_run_notifier.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/widgets/recent_runs_empty.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/widgets/sequence_card.dart';
+import 'package:test_agent_mobile/core/run/domain/entity/sequence_item.dart';
+import 'package:test_agent_mobile/core/run/presentation/widgets/recent_runs_empty.dart';
+import 'package:test_agent_mobile/core/run/presentation/widgets/sequence_card.dart';
 import 'package:test_agent_mobile/features/history/presentation/helpers/day_label.dart';
-import 'package:test_agent_mobile/features/history/presentation/logic/history_pagination_notifier.dart';
 import 'package:test_agent_mobile/features/history/presentation/logic/history_providers.dart';
+import 'package:test_agent_mobile/features/history/presentation/logic/history_runs_notifier.dart';
 import 'package:test_agent_mobile/features/history/presentation/widgets/history_day_label.dart';
+import 'package:test_agent_mobile/features/history/presentation/widgets/history_load_more.dart';
 import 'package:test_agent_mobile/features/history/presentation/widgets/history_no_matches.dart';
-import 'package:test_agent_mobile/features/projects/presentation/widgets/pagination_controls.dart';
 
-/// Current page of runs grouped by day, with pull-to-refresh and the page
-/// controls at the end of the list.
+/// Loaded runs grouped by day, built lazily, with pull-to-refresh and
+/// automatic "load more" at the end.
 class HistoryList extends ConsumerWidget {
   final VoidCallback onClearFilters;
 
@@ -21,52 +21,58 @@ class HistoryList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pageData = ref.watch(historyPageDataProvider);
+    final data = ref.watch(historyPageDataProvider);
+    final notifier = ref.read(historyRunsProvider.notifier);
 
-    final children = <Widget>[];
-    if (!pageData.hasRuns) {
-      children.add(const RecentRunsEmpty());
-    } else if (!pageData.hasMatches) {
-      children.add(HistoryNoMatches(onClearFilters: onClearFilters));
-    } else {
+    // Flatten into rows: day headings + runs (+ the load-more footer).
+    final rows = <Object>[];
+    if (data.hasMatches) {
       String? lastDay;
-      for (final run in pageData.pageItems) {
+      for (final run in data.items) {
         final day = dayLabel(run.timestamp);
         if (day != lastDay) {
-          children.add(HistoryDayLabel(label: day));
+          rows.add(day);
           lastDay = day;
         }
-        children.add(
-          Padding(
-            padding: EdgeInsets.only(bottom: 10.h),
-            child: SequenceCard(sequence: run),
-          ),
-        );
-      }
-      if (pageData.totalPages > 1) {
-        children.add(
-          Padding(
-            padding: EdgeInsets.only(top: 8.h),
-            child: PaginationControls(
-              currentPage: pageData.currentPage,
-              totalPages: pageData.totalPages,
-              onPageChanged: (page) =>
-                  ref.read(historyPaginationProvider.notifier).setPage(page),
-            ),
-          ),
-        );
+        rows.add(run);
       }
     }
+    final showFooter = data.hasMore;
+
+    Widget? emptyState;
+    if (!data.hasRuns) {
+      emptyState = const RecentRunsEmpty();
+    } else if (!data.hasMatches) {
+      emptyState = HistoryNoMatches(onClearFilters: onClearFilters);
+    }
+
+    final count = (emptyState != null ? 1 : rows.length) + (showFooter ? 1 : 0);
 
     return RefreshIndicator(
       color: context.colors.primary,
       backgroundColor: context.colors.surfaceContainerLow,
-      onRefresh: () => ref.read(latestRunsProvider.notifier).refresh(),
-      child: ListView(
+      onRefresh: notifier.refresh,
+      child: ListView.builder(
         physics: const AlwaysScrollableScrollPhysics(),
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 16.h),
-        children: children,
+        itemCount: count,
+        itemBuilder: (context, index) {
+          if (showFooter && index == count - 1) {
+            return HistoryLoadMore(
+              loading: data.loadingMore,
+              failed: data.loadMoreFailed,
+              onLoadMore: notifier.loadMore,
+            );
+          }
+          if (emptyState != null) return emptyState;
+          final row = rows[index];
+          if (row is String) return HistoryDayLabel(label: row);
+          return Padding(
+            padding: EdgeInsets.only(bottom: 10.h),
+            child: SequenceCard(sequence: row as SequenceItem),
+          );
+        },
       ),
     );
   }

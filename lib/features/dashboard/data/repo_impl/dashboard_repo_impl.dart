@@ -1,6 +1,4 @@
-import 'package:test_agent_mobile/core/network/api_error_model.dart';
-import 'package:test_agent_mobile/core/network/api_exception.dart';
-import 'package:test_agent_mobile/core/network/local_status_codes.dart';
+import 'package:test_agent_mobile/core/data/network_with_cache.dart';
 import 'package:test_agent_mobile/core/services/connectivity_service.dart';
 import 'package:test_agent_mobile/features/dashboard/data/data_source/dashboard_local_data_source.dart';
 import 'package:test_agent_mobile/features/dashboard/data/data_source/dashboard_remote_data_source.dart';
@@ -20,39 +18,17 @@ class DashboardRepoImpl extends DashboardRepo {
 
   @override
   Future<DashboardResult> getDashboardStatus() async {
-    final hasConnection = await connectivity.isConnected;
-
-    if (!hasConnection) {
-      return _fromCacheOrThrow();
-    }
-
-    final result = await dashboardRemoteDataSource.getDashboardStatus();
-    return result.when(
-      onSuccess: (data) async {
-        await dashboardLocalDataSource.cacheStatus(data);
-        return DashboardResult(status: data, source: DashboardSource.network);
-      },
-      onError: (error) async {
-        final cached = await dashboardLocalDataSource.getCached();
-        if (cached != null) {
-          return DashboardResult(status: cached, source: DashboardSource.cache);
-        }
-        throw ApiException(error);
-      },
+    final result = await networkWithCache(
+      connectivity: connectivity,
+      fetch: dashboardRemoteDataSource.getDashboardStatus,
+      save: dashboardLocalDataSource.cacheStatus,
+      readCache: dashboardLocalDataSource.getCached,
     );
-  }
-
-  Future<DashboardResult> _fromCacheOrThrow() async {
-    final cached = await dashboardLocalDataSource.getCached();
-    if (cached != null) {
-      return DashboardResult(status: cached, source: DashboardSource.cache);
-    }
-    throw const ApiException(
-      ApiErrorModel(
-        type: ApiErrorType.connectionError,
-        message: 'No internet connection.',
-        statusCode: LocalStatusCodes.connectionError,
-      ),
+    return DashboardResult(
+      status: result.data,
+      source: result.fromCache
+          ? DashboardSource.cache
+          : DashboardSource.network,
     );
   }
 }

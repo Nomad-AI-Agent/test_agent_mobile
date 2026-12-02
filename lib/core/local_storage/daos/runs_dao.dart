@@ -10,12 +10,6 @@ part 'runs_dao.g.dart';
 class RunsDao extends DatabaseAccessor<AppDatabase> with _$RunsDaoMixin {
   RunsDao(super.db);
 
-  Stream<List<Run>> watchByProject(String projectId) {
-    return (select(runs)
-          ..where((t) => t.projectId.equals(projectId))
-          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
-        .watch();
-  }
 
   Future<List<Run>> getByProject(String projectId) {
     return (select(runs)
@@ -24,9 +18,6 @@ class RunsDao extends DatabaseAccessor<AppDatabase> with _$RunsDaoMixin {
         .get();
   }
 
-  Future<Run?> getById(String id) {
-    return (select(runs)..where((t) => t.id.equals(id))).getSingleOrNull();
-  }
 
   Future<List<RunTarget>> getTargetsForRun(String runId) {
     return (select(runTargets)..where((t) => t.runId.equals(runId))).get();
@@ -60,22 +51,15 @@ class RunsDao extends DatabaseAccessor<AppDatabase> with _$RunsDaoMixin {
     });
   }
 
-  Future<void> deleteByProject(String projectId) {
-    return (delete(runs)..where((t) => t.projectId.equals(projectId))).go();
+
+
+
+  /// Newest first; [limit] null = everything from [offset].
+  Future<List<Run>> getPage({int? limit, int offset = 0}) {
+    final query = select(runs)
+      ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]);
+    if (limit != null) query.limit(limit, offset: offset);
+    return query.get();
   }
 
-  Future<void> clearAll() => delete(runs).go();
-
-  Future<List<Run>> getAll() {
-    return (select(
-      runs,
-    )..orderBy([(t) => OrderingTerm.desc(t.createdAt)])).get();
-  }
-
-  Future<List<Run>> getLatest(int limit) {
-    return (select(runs)
-          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
-          ..limit(limit))
-        .get();
-  }
 }

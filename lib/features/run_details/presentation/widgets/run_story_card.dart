@@ -2,7 +2,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
 import 'package:test_agent_mobile/core/run/data/models/runs/latest_run_model.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/helpers/run_formatters.dart';
+import 'package:test_agent_mobile/core/run/presentation/helpers/run_formatters.dart';
 
 /// The user story plus the target URL(s) / roles.
 class RunStoryCard extends StatelessWidget {

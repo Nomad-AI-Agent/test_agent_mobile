@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
-import 'package:test_agent_mobile/features/dashboard/domain/entity/sequence_item.dart';
+import 'package:test_agent_mobile/core/run/domain/entity/sequence_item.dart';
 
 /// Colors, icon and label for a run status, from the theme palette.
 class SequenceStatusStyle {
