@@ -1,10 +1,11 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/features/run/data/models/target_row.dart';
-import 'package:test_agent_mobile/features/run/presentation/widgets/section_label.dart';
-import 'package:test_agent_mobile/features/run/presentation/widgets/target_role_row.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/features/run/presentation/widgets/add_target_button.dart';
+import 'package:test_agent_mobile/features/run/presentation/widgets/run_field_label.dart';
+import 'package:test_agent_mobile/features/run/presentation/widgets/target_card.dart';
 
+/// List of role targets plus "Add target".
 class MultiTargetSection extends StatelessWidget {
   final List<TargetRow> targets;
   final VoidCallback onAddTarget;
@@ -22,43 +23,20 @@ class MultiTargetSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionLabel(
-          icon: Icons.link,
-          title: "Targets",
-          description:
-              "Add one target per role. The agent will process them in order.",
-        ),
-        SizedBox(height: 12.h),
-        ...targets.map((target) {
-          return Padding(
+        const RunFieldLabel('Targets', suffix: 'one per role, run in order'),
+        for (var i = 0; i < targets.length; i++)
+          Padding(
             padding: EdgeInsets.only(bottom: 10.h),
-            child: TargetRoleRow(
-              target: target,
+            child: TargetCard(
+              key: ValueKey(targets[i].id),
+              index: i,
+              target: targets[i],
               onRemove: targets.length > 1
-                  ? () => onRemoveTarget(target.id)
+                  ? () => onRemoveTarget(targets[i].id)
                   : null,
             ),
-          );
-        }),
-        SizedBox(height: 4.h),
-        GestureDetector(
-          onTap: onAddTarget,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.add, size: 16.sp, color: context.colors.onSurface),
-              SizedBox(width: 6.w),
-              Text(
-                "Add Target",
-                style: TextStyle(
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
-                  color: context.colors.onSurface,
-                ),
-              ),
-            ],
           ),
-        ),
+        AddTargetButton(onPressed: onAddTarget),
       ],
     );
   }

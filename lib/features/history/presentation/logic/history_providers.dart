@@ -69,3 +69,24 @@ final historyPageDataProvider = Provider<HistoryPageData>((ref) {
     hasMatches: filtered.isNotEmpty,
   );
 });
+
+/// How many runs each status chip would show, given the current search.
+final historyStatusCountsProvider = Provider<Map<HistoryStatusFilter, int>>((
+  ref,
+) {
+  final all = ref.watch(historySequencesProvider);
+  final query = ref.watch(historySearchQueryProvider).trim().toLowerCase();
+  final searched = query.isEmpty
+      ? all
+      : all
+            .where(
+              (i) =>
+                  i.title.toLowerCase().contains(query) ||
+                  i.url.toLowerCase().contains(query),
+            )
+            .toList();
+  return {
+    for (final f in HistoryStatusFilter.values)
+      f: searched.where((i) => _matchesFilter(i, f)).length,
+  };
+});

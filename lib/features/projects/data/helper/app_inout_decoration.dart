@@ -10,23 +10,23 @@ InputDecoration buildFormFieldDecoration(BuildContext context, String hint) {
     fillColor: context.colors.surfaceContainerLow,
     contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
     border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10.r),
+      borderRadius: BorderRadius.circular(14.r),
       borderSide: BorderSide(color: context.colors.outlineVariant, width: 1.5),
     ),
     enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10.r),
+      borderRadius: BorderRadius.circular(14.r),
       borderSide: BorderSide(color: context.colors.outlineVariant, width: 1.5),
     ),
     focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10.r),
+      borderRadius: BorderRadius.circular(14.r),
       borderSide: BorderSide(color: context.colors.primary, width: 1.5),
     ),
     errorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10.r),
+      borderRadius: BorderRadius.circular(14.r),
       borderSide: BorderSide(color: context.colors.fail, width: 1.2),
     ),
     focusedErrorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10.r),
+      borderRadius: BorderRadius.circular(14.r),
       borderSide: BorderSide(color: context.colors.fail, width: 1.2),
     ),
   );

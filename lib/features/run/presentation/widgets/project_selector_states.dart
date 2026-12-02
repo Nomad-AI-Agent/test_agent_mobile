@@ -1,0 +1,82 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
+
+/// Shown while projects load.
+class ProjectSelectorLoading extends StatelessWidget {
+  const ProjectSelectorLoading({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      height: 48.h,
+      padding: EdgeInsets.symmetric(horizontal: 14.w),
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(color: c.outlineVariant, width: 1.5),
+      ),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 14.w,
+            height: 14.w,
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              color: c.textMuted,
+            ),
+          ),
+          SizedBox(width: 10.w),
+          Text(
+            'Loading projects…',
+            style: TextStyle(fontSize: 13.sp, color: c.textMuted),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Shown when projects fail to load.
+class ProjectSelectorError extends StatelessWidget {
+  final VoidCallback onRetry;
+
+  const ProjectSelectorError({super.key, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      padding: EdgeInsets.fromLTRB(14.w, 4.h, 4.w, 4.h),
+      decoration: BoxDecoration(
+        color: c.failDim,
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(color: c.fail.withValues(alpha: 0.5), width: 1.5),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.error_outline_rounded, size: 16.sp, color: c.fail),
+          SizedBox(width: 8.w),
+          Expanded(
+            child: Text(
+              "Couldn't load projects",
+              style: TextStyle(fontSize: 13.sp, color: c.fail),
+            ),
+          ),
+          TextButton(
+            onPressed: onRetry,
+            child: Text(
+              'Retry',
+              style: TextStyle(
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w600,
+                color: c.fail,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

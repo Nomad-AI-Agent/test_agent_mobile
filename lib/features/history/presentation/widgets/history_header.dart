@@ -1,32 +1,53 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/core/widgets/search/search_toggle_button.dart';
 
 class HistoryHeader extends StatelessWidget {
-  const HistoryHeader({super.key});
+  final bool isSearchOpen;
+  final VoidCallback onToggleSearch;
+
+  const HistoryHeader({
+    super.key,
+    required this.isSearchOpen,
+    required this.onToggleSearch,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    final c = context.colors;
+    return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          "Test Execution History",
-          style: TextStyle(
-            fontFamily: "Newsreader",
-            fontSize: 26.sp,
-            fontWeight: FontWeight.bold,
-            color: context.colors.onSurface,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'RUN HISTORY',
+                style: TextStyle(
+                  fontSize: 11.sp,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 1.6,
+                  color: c.textMuted,
+                ),
+              ),
+              SizedBox(height: 8.h),
+              Text(
+                'Every test,\nevery verdict.',
+                style: TextStyle(
+                  fontFamily: 'Newsreader',
+                  fontSize: 30.sp,
+                  height: 1.1,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: -0.5,
+                  color: c.onSurface,
+                ),
+              ),
+            ],
           ),
         ),
-        SizedBox(height: 6.h),
-        Text(
-          "Review and analyze the outcomes of previous automated story evaluations.",
-          style: TextStyle(
-            fontSize: 14.sp,
-            color: context.colors.textSecondary,
-          ),
-        ),
+        SearchToggleButton(isOpen: isSearchOpen, onPressed: onToggleSearch),
       ],
     );
   }

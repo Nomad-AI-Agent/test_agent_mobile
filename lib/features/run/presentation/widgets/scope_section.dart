@@ -1,21 +1,23 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/features/projects/domain/entities/projects_result.dart';
 import 'package:test_agent_mobile/features/run/data/models/target_row.dart';
-import 'package:test_agent_mobile/features/run/presentation/widgets/multi_role_toggle.dart';
 import 'package:test_agent_mobile/features/run/presentation/widgets/multi_target_section.dart';
-import 'package:test_agent_mobile/features/run/presentation/widgets/project_selectors.dart';
-import 'package:test_agent_mobile/features/run/presentation/widgets/recent_used_urls.dart';
-import 'package:test_agent_mobile/features/run/presentation/widgets/run_section_card.dart';
-import 'package:test_agent_mobile/features/run/presentation/widgets/section_label.dart';
-import 'package:test_agent_mobile/features/run/presentation/widgets/target_url.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/features/run/presentation/widgets/project_selector.dart';
+import 'package:test_agent_mobile/features/run/presentation/widgets/project_selector_states.dart';
+import 'package:test_agent_mobile/features/run/presentation/widgets/recent_urls.dart';
+import 'package:test_agent_mobile/features/run/presentation/widgets/run_field_label.dart';
+import 'package:test_agent_mobile/features/run/presentation/widgets/run_step_card.dart';
+import 'package:test_agent_mobile/features/run/presentation/widgets/target_mode_switch.dart';
+import 'package:test_agent_mobile/features/run/presentation/widgets/target_url_input.dart';
 
+/// Step 1: project + where the agent starts (one URL, or several roles).
 class ScopeSection extends StatelessWidget {
   final String? selectedProjectId;
   final AsyncValue<ProjectsResult> projectsAsync;
   final ValueChanged<String?> onProjectChanged;
+  final VoidCallback onRetryProjects;
 
   final bool multiRoleEnabled;
   final ValueChanged<bool> onMultiRoleChanged;
@@ -29,11 +31,13 @@ class ScopeSection extends StatelessWidget {
   final List<TargetRow> targets;
   final VoidCallback onAddTarget;
   final ValueChanged<String> onRemoveTarget;
-  final VoidCallback onRetryProjects;
+
   const ScopeSection({
     super.key,
     required this.selectedProjectId,
+    required this.projectsAsync,
     required this.onProjectChanged,
+    required this.onRetryProjects,
     required this.multiRoleEnabled,
     required this.onMultiRoleChanged,
     required this.urlController,
@@ -42,22 +46,17 @@ class ScopeSection extends StatelessWidget {
     required this.targets,
     required this.onAddTarget,
     required this.onRemoveTarget,
-    required this.projectsAsync,
-    required this.onRetryProjects,
   });
 
   @override
   Widget build(BuildContext context) {
-    return RunSectionCard(
-      sectionLabel: "01 — SCOPE",
+    return RunStepCard(
+      step: 1,
+      title: 'Where should Nomad test?',
+      subtitle:
+          'Pick a starting point. Group the run under a project if you like.',
       children: [
-        const SectionLabel(
-          icon: Icons.folder_outlined,
-          title: "Project (optional)",
-          description:
-              "Associate this run with a project to keep related runs organized.",
-        ),
-        SizedBox(height: 12.h),
+        const RunFieldLabel('Project', suffix: 'optional'),
         projectsAsync.when(
           data: (result) => ProjectSelector(
             selectedProjectId: selectedProjectId,
@@ -66,86 +65,39 @@ class ScopeSection extends StatelessWidget {
                 .toList(),
             onChanged: onProjectChanged,
           ),
-          loading: () => const _ProjectSelectorPlaceholder(),
-          error: (err, _) => _ProjectSelectorError(onRetry: onRetryProjects),
+          loading: () => const ProjectSelectorLoading(),
+          error: (_, _) => ProjectSelectorError(onRetry: onRetryProjects),
         ),
-        SizedBox(height: 14.h),
-        MultiRoleToggle(
-          enabled: multiRoleEnabled,
+        SizedBox(height: 18.h),
+        TargetModeSwitch(
+          multiRole: multiRoleEnabled,
           onChanged: onMultiRoleChanged,
         ),
-        SizedBox(height: 20.h),
-        if (multiRoleEnabled)
-          MultiTargetSection(
-            targets: targets,
-            onAddTarget: onAddTarget,
-            onRemoveTarget: onRemoveTarget,
-          )
-        else ...[
-          const SectionLabel(
-            icon: Icons.link,
-            title: "Target URL",
-            description:
-                "Provide the initial URL where the agent will begin its journey.",
-          ),
-          SizedBox(height: 12.h),
-          TargetUrlInput(controller: urlController),
-          SizedBox(height: 16.h),
-          RecentlyUsedUrls(urls: recentUrls, onSelected: onRecentUrlSelected),
-        ],
+        SizedBox(height: 18.h),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.topCenter,
+          child: multiRoleEnabled
+              ? MultiTargetSection(
+                  targets: targets,
+                  onAddTarget: onAddTarget,
+                  onRemoveTarget: onRemoveTarget,
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const RunFieldLabel('Target URL'),
+                    TargetUrlInput(controller: urlController),
+                    SizedBox(height: 14.h),
+                    RecentUrls(
+                      urls: recentUrls,
+                      onSelected: onRecentUrlSelected,
+                    ),
+                  ],
+                ),
+        ),
       ],
-    );
-  }
-}
-
-class _ProjectSelectorPlaceholder extends StatelessWidget {
-  const _ProjectSelectorPlaceholder();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 48.h,
-      decoration: BoxDecoration(
-        color: context.colors.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(10.r),
-      ),
-      alignment: Alignment.centerLeft,
-      padding: EdgeInsets.symmetric(horizontal: 14.w),
-      child: SizedBox(
-        width: 16.w,
-        height: 16.w,
-        child: const CircularProgressIndicator(strokeWidth: 2),
-      ),
-    );
-  }
-}
-
-class _ProjectSelectorError extends StatelessWidget {
-  final VoidCallback onRetry;
-  const _ProjectSelectorError({required this.onRetry});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
-      decoration: BoxDecoration(
-        color: context.colors.failDim,
-        borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(color: context.colors.fail, width: 1.5),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.error_outline, size: 16.sp, color: context.colors.fail),
-          SizedBox(width: 8.w),
-          Expanded(
-            child: Text(
-              "Failed to load projects",
-              style: TextStyle(fontSize: 12.sp, color: context.colors.fail),
-            ),
-          ),
-          TextButton(onPressed: onRetry, child: const Text("Retry")),
-        ],
-      ),
     );
   }
 }
