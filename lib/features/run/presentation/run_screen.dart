@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:test_agent_mobile/core/network/connectivity/connectivity_provider.dart';
 import 'package:go_router/go_router.dart';
-import 'package:test_agent_mobile/core/network/errors/api_exception.dart';
+import 'package:test_agent_mobile/core/data/command/command_result.dart';
+import 'package:test_agent_mobile/core/design/widgets/command_feedback.dart';
+import 'package:test_agent_mobile/features/notifications/presentation/widgets/notification_prompt.dart';
 import 'package:test_agent_mobile/shared/routes.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,24 +47,20 @@ class _RunScreenState extends ConsumerState<RunScreen> {
     final messenger = ScaffoldMessenger.of(context);
     final router = GoRouter.of(context);
     FocusScope.of(context).unfocus();
+    final CommandResult<String>? result;
     try {
-      final runId = await ref.read(runFormProvider.notifier).submit();
-      if (runId == null) return;
-      router.pushNamed(Routes.runDetails, pathParameters: {'id': runId});
+      result = await ref.read(runFormProvider.notifier).submit();
     } on RunFormException catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(e.message)));
-    } on ApiException catch (e) {
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            e.message.isNotEmpty ? e.message : "Couldn't start the run.",
-          ),
-        ),
-      );
-    } catch (_) {
-      messenger.showSnackBar(
-        const SnackBar(content: Text("Couldn't start the run.")),
-      );
+      return;
+    }
+    if (result == null) return;
+    if (result case CommandSuccess(value: final runId)) {
+      router.pushNamed(Routes.runDetails, pathParameters: {'id': runId});
+      // Good moment to offer "notify me when it finishes" (asked once).
+      if (mounted) await maybeAskForNotifications(context, ref);
+    } else {
+      showCommandResult(messenger, ref, result);
     }
   }
 
@@ -114,6 +113,7 @@ class _RunScreenState extends ConsumerState<RunScreen> {
               canSubmit: formState.canSubmit,
               isSubmitting: formState.isSubmitting,
               onSubmit: _launch,
+              isOffline: ref.watch(connectivityStreamProvider).value == false,
             ),
           ],
         ),

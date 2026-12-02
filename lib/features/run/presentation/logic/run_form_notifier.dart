@@ -1,6 +1,10 @@
 // lib/features/run/presentation/providers/run_form_notifier.dart
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:test_agent_mobile/shared/runs/data/watched_runs_store.dart';
+import 'package:test_agent_mobile/core/data/command/command_result.dart';
+import 'package:test_agent_mobile/core/data/command/command_runner.dart';
+import 'package:test_agent_mobile/shared/runs/domain/commands/run_commands.dart';
 import 'package:test_agent_mobile/core/auth/session_provider.dart';
 import 'package:test_agent_mobile/shared/runs/presentation/run_provider.dart';
 import 'package:test_agent_mobile/shared/runs/presentation/runs_revision_provider.dart';
@@ -53,7 +57,9 @@ class RunFormNotifier extends Notifier<RunFormState> {
   /// Creates the run on the server (POST /runs) and returns its id.
   /// Throws [RunFormException] for missing input and ApiException for
   /// server errors.
-  Future<String?> submit() async {
+  /// Checks the input (throws [RunFormException] if something's missing),
+  /// then runs [StartRunCommand]. Null when the form can't be submitted.
+  Future<CommandResult<String>?> submit() async {
     if (!state.canSubmit) return null;
 
     final story = state.userStory.trim();
@@ -72,17 +78,24 @@ class RunFormNotifier extends Notifier<RunFormState> {
 
     state = state.copyWith(isSubmitting: true);
     try {
-      final runId = await ref
-          .read(runRepoProvider)
-          .createRun(
-            story: story,
-            url: url,
-            targets: targets,
-            projectId: state.selectedProjectId,
+      final result = await ref
+          .read(commandRunnerProvider.notifier)
+          .run(
+            StartRunCommand(
+              ref.read(runRepoProvider),
+              story: story,
+              url: url,
+              targets: targets,
+              projectId: state.selectedProjectId,
+            ),
           );
       // Dashboard / History reload and show the new run.
-      ref.read(runsRevisionProvider.notifier).bump();
-      return runId;
+      if (result case CommandSuccess(value: final runId)) {
+        ref.read(runsRevisionProvider.notifier).bump();
+        // Tell the user when it finishes, even if they go offline meanwhile.
+        ref.read(watchedRunsStoreProvider).watch(runId);
+      }
+      return result;
     } finally {
       state = state.copyWith(isSubmitting: false);
     }
