@@ -2,7 +2,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
 import 'package:test_agent_mobile/core/run/data/models/runs/run_step_model.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/helpers/run_formatters.dart';
+import 'package:test_agent_mobile/core/run/presentation/helpers/run_formatters.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/screenshot_image.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/step_status_icon.dart';
 

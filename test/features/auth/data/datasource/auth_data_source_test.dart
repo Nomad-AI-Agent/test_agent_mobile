@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
-import 'package:test_agent_mobile/core/network/api_service.dart';
+import 'package:test_agent_mobile/features/auth/data/datasource/auth_api.dart';
 import 'package:test_agent_mobile/features/auth/data/datasource/auth_data_source.dart';
 import 'package:test_agent_mobile/features/auth/data/models/login/login_request_model.dart';
 import 'package:test_agent_mobile/features/auth/data/models/login/login_response_model.dart';
@@ -9,13 +9,13 @@ import 'package:test_agent_mobile/features/auth/data/models/register/register_re
 
 import 'auth_data_source_test.mocks.dart';
 
-@GenerateMocks([ApiService])
+@GenerateMocks([AuthApi])
 void main() {
-  late MockApiService mockApiService;
+  late MockAuthApi mockApiService;
   late AuthDataSource authDataSource;
 
   setUp(() {
-    mockApiService = MockApiService();
+    mockApiService = MockAuthApi();
     authDataSource = AuthDataSourceImpl(apiService: mockApiService);
   });
 
@@ -60,9 +60,32 @@ void main() {
     });
   });
   group('register', () {
-  test(
-    'should complete successfully when register api call succeeds',
-    () async {
+    test(
+      'should complete successfully when register api call succeeds',
+      () async {
+        // Arrange
+        const request = RegisterRequestModel(
+          email: 'admin@gmail.com',
+          username: 'admin',
+          fullname: 'admin',
+          password: 'password',
+        );
+
+        when(
+          mockApiService.register(request.toJson()),
+        ).thenAnswer((_) async {});
+
+        // Act
+        await authDataSource.register(request);
+
+        // Assert
+        verify(mockApiService.register(request.toJson())).called(1);
+
+        verifyNoMoreInteractions(mockApiService);
+      },
+    );
+
+    test('should throw exception when register api call fails', () async {
       // Arrange
       const request = RegisterRequestModel(
         email: 'admin@gmail.com',
@@ -73,43 +96,10 @@ void main() {
 
       when(
         mockApiService.register(request.toJson()),
-      ).thenAnswer((_) async {});
-
-      // Act
-      await authDataSource.register(request);
-
-      // Assert
-      verify(
-        mockApiService.register(request.toJson()),
-      ).called(1);
-
-      verifyNoMoreInteractions(mockApiService);
-    },
-  );
-
-  test(
-    'should throw exception when register api call fails',
-    () async {
-      // Arrange
-      const request = RegisterRequestModel(
-        email: 'admin@gmail.com',
-        username: 'admin',
-        fullname: 'admin',
-        password: 'password',
-      );
-
-      when(
-        mockApiService.register(request.toJson()),
-      ).thenThrow(
-        Exception('Register Failed'),
-      );
+      ).thenThrow(Exception('Register Failed'));
 
       // Act & Assert
-      expect(
-        () => authDataSource.register(request),
-        throwsException,
-      );
-    },
-  );
-});
+      expect(() => authDataSource.register(request), throwsException);
+    });
+  });
 }

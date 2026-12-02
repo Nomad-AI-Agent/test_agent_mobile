@@ -8,7 +8,7 @@ import 'package:test_agent_mobile/core/run/data/models/runs/run_step_model.dart'
 import 'package:test_agent_mobile/core/run/domain/run_status_rules.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
 import 'package:test_agent_mobile/core/widgets/error_state_view.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/widgets/section_title.dart';
+import 'package:test_agent_mobile/core/widgets/section_title.dart';
 import 'package:test_agent_mobile/features/run_details/domain/run_session_state.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/logic/run_session_notifier.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/live_screenshot_view.dart';

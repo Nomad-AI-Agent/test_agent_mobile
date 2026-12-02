@@ -3,12 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:test_agent_mobile/core/routing/routes.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
-import 'package:test_agent_mobile/features/dashboard/domain/entity/sequence_item.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/helpers/run_formatters.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/widgets/sequence_meta_row.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/widgets/sequence_status_badge.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/widgets/sequence_status_icon.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/widgets/sequence_steps_bar.dart';
+import 'package:test_agent_mobile/core/run/domain/entity/sequence_item.dart';
+import 'package:test_agent_mobile/core/run/presentation/helpers/run_formatters.dart';
+import 'package:test_agent_mobile/core/run/presentation/widgets/sequence_meta_row.dart';
+import 'package:test_agent_mobile/core/run/presentation/widgets/sequence_status_badge.dart';
+import 'package:test_agent_mobile/core/run/presentation/widgets/sequence_status_icon.dart';
+import 'package:test_agent_mobile/core/run/presentation/widgets/sequence_steps_bar.dart';
 
 /// Run card used on the dashboard, History and project details.
 /// Tapping opens the run (live view or report) unless [onTap] is given.

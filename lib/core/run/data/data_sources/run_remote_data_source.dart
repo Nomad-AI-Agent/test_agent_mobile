@@ -1,37 +1,30 @@
 import 'package:test_agent_mobile/core/network/api_error_handler.dart';
 import 'package:test_agent_mobile/core/network/api_result.dart';
-import 'package:test_agent_mobile/core/network/api_service.dart';
+import 'package:test_agent_mobile/core/run/data/data_sources/runs_api.dart';
 import 'package:test_agent_mobile/core/run/data/models/runs/latest_run_model.dart';
 
 abstract class RunRemoteDataSource {
-  Future<ApiResult<List<LatestRunModel>>> getAllRuns();
-  Future<ApiResult<List<LatestRunModel>>> getALlRunByProjectId(
-    String projectId,
-  );
+  /// Newest first. [limit] null = all runs.
+  Future<ApiResult<List<LatestRunModel>>> getRuns({int? limit, int? offset});
+  Future<ApiResult<List<LatestRunModel>>> getRunsByProject(String projectId);
 }
 
 class RunRemoteDataSourceImpl extends RunRemoteDataSource {
-  final ApiService apiService;
+  final RunsApi apiService;
 
   RunRemoteDataSourceImpl({required this.apiService});
 
   @override
-  Future<ApiResult<List<LatestRunModel>>> getAllRuns() async {
-    try {
-      final response = await apiService.getRuns();
-      return ApiResult.success(response);
-    } catch (e) {
-      return ApiResult.error(ApiErrorHandler.handle(e));
-    }
-  }
+  Future<ApiResult<List<LatestRunModel>>> getRuns({int? limit, int? offset}) =>
+      _guard(() => apiService.getRuns(limit: limit, offset: offset));
 
   @override
-  Future<ApiResult<List<LatestRunModel>>> getALlRunByProjectId(
-    String projectId,
-  ) async {
+  Future<ApiResult<List<LatestRunModel>>> getRunsByProject(String projectId) =>
+      _guard(() => apiService.getRuns(projectId: projectId));
+
+  Future<ApiResult<T>> _guard<T>(Future<T> Function() request) async {
     try {
-      final response = await apiService.getRuns(projectId: projectId);
-      return ApiResult.success(response);
+      return ApiResult.success(await request());
     } catch (e) {
       return ApiResult.error(ApiErrorHandler.handle(e));
     }

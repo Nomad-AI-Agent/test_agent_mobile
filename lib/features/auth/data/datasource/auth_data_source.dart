@@ -1,6 +1,6 @@
 import 'package:test_agent_mobile/core/network/api_error_handler.dart';
 import 'package:test_agent_mobile/core/network/api_exception.dart';
-import 'package:test_agent_mobile/core/network/api_service.dart';
+import 'package:test_agent_mobile/features/auth/data/datasource/auth_api.dart';
 import 'package:test_agent_mobile/features/auth/data/models/login/login_request_model.dart';
 import 'package:test_agent_mobile/features/auth/data/models/login/login_response_model.dart';
 import 'package:test_agent_mobile/features/auth/data/models/register/register_request_model.dart';
@@ -11,7 +11,7 @@ abstract class AuthDataSource {
 }
 
 class AuthDataSourceImpl implements AuthDataSource {
-  final ApiService apiService;
+  final AuthApi apiService;
 
   AuthDataSourceImpl({required this.apiService});
 

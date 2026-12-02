@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
 import 'package:test_agent_mobile/core/widgets/error_state_view.dart';
 import 'package:test_agent_mobile/core/widgets/search/collapsible_search.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/logic/latest_run_notifier.dart';
+import 'package:test_agent_mobile/features/history/presentation/logic/history_runs_notifier.dart';
 import 'package:test_agent_mobile/features/history/domain/entity/history_page_data.dart';
 import 'package:test_agent_mobile/features/history/presentation/logic/history_providers.dart';
 import 'package:test_agent_mobile/features/history/presentation/widgets/history_filter_chips.dart';
@@ -41,13 +41,13 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final runsState = ref.watch(latestRunsProvider);
+    final runsState = ref.watch(historyRunsProvider);
 
     final Widget content;
     if (runsState.hasError && runsState.value == null) {
       content = ErrorStateView(
         error: runsState.error!,
-        onRetry: () => ref.read(latestRunsProvider.notifier).refresh(),
+        onRetry: () => ref.read(historyRunsProvider.notifier).refresh(),
       );
     } else if (runsState.value == null) {
       content = const Center(child: CircularProgressIndicator());

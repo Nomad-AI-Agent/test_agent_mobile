@@ -2,7 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:test_agent_mobile/core/run/presentation/run_provider.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/logic/latest_run_notifier.dart';
+import 'package:test_agent_mobile/core/run/presentation/runs_revision_provider.dart';
 import 'package:test_agent_mobile/features/run/data/models/run_form_state.dart';
 import 'package:test_agent_mobile/features/run/data/models/target_row.dart';
 
@@ -90,8 +90,8 @@ class RunFormNotifier extends Notifier<RunFormState> {
             targets: targets,
             projectId: state.selectedProjectId,
           );
-      // Dashboard / History will show the new run.
-      ref.invalidate(latestRunsProvider);
+      // Dashboard / History reload and show the new run.
+      ref.read(runsRevisionProvider.notifier).bump();
       return runId;
     } finally {
       state = state.copyWith(isSubmitting: false);

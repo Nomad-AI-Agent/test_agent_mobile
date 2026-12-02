@@ -4,16 +4,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:test_agent_mobile/core/network/connectivity_provider.dart';
 import 'package:test_agent_mobile/core/run/data/data_sources/run_local_data_source.dart';
 import 'package:test_agent_mobile/core/run/data/data_sources/run_remote_data_source.dart';
-import 'package:test_agent_mobile/core/run/domain/use_cases/get_all_runs_use_case.dart';
+import 'package:test_agent_mobile/core/run/domain/use_cases/get_runs_use_case.dart';
 import 'package:test_agent_mobile/core/run/domain/use_cases/get_project_runs_use_case.dart';
-import 'package:test_agent_mobile/features/auth/presentation/logic/auth_provider.dart';
+import 'package:test_agent_mobile/core/auth/token_store.dart';
+import 'package:test_agent_mobile/core/di/database_provider.dart';
+import 'package:test_agent_mobile/core/di/network_providers.dart';
+import 'package:test_agent_mobile/core/run/data/data_sources/runs_api.dart';
 import 'package:test_agent_mobile/core/run/data/repo_impl/run_repo_impl.dart';
 import 'package:test_agent_mobile/core/run/domain/repo/run_repo.dart';
-import 'package:test_agent_mobile/features/projects/presentation/logic/project_provider.dart';
+
+final runsApiProvider = Provider<RunsApi>(
+  (ref) => RunsApi(ref.watch(dioProvider)),
+);
 
 final runRemoteDataSourceProvider = Provider<RunRemoteDataSource>((ref) {
-  final apiService = ref.watch(apiProvider);
-  return RunRemoteDataSourceImpl(apiService: apiService);
+  return RunRemoteDataSourceImpl(apiService: ref.watch(runsApiProvider));
 });
 
 final runLocalDataSourceProvider = Provider<RunLocalDataSource>((ref) {
@@ -33,14 +38,14 @@ final getRunsByProjectIdProvider = Provider<GetProjectRunsUseCase>((ref) {
   return GetProjectRunsUseCase(runRepo: ref.watch(runRepoProvider));
 });
 
-final getAllRunsUseCaseProvider = Provider<GetAllRunsUseCase>((ref) {
-  return GetAllRunsUseCase(runRepo: ref.watch(runRepoProvider));
+final getRunsUseCaseProvider = Provider<GetRunsUseCase>((ref) {
+  return GetRunsUseCase(runRepo: ref.watch(runRepoProvider));
 });
 
 final runControlDataSourceProvider = Provider<RunControlDataSource>((ref) {
-  return RunControlDataSource(api: ref.watch(apiProvider));
+  return RunControlDataSource(api: ref.watch(runsApiProvider));
 });
 
 final runStreamDataSourceProvider = Provider<RunStreamDataSource>((ref) {
-  return RunStreamDataSource();
+  return RunStreamDataSource(tokenStore: ref.watch(tokenStoreProvider));
 });

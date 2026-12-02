@@ -1,6 +1,6 @@
 import 'package:test_agent_mobile/core/network/api_error_handler.dart';
 import 'package:test_agent_mobile/core/network/api_result.dart';
-import 'package:test_agent_mobile/core/network/api_service.dart';
+import 'package:test_agent_mobile/features/dashboard/data/data_source/dashboard_api.dart';
 import 'package:test_agent_mobile/features/dashboard/data/models/dashboard_status_model.dart';
 
 abstract class DashboardRemoteDataSource {
@@ -8,7 +8,7 @@ abstract class DashboardRemoteDataSource {
 }
 
 class DashboardRemoteDataSourceImpl extends DashboardRemoteDataSource {
-  final ApiService apiService;
+  final DashboardApi apiService;
 
   DashboardRemoteDataSourceImpl({required this.apiService});
 

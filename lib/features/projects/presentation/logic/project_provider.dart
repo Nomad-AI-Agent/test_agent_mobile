@@ -2,9 +2,10 @@ import 'package:test_agent_mobile/features/projects/domain/use_cases/get_project
 import 'package:test_agent_mobile/features/projects/domain/use_cases/delete_project_use_case.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
-import 'package:test_agent_mobile/core/local_storage/app_database.dart';
 import 'package:test_agent_mobile/core/network/connectivity_provider.dart';
-import 'package:test_agent_mobile/features/auth/presentation/logic/auth_provider.dart';
+import 'package:test_agent_mobile/core/di/database_provider.dart';
+import 'package:test_agent_mobile/core/di/network_providers.dart';
+import 'package:test_agent_mobile/features/projects/data/datasources/projects_api.dart';
 import 'package:test_agent_mobile/features/projects/data/datasources/project_local_data_srouce.dart';
 import 'package:test_agent_mobile/features/projects/data/datasources/project_remote_data_source.dart';
 import 'package:test_agent_mobile/features/projects/data/models/project_model.dart';
@@ -18,14 +19,9 @@ import 'package:test_agent_mobile/features/projects/presentation/logic/notifiers
 final projectRemoteDataSourceProvider = Provider<ProjectRemoteDataSourceImpl>((
   ref,
 ) {
-  final apiService = ref.watch(apiProvider);
-  return ProjectRemoteDataSourceImpl(apiService: apiService);
-});
-
-final appDatabaseProvider = Provider<AppDatabase>((ref) {
-  final db = AppDatabase();
-  ref.onDispose(db.close);
-  return db;
+  return ProjectRemoteDataSourceImpl(
+    apiService: ProjectsApi(ref.watch(dioProvider)),
+  );
 });
 
 final projectLocalDataSourceProvider = Provider<ProjectLocalDataSource>((ref) {

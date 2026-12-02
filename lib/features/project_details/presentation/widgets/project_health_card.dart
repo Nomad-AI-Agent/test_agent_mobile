@@ -1,7 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/widgets/success_ring.dart';
+import 'package:test_agent_mobile/core/widgets/success_ring.dart';
 import 'package:test_agent_mobile/features/project_details/domain/entity/project_run_stats.dart';
 import 'package:test_agent_mobile/features/project_details/presentation/widgets/project_stat_chip.dart';
 

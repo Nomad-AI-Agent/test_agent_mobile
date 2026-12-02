@@ -1,5 +1,5 @@
 import 'package:test_agent_mobile/core/run/data/models/runs/latest_run_model.dart';
-import 'package:test_agent_mobile/features/dashboard/domain/entity/sequence_item.dart';
+import 'package:test_agent_mobile/core/run/domain/entity/sequence_item.dart';
 
 extension LatestRunModelToSequenceItem on LatestRunModel {
   SequenceItem toSequenceItem() {

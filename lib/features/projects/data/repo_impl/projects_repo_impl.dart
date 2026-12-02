@@ -1,7 +1,6 @@
+import 'package:test_agent_mobile/core/data/network_with_cache.dart';
 import 'package:test_agent_mobile/features/projects/data/models/project_model.dart';
-import 'package:test_agent_mobile/core/network/api_error_model.dart';
 import 'package:test_agent_mobile/core/network/api_exception.dart';
-import 'package:test_agent_mobile/core/network/local_status_codes.dart';
 import 'package:test_agent_mobile/core/services/connectivity_service.dart';
 import 'package:test_agent_mobile/features/projects/data/datasources/project_local_data_srouce.dart';
 import 'package:test_agent_mobile/features/projects/data/datasources/project_remote_data_source.dart';
@@ -32,57 +31,34 @@ class ProjectsRepoImpl extends ProjectsRepo {
 
   @override
   Future<ProjectsResult> getProjects() async {
-    final hasConnection = await connectivity.isConnected;
-
-    if (!hasConnection) {
-      return _fromCacheOrThrowNoInternet();
-    }
-
-    final result = await remote.getProjects();
-    return result.when(
-      onSuccess: (data) async {
-        await local.cacheProjects(data);
-        return ProjectsResult(projects: data, source: ProjectsSource.network);
-      },
-      onError: (error) async {
-        final cached = await local.getAll();
-        if (cached.isNotEmpty) {
-          return ProjectsResult(projects: cached, source: ProjectsSource.cache);
-        }
-        throw ApiException(error);
-      },
+    final result = await networkWithCache(
+      connectivity: connectivity,
+      fetch: remote.getProjects,
+      save: local.cacheProjects,
+      readCache: local.getAll,
+      hasData: isNotEmptyList,
+    );
+    return ProjectsResult(
+      projects: result.data,
+      source: result.fromCache ? ProjectsSource.cache : ProjectsSource.network,
     );
   }
 
-  /// One project by id. Falls back to the cached project list when offline
-  /// or when the request fails.
+  /// One project by id; falls back to the cached project list.
   @override
   Future<ProjectModel> getProject(String id) async {
-    Future<ProjectModel?> cached() async {
-      final all = await local.getAll();
-      for (final p in all) {
-        if (p.id == id) return p;
-      }
-      return null;
-    }
-
-    if (!await connectivity.isConnected) {
-      final p = await cached();
-      if (p != null) return p;
-      throw const ApiException(
-        ApiErrorModel(
-          statusCode: LocalStatusCodes.connectionError,
-          type: ApiErrorType.connectionError,
-          message: 'No internet connection.',
-        ),
-      );
-    }
-
-    final result = await remote.getProject(id);
-    return result.when(
-      onSuccess: (data) async => data,
-      onError: (error) async => await cached() ?? (throw ApiException(error)),
+    final result = await networkWithCache<ProjectModel>(
+      connectivity: connectivity,
+      fetch: () => remote.getProject(id),
+      save: (_) async {}, // the list cache is refreshed by getProjects
+      readCache: () async {
+        for (final p in await local.getAll()) {
+          if (p.id == id) return p;
+        }
+        return null;
+      },
     );
+    return result.data;
   }
 
   @override
@@ -91,20 +67,6 @@ class ProjectsRepoImpl extends ProjectsRepo {
     return result.when(
       onSuccess: (_) {},
       onError: (error) => throw ApiException(error),
-    );
-  }
-
-  Future<ProjectsResult> _fromCacheOrThrowNoInternet() async {
-    final cached = await local.getAll();
-    if (cached.isNotEmpty) {
-      return ProjectsResult(projects: cached, source: ProjectsSource.cache);
-    }
-    throw const ApiException(
-      ApiErrorModel(
-        statusCode: LocalStatusCodes.connectionError,
-        type: ApiErrorType.connectionError,
-        message: 'No internet connection.',
-      ),
     );
   }
 }

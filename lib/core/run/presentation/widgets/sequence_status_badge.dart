@@ -1,7 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/features/dashboard/domain/entity/sequence_item.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/widgets/sequence_status_style.dart';
+import 'package:test_agent_mobile/core/run/domain/entity/sequence_item.dart';
+import 'package:test_agent_mobile/core/run/presentation/widgets/sequence_status_style.dart';
 
 /// Small PASS / FAIL / CANCELED pill.
 class SequenceStatusBadge extends StatelessWidget {

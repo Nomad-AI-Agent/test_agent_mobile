@@ -1,12 +1,12 @@
 import 'package:test_agent_mobile/core/network/api_error_handler.dart';
 import 'package:test_agent_mobile/core/network/api_exception.dart';
-import 'package:test_agent_mobile/core/network/api_service.dart';
+import 'package:test_agent_mobile/core/run/data/data_sources/runs_api.dart';
 import 'package:test_agent_mobile/core/run/data/models/runs/latest_run_model.dart';
 
 /// Start a run, load one run, and pause / resume / cancel it.
 /// Failures are thrown as [ApiException] carrying the server's reason.
 class RunControlDataSource {
-  final ApiService api;
+  final RunsApi api;
 
   RunControlDataSource({required this.api});
 

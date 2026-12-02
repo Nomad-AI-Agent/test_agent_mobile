@@ -1,10 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
-import 'package:test_agent_mobile/features/dashboard/data/mapper/run_to_sequence_mapper.dart';
-import 'package:test_agent_mobile/features/dashboard/domain/entity/sequence_item.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/logic/latest_run_notifier.dart';
+import 'package:test_agent_mobile/core/run/data/mapper/run_to_sequence_mapper.dart';
+import 'package:test_agent_mobile/core/run/domain/entity/sequence_item.dart';
+import 'package:test_agent_mobile/features/history/presentation/logic/history_runs_notifier.dart';
 import 'package:test_agent_mobile/features/history/domain/entity/history_page_data.dart';
-import 'package:test_agent_mobile/features/history/presentation/logic/history_pagination_notifier.dart';
 
 final historySearchQueryProvider = StateProvider<String>((ref) => '');
 
@@ -13,7 +12,7 @@ final historyStatusFilterProvider = StateProvider<HistoryStatusFilter>(
 );
 
 final historySequencesProvider = Provider<List<SequenceItem>>((ref) {
-  final runs = ref.watch(latestRunsProvider).value?.runs ?? [];
+  final runs = ref.watch(historyRunsProvider).value?.runs ?? [];
   return runs.map((r) => r.toSequenceItem()).toList();
 });
 
@@ -46,27 +45,16 @@ final filteredHistoryProvider = Provider<List<SequenceItem>>((ref) {
 });
 
 final historyPageDataProvider = Provider<HistoryPageData>((ref) {
+  final runsState = ref.watch(historyRunsProvider).value;
   final all = ref.watch(historySequencesProvider);
   final filtered = ref.watch(filteredHistoryProvider);
-  final currentPage = ref.watch(historyPaginationProvider);
-
-  final totalPages = filtered.isEmpty
-      ? 1
-      : (filtered.length / historyPageSize).ceil();
-  final safePage = currentPage > totalPages ? totalPages : currentPage;
-
-  final startIndex = (safePage - 1) * historyPageSize;
-  final endIndex = (startIndex + historyPageSize).clamp(0, filtered.length);
-  final pageItems = filtered.isEmpty
-      ? <SequenceItem>[]
-      : filtered.sublist(startIndex, endIndex);
-
   return HistoryPageData(
-    pageItems: pageItems,
-    totalPages: totalPages,
-    currentPage: safePage,
+    items: filtered,
     hasRuns: all.isNotEmpty,
     hasMatches: filtered.isNotEmpty,
+    hasMore: runsState?.hasMore ?? false,
+    loadingMore: runsState?.loadingMore ?? false,
+    loadMoreFailed: runsState?.loadMoreError != null,
   );
 });
 

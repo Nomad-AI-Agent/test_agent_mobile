@@ -2,13 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:test_agent_mobile/core/functions/determine_initial_route.dart';
 import 'package:test_agent_mobile/core/routing/routes.dart';
-import 'package:test_agent_mobile/features/auth/presentation/views/home_test.dart';
 import 'package:test_agent_mobile/features/auth/presentation/views/login_screen.dart';
 import 'package:test_agent_mobile/features/auth/presentation/views/register_screen.dart';
 import 'package:test_agent_mobile/features/navigation/main_nav_shell.dart';
 import 'package:test_agent_mobile/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:test_agent_mobile/features/project_details/presentation/project_details.dart';
-import 'package:test_agent_mobile/features/projects/presentation/projects_screen.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/run_details_screen.dart';
 import 'package:test_agent_mobile/features/splash/animated_splash_screen.dart';
 
@@ -97,27 +95,11 @@ class AppRoute {
         ),
       ),
       GoRoute(
-        path: Routes.homeScreen,
-        name: Routes.homeScreen,
-        pageBuilder: (context, state) => _buildPageWithTransition(
-          key: state.pageKey,
-          child: const HomeTest(),
-        ),
-      ),
-      GoRoute(
         path: Routes.registerScreen,
         name: Routes.registerScreen,
         pageBuilder: (context, state) => _buildPageWithTransition(
           key: state.pageKey,
           child: const RegisterScreen(),
-        ),
-      ),
-      GoRoute(
-        path: Routes.projectScreen,
-        name: Routes.projectScreen,
-        pageBuilder: (context, state) => _buildPageWithTransition(
-          key: state.pageKey,
-          child: const ProjectsScreen(),
         ),
       ),
     ],

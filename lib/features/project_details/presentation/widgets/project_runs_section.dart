@@ -2,9 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/widgets/error_state_view.dart';
-import 'package:test_agent_mobile/features/dashboard/data/mapper/run_to_sequence_mapper.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/widgets/section_title.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/widgets/sequence_card.dart';
+import 'package:test_agent_mobile/core/run/data/mapper/run_to_sequence_mapper.dart';
+import 'package:test_agent_mobile/core/widgets/section_title.dart';
+import 'package:test_agent_mobile/core/run/presentation/widgets/sequence_card.dart';
 import 'package:test_agent_mobile/features/project_details/presentation/logic/project_details_providers.dart';
 import 'package:test_agent_mobile/features/project_details/presentation/widgets/project_runs_empty.dart';
 

@@ -1,6 +1,6 @@
 import 'package:test_agent_mobile/core/network/api_error_handler.dart';
 import 'package:test_agent_mobile/core/network/api_result.dart';
-import 'package:test_agent_mobile/core/network/api_service.dart';
+import 'package:test_agent_mobile/features/projects/data/datasources/projects_api.dart';
 import 'package:test_agent_mobile/features/projects/data/models/create_project_model.dart';
 import 'package:test_agent_mobile/features/projects/data/models/project_model.dart';
 
@@ -12,7 +12,7 @@ abstract class ProjectRemoteDataSource {
 }
 
 class ProjectRemoteDataSourceImpl extends ProjectRemoteDataSource {
-  final ApiService apiService;
+  final ProjectsApi apiService;
 
   ProjectRemoteDataSourceImpl({required this.apiService});
 
