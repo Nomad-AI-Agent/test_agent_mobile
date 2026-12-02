@@ -1,6 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:test_agent_mobile/core/network/connectivity/connectivity_provider.dart';
+import 'package:test_agent_mobile/core/network/connectivity/refresh_on_reconnect.dart';
+import 'package:test_agent_mobile/shared/runs/data/watched_runs_store.dart';
+import 'package:test_agent_mobile/core/data/command/app_command.dart';
+import 'package:test_agent_mobile/core/data/command/command_result.dart';
+import 'package:test_agent_mobile/core/data/command/command_runner.dart';
+import 'package:test_agent_mobile/shared/runs/domain/commands/run_commands.dart';
 import 'package:test_agent_mobile/shared/runs/data/models/runs/latest_run_model.dart';
 import 'package:test_agent_mobile/shared/runs/domain/entity/run_status.dart';
 import 'package:test_agent_mobile/shared/runs/presentation/run_provider.dart';
@@ -16,12 +23,26 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
   StreamSubscription<Map<String, dynamic>>? _sub;
   Timer? _pollTimer;
 
+  /// Retries after the live feed drops while still online.
+  static const _retryDelays = [
+    Duration(seconds: 2),
+    Duration(seconds: 5),
+    Duration(seconds: 10),
+  ];
+  int _retries = 0;
+  Timer? _retryTimer;
+
   RunSessionState get _s => state.requireValue;
 
   @override
   Future<RunSessionState> build() async {
     ref.onDispose(_dispose);
+    // Back online after a drop: reload by itself (live feed or final result).
+    refreshOnReconnect(ref, _onBackOnline);
     final run = await ref.read(runRepoProvider).getRun(runId);
+    // Remember it, so if the user goes offline / leaves, they're told when
+    // it finishes (see app/finished_runs_watcher.dart).
+    if (run.isActive) ref.read(watchedRunsStoreProvider).watch(runId);
     final initial = RunSessionState(run: run, rawSteps: _stepsOf(run));
     // Start streaming after the first state is published.
     Future.microtask(_afterUpdate);
@@ -40,10 +61,7 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
         .runEvents(runId)
         .listen(
           _onEvent,
-          onError: (Object e) {
-            _closeStream(LiveStatus.disconnected);
-            _refetch();
-          },
+          onError: (Object e) => _onStreamLost(),
           onDone: () {
             _closeStream(null);
             _refetch();
@@ -60,8 +78,37 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
     }
   }
 
+  /// The live feed broke. Offline: wait for the connection (the run keeps
+  /// going on the server). Online: retry a few times, then give up.
+  Future<void> _onStreamLost() async {
+    _closeStream(LiveStatus.reconnecting);
+    final online = await ref.read(connectivityServiceProvider).isConnected;
+    if (!state.hasValue) return;
+    if (!online) {
+      _closeStream(LiveStatus.offline);
+      return; // _onBackOnline takes over
+    }
+    if (_retries >= _retryDelays.length) {
+      _closeStream(LiveStatus.disconnected); // manual Reconnect from here
+      return;
+    }
+    _retryTimer?.cancel();
+    _retryTimer = Timer(_retryDelays[_retries++], _refetch);
+  }
+
+  void _onBackOnline() {
+    _retries = 0;
+    _retryTimer?.cancel();
+    if (!state.hasValue) {
+      ref.invalidateSelf(); // first load failed while offline: try again
+      return;
+    }
+    _refetch();
+  }
+
   void _onEvent(Map<String, dynamic> data) {
     if (!state.hasValue) return;
+    _retries = 0; // the feed works again
     final run = _s.run;
     switch (data['type']) {
       case 'step':
@@ -192,6 +239,10 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
   void _afterUpdate() {
     if (!state.hasValue) return;
     final run = _s.run;
+    // The user is looking at the result: no "finished" notification needed.
+    if (run.effectiveStatus.isFinished) {
+      ref.read(watchedRunsStoreProvider).unwatch(runId);
+    }
     if (run.shouldStream && _sub == null) _openStream();
 
     final wantsPoll = run.needsPolling;
@@ -209,52 +260,60 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
   Future<void> refresh() => _refetch();
 
   /// Reload the run and reopen the live feed if it's still running.
-  Future<void> reconnect() => _refetch();
+  Future<void> reconnect() {
+    _retries = 0;
+    return _refetch();
+  }
 
   void _dispose() {
     _pollTimer?.cancel();
+    _retryTimer?.cancel();
     _sub?.cancel();
   }
 
   // ── Controls ──────────────────────────────────────────────────────────
 
-  Future<void> pause() => _control(
+  Future<CommandResult<void>> pause() => _control(
     RunAction.pause,
     optimistic: (r) => r.copyWith(overallStatus: RunStatus.pauseRequested.wire),
-    call: () => ref.read(runRepoProvider).pauseRun(runId),
+    command: PauseRunCommand(ref.read(runRepoProvider), runId),
   );
 
-  Future<void> resume() => _control(
+  Future<CommandResult<void>> resume() => _control(
     RunAction.resume,
     optimistic: (r) =>
         r.copyWith(paused: false, overallStatus: RunStatus.resuming.wire),
-    call: () => ref.read(runRepoProvider).resumeRun(runId),
+    command: ResumeRunCommand(ref.read(runRepoProvider), runId),
   );
 
-  Future<void> cancel() => _control(
+  Future<CommandResult<void>> cancel() => _control(
     RunAction.cancel,
     optimistic: (r) => r.copyWith(canceled: true),
-    call: () => ref.read(runRepoProvider).cancelRun(runId),
+    command: CancelRunCommand(ref.read(runRepoProvider), runId),
   );
 
-  Future<void> _control(
+  /// Shows the change immediately (optimistic), runs [command] through the
+  /// shared runner, and rolls the change back if it fails.
+  Future<CommandResult<void>> _control(
     RunAction action, {
     required LatestRunModel Function(LatestRunModel) optimistic,
-    required Future<void> Function() call,
+    required AppCommand<void> command,
   }) async {
-    if (!state.hasValue || _s.busy != null) return;
+    if (!state.hasValue || _s.busy != null) return CommandSkipped(command);
     final before = _s.run;
     state = AsyncData(_s.copyWith(busy: () => action, run: optimistic(before)));
-    try {
-      await call();
+
+    final result = await ref.read(commandRunnerProvider.notifier).run(command);
+
+    if (result.isSuccess) {
       state = AsyncData(_s.copyWith(busy: () => null));
       if (action == RunAction.cancel) _closeStream(null);
       await _refetch();
       _afterUpdate();
-    } catch (_) {
+    } else {
       state = AsyncData(_s.copyWith(busy: () => null, run: before));
-      rethrow;
     }
+    return result;
   }
 }
 

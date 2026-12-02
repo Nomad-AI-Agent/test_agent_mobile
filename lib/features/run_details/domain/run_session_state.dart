@@ -4,6 +4,13 @@ import 'package:test_agent_mobile/shared/runs/data/models/runs/run_step_model.da
 /// Connection state of the live event stream.
 enum LiveStatus {
   connecting,
+
+  /// The device is offline; the run keeps going on the server. Reloads by
+  /// itself when the connection is back.
+  offline,
+
+  /// The live feed dropped while online; retrying shortly.
+  reconnecting,
   running,
   pauseRequested,
   cancelRequested,
