@@ -1,8 +1,9 @@
+import 'package:test_agent_mobile/shared/runs/domain/entity/run_status.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
-import 'package:test_agent_mobile/core/run/data/models/runs/run_step_model.dart';
-import 'package:test_agent_mobile/core/run/presentation/helpers/run_formatters.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
+import 'package:test_agent_mobile/shared/runs/data/models/runs/run_step_model.dart';
+import 'package:test_agent_mobile/shared/runs/presentation/helpers/run_formatters.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/screenshot_image.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/step_status_icon.dart';
 
@@ -45,7 +46,7 @@ class _StepTileState extends State<StepTile> {
   Widget build(BuildContext context) {
     final c = context.colors;
     final step = widget.step;
-    final failed = step.status?.toLowerCase() == 'fail';
+    final failed = RunStatus.parse(step.status) == RunStatus.fail;
 
     Widget detail(String label, String value) => Padding(
       padding: EdgeInsets.only(top: 6.h),
@@ -194,6 +195,7 @@ class _StepTileState extends State<StepTile> {
                                         child: ScreenshotImage(
                                           url: widget.screenshotUrl!,
                                           fit: BoxFit.cover,
+                                          decodeWidth: 300,
                                         ),
                                       ),
                                     ),

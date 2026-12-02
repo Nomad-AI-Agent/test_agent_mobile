@@ -6,7 +6,9 @@ import 'package:test_agent_mobile/features/projects/data/models/project_model.da
 part 'projects_api.g.dart';
 
 /// Project endpoints.
-@RestApi(baseUrl: ApiConst.baseUrl)
+// No baseUrl here: it comes from Dio at runtime (see dioProvider), so the
+// generated client never bakes in a server address.
+@RestApi()
 abstract class ProjectsApi {
   factory ProjectsApi(Dio dio, {String baseUrl}) = _ProjectsApi;
 

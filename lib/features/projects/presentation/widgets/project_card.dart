@@ -1,7 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
-import 'package:test_agent_mobile/core/run/presentation/helpers/run_formatters.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
+import 'package:test_agent_mobile/shared/runs/presentation/helpers/run_formatters.dart';
 import 'package:test_agent_mobile/features/projects/domain/entities/project_data.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/project_monogram.dart';
 
@@ -94,7 +94,7 @@ class ProjectCard extends StatelessWidget {
                           SizedBox(width: 4.w),
                           Flexible(
                             child: Text(
-                              'Created ${RunFormatters.timeAgo(p.lastRunDate)}',
+                              'Created ${RunFormatters.timeAgo(p.createdAt)}',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(

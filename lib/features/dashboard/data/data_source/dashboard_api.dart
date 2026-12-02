@@ -6,7 +6,9 @@ import 'package:test_agent_mobile/features/dashboard/data/models/dashboard_statu
 part 'dashboard_api.g.dart';
 
 /// Dashboard endpoints.
-@RestApi(baseUrl: ApiConst.baseUrl)
+// No baseUrl here: it comes from Dio at runtime (see dioProvider), so the
+// generated client never bakes in a server address.
+@RestApi()
 abstract class DashboardApi {
   factory DashboardApi(Dio dio, {String baseUrl}) = _DashboardApi;
 

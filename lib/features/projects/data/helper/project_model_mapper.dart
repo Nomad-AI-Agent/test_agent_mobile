@@ -8,7 +8,7 @@ extension ProjectModelMapper on ProjectModel {
       name: name,
       description: description ?? "",
       runsCount: runsCount,
-      lastRunDate: lastRunDate,
+      createdAt: createdAt,
     );
   }
 }

@@ -10,7 +10,7 @@ abstract class ProjectModel with _$ProjectModel {
     required String name,
     String? description,
     @JsonKey(name: 'run_count') @Default(0) int runsCount,
-    @JsonKey(name: 'created_at_iso') required DateTime lastRunDate,
+    @JsonKey(name: 'created_at_iso') required DateTime createdAt,
     @JsonKey(name: 'user_id') String? userid,
   }) = _ProjectModel;
 

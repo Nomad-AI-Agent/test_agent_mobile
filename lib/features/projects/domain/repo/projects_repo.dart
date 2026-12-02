@@ -5,6 +5,6 @@ import 'package:test_agent_mobile/features/projects/domain/entities/projects_res
 abstract class ProjectsRepo {
   Future<ProjectsResult> getProjects();
   Future<void> createProject(CreateProjectModel createProjectModel);
-  Future<ProjectModel> getProject(String id);
+  Future<ProjectModel> getProject(String id, {bool refresh = false});
   Future<void> deleteProject(String id);
 }

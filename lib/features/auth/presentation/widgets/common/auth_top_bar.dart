@@ -1,7 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
-import 'package:test_agent_mobile/core/widgets/logo_and_name.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
+import 'package:test_agent_mobile/core/design/widgets/logo_and_name.dart';
 
 /// Brand mark, with a round back button in front of it when [onBack] is set.
 class AuthTopBar extends StatelessWidget {

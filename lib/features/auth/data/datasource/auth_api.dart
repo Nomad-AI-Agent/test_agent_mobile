@@ -6,7 +6,9 @@ import 'package:test_agent_mobile/features/auth/data/models/login/login_response
 part 'auth_api.g.dart';
 
 /// Auth endpoints.
-@RestApi(baseUrl: ApiConst.baseUrl)
+// No baseUrl here: it comes from Dio at runtime (see dioProvider), so the
+// generated client never bakes in a server address.
+@RestApi()
 abstract class AuthApi {
   factory AuthApi(Dio dio, {String baseUrl}) = _AuthApi;
 

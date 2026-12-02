@@ -4,9 +4,9 @@ import 'package:test_agent_mobile/features/projects/presentation/widgets/create_
 import 'package:test_agent_mobile/features/projects/presentation/widgets/project_screen_header.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/projects_list_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:test_agent_mobile/core/widgets/search/collapsible_search.dart';
+import 'package:test_agent_mobile/core/design/widgets/search/collapsible_search.dart';
 import 'package:test_agent_mobile/features/projects/presentation/logic/project_provider.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 
 class ProjectsScreen extends ConsumerStatefulWidget {
   const ProjectsScreen({super.key});
@@ -18,7 +18,8 @@ class ProjectsScreen extends ConsumerStatefulWidget {
 class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
   bool _searchOpen = false;
 
-  void _setQuery(String q) => ref.read(searchQueryProvider.notifier).state = q;
+  void _setQuery(String q) =>
+      ref.read(projectSearchQueryProvider.notifier).set(q);
 
   void _toggleSearch() {
     setState(() => _searchOpen = !_searchOpen);

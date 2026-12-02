@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:test_agent_mobile/core/auth/session_provider.dart';
-import 'package:test_agent_mobile/core/network/refresh_on_reconnect.dart';
-import 'package:test_agent_mobile/core/run/domain/entity/runs_result.dart';
-import 'package:test_agent_mobile/core/run/presentation/run_provider.dart';
-import 'package:test_agent_mobile/core/run/presentation/runs_revision_provider.dart';
+import 'package:test_agent_mobile/core/network/connectivity/refresh_on_reconnect.dart';
+import 'package:test_agent_mobile/shared/runs/domain/entity/runs_result.dart';
+import 'package:test_agent_mobile/shared/runs/presentation/run_provider.dart';
+import 'package:test_agent_mobile/shared/runs/presentation/runs_revision_provider.dart';
 
 /// How many recent runs the dashboard shows (only these are downloaded).
 const int dashboardRecentRunsLimit = 10;

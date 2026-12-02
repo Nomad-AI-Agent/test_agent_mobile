@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
-import 'package:test_agent_mobile/core/run/domain/entity/sequence_item.dart';
-import 'package:test_agent_mobile/core/run/presentation/widgets/recent_runs_empty.dart';
-import 'package:test_agent_mobile/core/run/presentation/widgets/sequence_card.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
+import 'package:test_agent_mobile/shared/runs/domain/entity/sequence_item.dart';
+import 'package:test_agent_mobile/shared/runs/presentation/widgets/recent_runs_empty.dart';
+import 'package:test_agent_mobile/shared/runs/presentation/widgets/sequence_card.dart';
 import 'package:test_agent_mobile/features/history/presentation/helpers/day_label.dart';
 import 'package:test_agent_mobile/features/history/presentation/logic/history_providers.dart';
 import 'package:test_agent_mobile/features/history/presentation/logic/history_runs_notifier.dart';

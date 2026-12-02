@@ -1,14 +1,32 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:test_agent_mobile/core/run/domain/entity/runs_result.dart';
-import 'package:test_agent_mobile/core/run/presentation/run_provider.dart';
+import 'package:test_agent_mobile/shared/runs/domain/entity/runs_result.dart';
+import 'package:test_agent_mobile/shared/runs/presentation/run_provider.dart';
 import 'package:test_agent_mobile/features/project_details/domain/entity/project_run_stats.dart';
 import 'package:test_agent_mobile/features/projects/data/models/project_model.dart';
 import 'package:test_agent_mobile/features/projects/presentation/logic/project_provider.dart';
 
-/// GET /projects/{id} (falls back to the cached list when offline).
-final projectDetailProvider = FutureProvider.autoDispose
-    .family<ProjectModel, String>(
-      (ref, id) => ref.watch(getProjectUseCaseProvider).execute(id),
+/// One project. Opens instantly from cache (cache-first strategy);
+/// [ProjectDetailNotifier.refresh] goes to the network (network-first).
+class ProjectDetailNotifier extends AsyncNotifier<ProjectModel> {
+  ProjectDetailNotifier(this.projectId);
+
+  final String projectId;
+
+  @override
+  Future<ProjectModel> build() =>
+      ref.watch(getProjectUseCaseProvider).execute(projectId);
+
+  Future<void> refresh() async {
+    state = await AsyncValue.guard(
+      () =>
+          ref.read(getProjectUseCaseProvider).execute(projectId, refresh: true),
+    );
+  }
+}
+
+final projectDetailProvider = AsyncNotifierProvider.autoDispose
+    .family<ProjectDetailNotifier, ProjectModel, String>(
+      ProjectDetailNotifier.new,
     );
 
 /// Runs of one project (GET /runs?project_id=…, cached for offline use).

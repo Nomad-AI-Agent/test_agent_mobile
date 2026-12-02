@@ -1,25 +1,50 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 import 'package:test_agent_mobile/features/run/data/models/target_row.dart';
 import 'package:test_agent_mobile/features/run/presentation/widgets/run_input_decoration.dart';
 import 'package:test_agent_mobile/features/run/presentation/widgets/target_url_input.dart';
 
 /// One role in multi-role mode: "Target N" with URL and role fields.
-class TargetCard extends StatelessWidget {
+class TargetCard extends StatefulWidget {
   final int index;
   final TargetRow target;
   final VoidCallback? onRemove;
+  final ValueChanged<String> onUrlChanged;
+  final ValueChanged<String> onRoleChanged;
 
   const TargetCard({
     super.key,
     required this.index,
     required this.target,
     this.onRemove,
+    required this.onUrlChanged,
+    required this.onRoleChanged,
   });
 
   @override
+  State<TargetCard> createState() => _TargetCardState();
+}
+
+class _TargetCardState extends State<TargetCard> {
+  late final TextEditingController _url = TextEditingController(
+    text: widget.target.url,
+  );
+  late final TextEditingController _role = TextEditingController(
+    text: widget.target.role,
+  );
+
+  @override
+  void dispose() {
+    _url.dispose();
+    _role.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final index = widget.index;
+    final onRemove = widget.onRemove;
     final c = context.colors;
     return Container(
       padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 12.h),
@@ -57,10 +82,11 @@ class TargetCard extends StatelessWidget {
                 SizedBox(height: 40.h),
             ],
           ),
-          TargetUrlInput(controller: target.urlController),
+          TargetUrlInput(controller: _url, onChanged: widget.onUrlChanged),
           SizedBox(height: 8.h),
           TextField(
-            controller: target.roleController,
+            controller: _role,
+            onChanged: widget.onRoleChanged,
             style: TextStyle(fontSize: 14.sp, color: c.textPrimary),
             decoration: runInputDecoration(
               context,

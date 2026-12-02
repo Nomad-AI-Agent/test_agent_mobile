@@ -1,4 +1,5 @@
-import 'package:test_agent_mobile/core/run/data/models/runs/latest_run_model.dart';
+import 'package:test_agent_mobile/shared/runs/domain/entity/run_status.dart';
+import 'package:test_agent_mobile/shared/runs/data/models/runs/latest_run_model.dart';
 
 /// Run counts for one project, counted like the website does.
 class ProjectRunStats {
@@ -17,14 +18,15 @@ class ProjectRunStats {
   factory ProjectRunStats.fromRuns(List<LatestRunModel> runs) {
     var passed = 0, failed = 0, inProgress = 0;
     for (final run in runs) {
-      if (run.canceled == true) continue;
-      switch (run.overallStatus.toLowerCase()) {
-        case 'pass':
+      switch (run.effectiveStatus) {
+        case RunStatus.pass:
           passed++;
-        case 'fail':
+        case RunStatus.fail:
           failed++;
-        case 'pending' || 'running':
+        case RunStatus.pending || RunStatus.running:
           inProgress++;
+        default:
+          break;
       }
     }
     return ProjectRunStats(

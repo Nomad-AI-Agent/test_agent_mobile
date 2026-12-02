@@ -71,32 +71,34 @@ Run tab ──► POST /api/runs ──► run_id
 
 ## Architecture
 
-Feature-first **Clean Architecture**. Each feature keeps its own `data → domain → presentation`
-layers, and shared building blocks live in `core/`.
+Feature-first **Clean Architecture** with four layers and one dependency rule:
+**core ← shared ← features ← app**. Each layer may only import the layers to its left.
 
 ```text
 lib/
-├── core/
-│   ├── network/        # ApiService (Retrofit), API constants, error handling
-│   ├── run/            # run models, run repository, SSE stream + run controls
-│   ├── local_storage/  # Drift database and DAOs (offline cache)
-│   ├── routing/        # go_router routes
-│   ├── styles/         # colour tokens (AppPalette) shared with the web app
-│   ├── theme/          # light/dark ThemeData, theme mode provider
-│   └── widgets/        # shared UI (search, logo, error states…)
-└── features/
-    ├── splash/  onboarding/  auth/
-    ├── navigation/     # floating dock + tab shell
-    ├── dashboard/      # success rate, stats, recent runs
-    ├── run/            # "launch a test run" form
-    ├── run_details/    # live execution + run report
-    ├── history/        # searchable, filterable run history
-    ├── projects/       # project list, create project
-    └── project_details/
+├── main.dart              # bootstrap only
+├── app/                   # composition root: the only place that knows every feature
+│   ├── app.dart           # NomadApp: theme, router, session-ended handling
+│   ├── app_overrides.dart # wires core abstractions to feature implementations
+│   └── router/            # go_router config, initial route
+├── core/                  # infrastructure, no business logic
+│   ├── auth/              # token store, session, sign-out, user-data caches
+│   ├── network/           # Dio + interceptors, API constants, errors, connectivity
+│   ├── storage/           # Drift database (tables, DAOs), preferences
+│   ├── data/              # fetch strategies (network/cache-first), small state helpers
+│   └── design/            # theme, colour tokens, shared widgets, assets
+├── shared/
+│   ├── routes.dart        # route names used by every feature
+│   └── runs/              # the run module: models, RunRepo facade, live stream, run cards
+└── features/              # one folder per screen area, each with data / domain / presentation
+    ├── splash/  onboarding/  auth/  navigation/
+    ├── dashboard/  run/  run_details/  history/
+    └── projects/  project_details/
 ```
 
-Each screen is built from small widgets, one per file, and reads its data through Riverpod
-providers backed by repositories and use cases.
+Repositories pick where data comes from with a **fetch strategy** (network-first or
+cache-first) and keep an offline copy in Drift. Screens read state through Riverpod
+providers, and everything about runs goes through the `RunRepo` facade.
 
 ## Getting started
 
@@ -110,8 +112,13 @@ dart run build_runner build --delete-conflicting-outputs
 flutter run
 ```
 
-**Backend URL.** The API address is set in `lib/core/network/api_const.dart` (`baseUrl`).
-After changing it, run `build_runner` again: Retrofit copies the URL into the generated client.
+**Backend URL.** The app talks to the production API by default
+(`lib/core/network/api_const.dart`). To use another server, pass it at build time; no code
+change or code generation is needed:
+
+```bash
+flutter run --dart-define=API_BASE_URL=https://your-server.example.com/api
+```
 
 **Useful commands**
 

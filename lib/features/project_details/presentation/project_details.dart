@@ -2,9 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/network/api_exception.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
-import 'package:test_agent_mobile/core/widgets/error_state_view.dart';
+import 'package:test_agent_mobile/core/network/errors/api_exception.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
+import 'package:test_agent_mobile/core/design/widgets/error_state_view.dart';
 import 'package:test_agent_mobile/features/navigation/nav_index_provider.dart';
 import 'package:test_agent_mobile/features/project_details/domain/entity/project_run_stats.dart';
 import 'package:test_agent_mobile/features/project_details/presentation/logic/project_details_providers.dart';
@@ -34,12 +34,11 @@ class _ProjectDetailsState extends ConsumerState<ProjectDetails> {
   String get _id => widget.projectId;
 
   Future<void> _refresh() async {
-    ref.invalidate(projectDetailProvider(_id));
     ref.invalidate(projectRunsProvider(_id));
-    await Future.wait([
-      ref.read(projectDetailProvider(_id).future),
-      ref.read(projectRunsProvider(_id).future),
-    ]).catchError((_) => <Object>[]);
+    await Future.wait<void>([
+      ref.read(projectDetailProvider(_id).notifier).refresh(),
+      ref.read(projectRunsProvider(_id).future).then((_) {}),
+    ]).catchError((_) => <void>[]);
   }
 
   /// Preselect this project in the Run tab and go there.

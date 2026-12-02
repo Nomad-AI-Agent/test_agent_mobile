@@ -12,7 +12,7 @@ _ProjectModel _$ProjectModelFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String,
       description: json['description'] as String?,
       runsCount: (json['run_count'] as num?)?.toInt() ?? 0,
-      lastRunDate: DateTime.parse(json['created_at_iso'] as String),
+      createdAt: DateTime.parse(json['created_at_iso'] as String),
       userid: json['user_id'] as String?,
     );
 
@@ -22,6 +22,6 @@ Map<String, dynamic> _$ProjectModelToJson(_ProjectModel instance) =>
       'name': instance.name,
       'description': instance.description,
       'run_count': instance.runsCount,
-      'created_at_iso': instance.lastRunDate.toIso8601String(),
+      'created_at_iso': instance.createdAt.toIso8601String(),
       'user_id': instance.userid,
     };

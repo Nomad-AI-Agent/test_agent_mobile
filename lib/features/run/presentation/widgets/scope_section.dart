@@ -31,6 +31,7 @@ class ScopeSection extends StatelessWidget {
   final List<TargetRow> targets;
   final VoidCallback onAddTarget;
   final ValueChanged<String> onRemoveTarget;
+  final void Function(String id, {String? url, String? role}) onTargetChanged;
 
   const ScopeSection({
     super.key,
@@ -46,6 +47,7 @@ class ScopeSection extends StatelessWidget {
     required this.targets,
     required this.onAddTarget,
     required this.onRemoveTarget,
+    required this.onTargetChanged,
   });
 
   @override
@@ -85,6 +87,7 @@ class ScopeSection extends StatelessWidget {
                   targets: targets,
                   onAddTarget: onAddTarget,
                   onRemoveTarget: onRemoveTarget,
+                  onTargetChanged: onTargetChanged,
                 )
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

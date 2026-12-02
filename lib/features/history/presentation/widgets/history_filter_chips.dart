@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 import 'package:test_agent_mobile/features/history/domain/entity/history_page_data.dart';
 import 'package:test_agent_mobile/features/history/presentation/logic/history_providers.dart';
 import 'package:test_agent_mobile/features/history/presentation/widgets/history_filter_chip.dart';
@@ -35,7 +35,7 @@ class HistoryFilterChips extends ConsumerWidget {
               count: counts[f] ?? 0,
               isActive: f == selected,
               onTap: () =>
-                  ref.read(historyStatusFilterProvider.notifier).state = f,
+                  ref.read(historyStatusFilterProvider.notifier).set(f),
             ),
             SizedBox(width: 8.w),
           ],

@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
-import 'package:test_agent_mobile/core/widgets/error_state_view.dart';
-import 'package:test_agent_mobile/core/widgets/search/collapsible_search.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
+import 'package:test_agent_mobile/core/design/widgets/error_state_view.dart';
+import 'package:test_agent_mobile/core/design/widgets/search/collapsible_search.dart';
 import 'package:test_agent_mobile/features/history/presentation/logic/history_runs_notifier.dart';
 import 'package:test_agent_mobile/features/history/domain/entity/history_page_data.dart';
 import 'package:test_agent_mobile/features/history/presentation/logic/history_providers.dart';
@@ -22,7 +22,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   bool _searchOpen = false;
 
   void _setQuery(String q) =>
-      ref.read(historySearchQueryProvider.notifier).state = q;
+      ref.read(historySearchQueryProvider.notifier).set(q);
 
   void _toggleSearch() {
     setState(() => _searchOpen = !_searchOpen);
@@ -34,8 +34,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 
   void _clearFilters() {
     _setQuery('');
-    ref.read(historyStatusFilterProvider.notifier).state =
-        HistoryStatusFilter.all;
+    ref.read(historyStatusFilterProvider.notifier).set(HistoryStatusFilter.all);
     setState(() => _searchOpen = false);
   }
 

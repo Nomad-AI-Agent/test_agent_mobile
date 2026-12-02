@@ -1,6 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/screenshot_image.dart';
 
 /// "Watch the recording" card with the first screenshot as poster.
@@ -34,7 +34,11 @@ class RecordingCard extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   if (posterUrl != null)
-                    ScreenshotImage(url: posterUrl!, fit: BoxFit.cover)
+                    ScreenshotImage(
+                      url: posterUrl!,
+                      fit: BoxFit.cover,
+                      decodeWidth: 400,
+                    )
                   else
                     ColoredBox(color: c.surfaceContainerHighest),
                   ColoredBox(color: Colors.black.withValues(alpha: 0.35)),

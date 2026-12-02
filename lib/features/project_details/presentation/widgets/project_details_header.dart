@@ -1,6 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 import 'package:test_agent_mobile/features/projects/data/models/project_model.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/project_monogram.dart';
 
@@ -28,8 +28,7 @@ class ProjectDetailsHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    // ProjectModel.lastRunDate is read from the API's created_at_iso.
-    final created = project.lastRunDate.toLocal();
+    final created = project.createdAt.toLocal();
     final description = project.description?.trim() ?? '';
 
     return Column(

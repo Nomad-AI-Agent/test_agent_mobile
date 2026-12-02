@@ -3,13 +3,13 @@ class ProjectData {
   final String name;
   final String description;
   final int runsCount;
-  final DateTime lastRunDate;
+  final DateTime createdAt;
 
   ProjectData({
     required this.name,
     required this.description,
     required this.runsCount,
-    required this.lastRunDate,
+    required this.createdAt,
     this.id,
   });
 }
