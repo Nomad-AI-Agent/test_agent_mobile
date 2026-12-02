@@ -70,7 +70,10 @@ class ProjectsListView extends ConsumerWidget {
             padding: EdgeInsets.only(bottom: 10.h),
             child: ProjectCard(
               project: project.toEntity(),
-              onTap: () => context.pushNamed(Routes.projectDetails),
+              onTap: () => context.pushNamed(
+                Routes.projectDetails,
+                pathParameters: {'id': project.id},
+              ),
             ),
           ),
         );
