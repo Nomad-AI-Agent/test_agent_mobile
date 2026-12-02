@@ -1,6 +1,7 @@
+import 'package:test_agent_mobile/shared/runs/domain/entity/run_status.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 
 /// Pass ✓, fail ✗, or a spinner (while live) / dot (otherwise).
 class StepStatusIcon extends StatelessWidget {
@@ -13,7 +14,7 @@ class StepStatusIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final size = 26.w;
-    final s = status?.toLowerCase();
+    final s = RunStatus.parse(status);
 
     Widget circle(Color bg, Widget child) => Container(
       width: size,
@@ -23,13 +24,13 @@ class StepStatusIcon extends StatelessWidget {
       child: child,
     );
 
-    if (s == 'pass') {
+    if (s == RunStatus.pass) {
       return circle(
         c.passDim,
         Icon(Icons.check_rounded, size: 15.sp, color: c.pass),
       );
     }
-    if (s == 'fail') {
+    if (s == RunStatus.fail) {
       return circle(
         c.failDim,
         Icon(Icons.close_rounded, size: 15.sp, color: c.fail),

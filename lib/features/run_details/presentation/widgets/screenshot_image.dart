@@ -1,24 +1,32 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 
 /// Network screenshot with loading and "unavailable" states.
 class ScreenshotImage extends StatelessWidget {
   final String url;
   final BoxFit fit;
 
+  /// Width (logical px) the image is shown at. When set, the image is
+  /// decoded at that size instead of full resolution (saves memory for
+  /// thumbnails). Leave null where the user can zoom in.
+  final double? decodeWidth;
+
   const ScreenshotImage({
     super.key,
     required this.url,
     this.fit = BoxFit.contain,
+    this.decodeWidth,
   });
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final dpr = MediaQuery.devicePixelRatioOf(context);
     return Image.network(
       url,
       fit: fit,
+      cacheWidth: decodeWidth == null ? null : (decodeWidth! * dpr).round(),
       gaplessPlayback: true, // keep the previous frame while the next loads
       loadingBuilder: (context, child, progress) => progress == null
           ? child

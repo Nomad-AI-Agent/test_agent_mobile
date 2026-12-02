@@ -7,7 +7,7 @@ import 'package:test_agent_mobile/features/projects/presentation/widgets/labeled
 import 'package:test_agent_mobile/features/projects/presentation/widgets/sheet_action_button.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/sheet_drag_handle.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/sheet_header.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 
 class CreateProjectSheet extends ConsumerStatefulWidget {
   const CreateProjectSheet({super.key});

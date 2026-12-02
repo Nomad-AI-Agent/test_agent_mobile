@@ -3,7 +3,7 @@ import 'package:test_agent_mobile/features/auth/presentation/widgets/common/auth
 import 'package:test_agent_mobile/features/auth/presentation/widgets/register/register_form.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:test_agent_mobile/core/network/api_exception.dart';
+import 'package:test_agent_mobile/core/network/errors/api_exception.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:test_agent_mobile/features/auth/presentation/logic/register_notifier.dart';

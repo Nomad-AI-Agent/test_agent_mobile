@@ -1,6 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 import 'package:test_agent_mobile/features/run/presentation/widgets/run_input_decoration.dart';
 
 /// Dropdown of projects, with a "No project" option.

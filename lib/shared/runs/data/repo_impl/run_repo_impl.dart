@@ -1,0 +1,85 @@
+import 'package:test_agent_mobile/shared/runs/data/data_sources/run_control_data_source.dart';
+import 'package:test_agent_mobile/shared/runs/data/data_sources/run_stream_data_source.dart';
+import 'package:test_agent_mobile/core/data/fetch_strategy.dart';
+import 'package:test_agent_mobile/shared/runs/data/models/runs/latest_run_model.dart';
+import 'package:test_agent_mobile/shared/runs/data/data_sources/run_local_data_source.dart';
+import 'package:test_agent_mobile/shared/runs/data/data_sources/run_remote_data_source.dart';
+import 'package:test_agent_mobile/shared/runs/domain/entity/runs_result.dart';
+import 'package:test_agent_mobile/shared/runs/domain/repo/run_repo.dart';
+
+class RunRepoImpl extends RunRepo {
+  final FetchStrategy strategy;
+  final RunLocalDataSource local;
+  final RunRemoteDataSource remote;
+  final RunControlDataSource control;
+  final RunStreamDataSource stream;
+
+  RunRepoImpl({
+    required this.strategy,
+    required this.local,
+    required this.remote,
+    required this.control,
+    required this.stream,
+  });
+
+  @override
+  Future<RunsResult> getRuns({int? limit, int offset = 0}) async {
+    final result = await strategy.load(
+      FetchSource(
+        fetch: () => remote.getRuns(limit: limit, offset: offset),
+        save: local.cacheRuns, // upserts, so pages accumulate in the cache
+        readCache: () => local.getPage(limit: limit, offset: offset),
+        // An empty first page offline means "nothing cached"; an empty later
+        // page just means "no more".
+        hasData: (runs) => offset > 0 || runs.isNotEmpty,
+      ),
+    );
+    return _toResult(result);
+  }
+
+  @override
+  Future<RunsResult> getRunsByProjectId(String projectId) async {
+    final result = await strategy.load(
+      FetchSource(
+        fetch: () => remote.getRunsByProject(projectId),
+        save: local.cacheRuns,
+        readCache: () => local.getByProject(projectId),
+        hasData: isNotEmptyList,
+      ),
+    );
+    return _toResult(result);
+  }
+
+  @override
+  Future<LatestRunModel> getRun(String id) => control.getRun(id);
+
+  @override
+  Future<String> createRun({
+    required String story,
+    String? url,
+    List<({String url, String? role})> targets = const [],
+    String? projectId,
+  }) => control.createRun(
+    story: story,
+    url: url,
+    targets: targets,
+    projectId: projectId,
+  );
+
+  @override
+  Future<void> pauseRun(String id) => control.pause(id);
+
+  @override
+  Future<void> resumeRun(String id) => control.resume(id);
+
+  @override
+  Future<void> cancelRun(String id) => control.cancel(id);
+
+  @override
+  Stream<Map<String, dynamic>> runEvents(String id) => stream.events(id);
+
+  RunsResult _toResult(CachedData<List<LatestRunModel>> result) => RunsResult(
+    runs: result.data,
+    source: result.fromCache ? RunsSource.cache : RunsSource.network,
+  );
+}

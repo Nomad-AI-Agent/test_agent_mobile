@@ -10,12 +10,14 @@ class MultiTargetSection extends StatelessWidget {
   final List<TargetRow> targets;
   final VoidCallback onAddTarget;
   final ValueChanged<String> onRemoveTarget;
+  final void Function(String id, {String? url, String? role}) onTargetChanged;
 
   const MultiTargetSection({
     super.key,
     required this.targets,
     required this.onAddTarget,
     required this.onRemoveTarget,
+    required this.onTargetChanged,
   });
 
   @override
@@ -31,6 +33,8 @@ class MultiTargetSection extends StatelessWidget {
               key: ValueKey(targets[i].id),
               index: i,
               target: targets[i],
+              onUrlChanged: (v) => onTargetChanged(targets[i].id, url: v),
+              onRoleChanged: (v) => onTargetChanged(targets[i].id, role: v),
               onRemove: targets.length > 1
                   ? () => onRemoveTarget(targets[i].id)
                   : null,

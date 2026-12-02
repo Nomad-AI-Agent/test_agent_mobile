@@ -1,5 +1,5 @@
-import 'package:test_agent_mobile/core/network/api_error_handler.dart';
-import 'package:test_agent_mobile/core/network/api_exception.dart';
+import 'package:test_agent_mobile/core/network/errors/api_error_handler.dart';
+import 'package:test_agent_mobile/core/network/errors/api_exception.dart';
 import 'package:test_agent_mobile/features/auth/data/datasource/auth_api.dart';
 import 'package:test_agent_mobile/features/auth/data/models/login/login_request_model.dart';
 import 'package:test_agent_mobile/features/auth/data/models/login/login_response_model.dart';

@@ -6,5 +6,6 @@ class GetProjectUseCase {
 
   GetProjectUseCase({required this.projectsRepo});
 
-  Future<ProjectModel> execute(String id) => projectsRepo.getProject(id);
+  Future<ProjectModel> execute(String id, {bool refresh = false}) =>
+      projectsRepo.getProject(id, refresh: refresh);
 }

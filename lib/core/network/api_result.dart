@@ -1,4 +1,4 @@
-import 'api_error_model.dart';
+import 'package:test_agent_mobile/core/network/errors/api_error_model.dart';
 
 sealed class ApiResult<T> {
   const ApiResult();

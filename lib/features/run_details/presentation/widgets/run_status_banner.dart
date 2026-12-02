@@ -1,7 +1,8 @@
+import 'package:test_agent_mobile/shared/runs/domain/entity/run_status.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
-import 'package:test_agent_mobile/core/run/presentation/helpers/run_formatters.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
+import 'package:test_agent_mobile/shared/runs/presentation/helpers/run_formatters.dart';
 import 'package:test_agent_mobile/features/run_details/domain/run_session_state.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/pulsing_dot.dart';
 
@@ -21,7 +22,7 @@ class RunStatusBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final run = session.run;
-    final status = run.overallStatus.toLowerCase();
+    final status = run.effectiveStatus;
     final stepCount = session.rawSteps.length;
 
     // (icon/dot color, background, title, subtitle, live?)
@@ -81,28 +82,28 @@ class RunStatusBanner extends StatelessWidget {
         session.streamError ?? 'Something went wrong',
         false,
       ),
-      null when run.canceled == true => (
+      null when status == RunStatus.canceled => (
         c.warn,
         c.warnDim,
         'Canceled',
         run.cancelReason ?? 'Stopped before finishing',
         false,
       ),
-      null when run.paused == true || status == 'paused' => (
+      null when status == RunStatus.paused => (
         c.warn,
         c.warnDim,
         'Paused',
         'Checkpoint saved — resume any time',
         false,
       ),
-      null when status == 'pass' => (
+      null when status == RunStatus.pass => (
         c.pass,
         c.passDim,
         'PASSED',
         _finishedLine(run.totalDurationMs, run.passed, run.failed),
         false,
       ),
-      null when status == 'fail' => (
+      null when status == RunStatus.fail => (
         c.fail,
         c.failDim,
         'FAILED',
@@ -112,7 +113,7 @@ class RunStatusBanner extends StatelessWidget {
       null => (
         c.textMuted,
         c.surfaceContainerHighest,
-        status.toUpperCase(),
+        run.overallStatus.toUpperCase(),
         'Waiting for the agent',
         false,
       ),

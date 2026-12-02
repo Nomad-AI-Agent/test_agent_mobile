@@ -1,12 +1,12 @@
 import 'package:test_agent_mobile/features/projects/domain/use_cases/get_project_use_case.dart';
 import 'package:test_agent_mobile/features/projects/domain/use_cases/delete_project_use_case.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/legacy.dart';
-import 'package:test_agent_mobile/core/network/connectivity_provider.dart';
-import 'package:test_agent_mobile/core/di/database_provider.dart';
-import 'package:test_agent_mobile/core/di/network_providers.dart';
+import 'package:test_agent_mobile/core/data/settable_notifier.dart';
+import 'package:test_agent_mobile/core/data/fetch_strategy.dart';
+import 'package:test_agent_mobile/core/storage/database_provider.dart';
+import 'package:test_agent_mobile/core/network/network_providers.dart';
 import 'package:test_agent_mobile/features/projects/data/datasources/projects_api.dart';
-import 'package:test_agent_mobile/features/projects/data/datasources/project_local_data_srouce.dart';
+import 'package:test_agent_mobile/features/projects/data/datasources/project_local_data_source.dart';
 import 'package:test_agent_mobile/features/projects/data/datasources/project_remote_data_source.dart';
 import 'package:test_agent_mobile/features/projects/data/models/project_model.dart';
 import 'package:test_agent_mobile/features/projects/data/repo_impl/projects_repo_impl.dart';
@@ -33,7 +33,8 @@ final projectRepoProvider = Provider<ProjectsRepoImpl>((ref) {
   return ProjectsRepoImpl(
     remote: ref.watch(projectRemoteDataSourceProvider),
     local: ref.watch(projectLocalDataSourceProvider),
-    connectivity: ref.watch(connectivityServiceProvider),
+    networkFirst: ref.watch(networkFirstStrategyProvider),
+    cacheFirst: ref.watch(cacheFirstStrategyProvider),
   );
 });
 final createProjectUsecase = Provider<CreateProjectUseCase>((ref) {
@@ -46,11 +47,14 @@ final getProjectsUseCase = Provider<GetAllProjectsUseCase>((ref) {
   return GetAllProjectsUseCase(projectsRepo: projectRepo);
 });
 
-final searchQueryProvider = StateProvider<String>((ref) => '');
+final projectSearchQueryProvider =
+    NotifierProvider<SettableNotifier<String>, String>(
+      () => SettableNotifier(''),
+    );
 
 final filteredProjectsProvider = Provider<List<ProjectModel>>((ref) {
   final allProjects = ref.watch(projectsListProvider).value?.projects ?? [];
-  final query = ref.watch(searchQueryProvider).trim().toLowerCase();
+  final query = ref.watch(projectSearchQueryProvider).trim().toLowerCase();
   if (query.isEmpty) return allProjects;
   return allProjects
       .where((p) => p.name.toLowerCase().contains(query))

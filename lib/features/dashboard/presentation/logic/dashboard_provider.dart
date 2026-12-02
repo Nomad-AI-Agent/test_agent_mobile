@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:test_agent_mobile/core/local_storage/shared_prefs_provider.dart';
-import 'package:test_agent_mobile/core/network/connectivity_provider.dart';
-import 'package:test_agent_mobile/core/di/network_providers.dart';
+import 'package:test_agent_mobile/core/storage/shared_prefs_provider.dart';
+import 'package:test_agent_mobile/core/data/fetch_strategy.dart';
+import 'package:test_agent_mobile/core/network/network_providers.dart';
 import 'package:test_agent_mobile/features/dashboard/data/data_source/dashboard_api.dart';
 import 'package:test_agent_mobile/features/dashboard/data/data_source/dashboard_local_data_source.dart';
 import 'package:test_agent_mobile/features/dashboard/data/data_source/dashboard_remote_data_source.dart';
@@ -24,7 +24,7 @@ final dashboardLocalDataSourceProvider = Provider<DashboardLocalDataSource>((
 
 final dashboardRepoProvider = Provider<DashboardRepoImpl>((ref) {
   return DashboardRepoImpl(
-    connectivity: ref.watch(connectivityServiceProvider),
+    strategy: ref.watch(networkFirstStrategyProvider),
     dashboardLocalDataSource: ref.watch(dashboardLocalDataSourceProvider),
     dashboardRemoteDataSource: ref.watch(dashboardRemoteDataSourceProvider),
   );

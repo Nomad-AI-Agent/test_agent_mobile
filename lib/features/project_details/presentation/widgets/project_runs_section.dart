@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/widgets/error_state_view.dart';
-import 'package:test_agent_mobile/core/run/data/mapper/run_to_sequence_mapper.dart';
-import 'package:test_agent_mobile/core/widgets/section_title.dart';
-import 'package:test_agent_mobile/core/run/presentation/widgets/sequence_card.dart';
+import 'package:test_agent_mobile/core/design/widgets/error_state_view.dart';
+import 'package:test_agent_mobile/shared/runs/data/mapper/run_to_sequence_mapper.dart';
+import 'package:test_agent_mobile/core/design/widgets/section_title.dart';
+import 'package:test_agent_mobile/shared/runs/presentation/widgets/sequence_card.dart';
 import 'package:test_agent_mobile/features/project_details/presentation/logic/project_details_providers.dart';
 import 'package:test_agent_mobile/features/project_details/presentation/widgets/project_runs_empty.dart';
 

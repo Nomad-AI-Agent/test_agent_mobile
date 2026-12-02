@@ -1,15 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/legacy.dart';
-import 'package:test_agent_mobile/core/run/data/mapper/run_to_sequence_mapper.dart';
-import 'package:test_agent_mobile/core/run/domain/entity/sequence_item.dart';
+import 'package:test_agent_mobile/core/data/settable_notifier.dart';
+import 'package:test_agent_mobile/shared/runs/data/mapper/run_to_sequence_mapper.dart';
+import 'package:test_agent_mobile/shared/runs/domain/entity/sequence_item.dart';
 import 'package:test_agent_mobile/features/history/presentation/logic/history_runs_notifier.dart';
 import 'package:test_agent_mobile/features/history/domain/entity/history_page_data.dart';
 
-final historySearchQueryProvider = StateProvider<String>((ref) => '');
+final historySearchQueryProvider =
+    NotifierProvider<SettableNotifier<String>, String>(
+      () => SettableNotifier(''),
+    );
 
-final historyStatusFilterProvider = StateProvider<HistoryStatusFilter>(
-  (ref) => HistoryStatusFilter.all,
-);
+final historyStatusFilterProvider =
+    NotifierProvider<
+      SettableNotifier<HistoryStatusFilter>,
+      HistoryStatusFilter
+    >(() => SettableNotifier(HistoryStatusFilter.all));
 
 final historySequencesProvider = Provider<List<SequenceItem>>((ref) {
   final runs = ref.watch(historyRunsProvider).value?.runs ?? [];

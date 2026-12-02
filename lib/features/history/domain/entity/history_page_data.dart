@@ -1,4 +1,4 @@
-import 'package:test_agent_mobile/core/run/domain/entity/sequence_item.dart';
+import 'package:test_agent_mobile/shared/runs/domain/entity/sequence_item.dart';
 
 enum HistoryStatusFilter { all, pass, fail, canceled }
 

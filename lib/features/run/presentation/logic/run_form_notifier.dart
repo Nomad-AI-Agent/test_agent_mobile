@@ -1,34 +1,22 @@
 // lib/features/run/presentation/providers/run_form_notifier.dart
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:test_agent_mobile/core/run/presentation/run_provider.dart';
-import 'package:test_agent_mobile/core/run/presentation/runs_revision_provider.dart';
+import 'package:test_agent_mobile/core/auth/session_provider.dart';
+import 'package:test_agent_mobile/shared/runs/presentation/run_provider.dart';
+import 'package:test_agent_mobile/shared/runs/presentation/runs_revision_provider.dart';
 import 'package:test_agent_mobile/features/run/data/models/run_form_state.dart';
 import 'package:test_agent_mobile/features/run/data/models/target_row.dart';
 
+/// The "launch a run" form. Holds plain values only; the text fields that
+/// edit them own their text controllers.
 class RunFormNotifier extends Notifier<RunFormState> {
-  final TextEditingController urlController = TextEditingController();
-  final TextEditingController userStoryController = TextEditingController();
-
   @override
   RunFormState build() {
-    userStoryController.addListener(_onUserStoryChanged);
-
-    ref.onDispose(() {
-      urlController.dispose();
-      userStoryController.removeListener(_onUserStoryChanged);
-      userStoryController.dispose();
-      for (final t in state.targets) {
-        t.dispose();
-      }
-    });
-
-    return RunFormState(targets: [TargetRow(id: UniqueKey().toString())]);
+    ref.watch(sessionEpochProvider); // a new user starts with an empty form
+    return RunFormState(targets: [_newTarget()]);
   }
 
-  void _onUserStoryChanged() {
-    state = state.copyWith(userStory: userStoryController.text);
-  }
+  static TargetRow _newTarget() => TargetRow(id: UniqueKey().toString());
 
   void setProject(String? id) {
     state = state.copyWith(selectedProjectId: () => id);
@@ -38,23 +26,28 @@ class RunFormNotifier extends Notifier<RunFormState> {
     state = state.copyWith(multiRoleEnabled: value);
   }
 
-  void setUrlFromRecent(String url) {
-    urlController.text = url;
+  void setUrl(String url) => state = state.copyWith(url: url);
+
+  void setStory(String story) => state = state.copyWith(userStory: story);
+
+  void updateTarget(String id, {String? url, String? role}) {
+    state = state.copyWith(
+      targets: [
+        for (final t in state.targets)
+          t.id == id ? t.copyWith(url: url, role: role) : t,
+      ],
+    );
   }
 
   void addTarget() {
-    final next = [...state.targets, TargetRow(id: UniqueKey().toString())];
-    state = state.copyWith(targets: next);
+    state = state.copyWith(targets: [...state.targets, _newTarget()]);
   }
 
   void removeTarget(String id) {
     if (state.targets.length <= 1) return;
-
-    final removed = state.targets.firstWhere((t) => t.id == id);
-    final next = state.targets.where((t) => t.id != id).toList();
-
-    state = state.copyWith(targets: next);
-    removed.dispose();
+    state = state.copyWith(
+      targets: state.targets.where((t) => t.id != id).toList(),
+    );
   }
 
   /// Creates the run on the server (POST /runs) and returns its id.
@@ -63,16 +56,13 @@ class RunFormNotifier extends Notifier<RunFormState> {
   Future<String?> submit() async {
     if (!state.canSubmit) return null;
 
-    final story = userStoryController.text.trim();
-    final url = _normalizeUrl(urlController.text);
+    final story = state.userStory.trim();
+    final url = _normalizeUrl(state.url);
     final targets = state.multiRoleEnabled
         ? [
             for (final t in state.targets)
-              if (t.urlController.text.trim().isNotEmpty)
-                (
-                  url: _normalizeUrl(t.urlController.text),
-                  role: t.roleController.text.trim(),
-                ),
+              if (t.url.trim().isNotEmpty)
+                (url: _normalizeUrl(t.url), role: t.role.trim()),
           ]
         : <({String url, String? role})>[];
 
@@ -83,7 +73,7 @@ class RunFormNotifier extends Notifier<RunFormState> {
     state = state.copyWith(isSubmitting: true);
     try {
       final runId = await ref
-          .read(runControlDataSourceProvider)
+          .read(runRepoProvider)
           .createRun(
             story: story,
             url: url,

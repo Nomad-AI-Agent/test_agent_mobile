@@ -1,6 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/screenshot_image.dart';
 
 /// Big "what the agent sees" frame showing the latest screenshot. While the
@@ -79,7 +79,11 @@ class LiveScreenshotView extends StatelessWidget {
                           key: const ValueKey('empty'),
                           isLive: isLive,
                         )
-                      : ScreenshotImage(key: ValueKey(url), url: url!),
+                      : ScreenshotImage(
+                          key: ValueKey(url),
+                          url: url!,
+                          decodeWidth: 400,
+                        ),
                 ),
               ),
             ),

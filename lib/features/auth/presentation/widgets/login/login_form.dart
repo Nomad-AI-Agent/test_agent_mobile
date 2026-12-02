@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/routing/routes.dart';
+import 'package:test_agent_mobile/shared/routes.dart';
 import 'package:test_agent_mobile/features/auth/data/models/login/login_request_model.dart';
 import 'package:test_agent_mobile/features/auth/presentation/logic/login_notifier.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/common/auth_email_field.dart';

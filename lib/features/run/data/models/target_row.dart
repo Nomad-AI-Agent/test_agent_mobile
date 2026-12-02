@@ -1,19 +1,12 @@
-import 'package:material_ui/material_ui.dart';
-
+/// One role target in multi-role mode (plain data; the text fields that
+/// edit it own their controllers).
 class TargetRow {
   final String id;
-  final TextEditingController urlController;
-  final TextEditingController roleController;
+  final String url;
+  final String role;
 
-  TargetRow({
-    required this.id,
-    TextEditingController? urlController,
-    TextEditingController? roleController,
-  }) : urlController = urlController ?? TextEditingController(),
-       roleController = roleController ?? TextEditingController();
+  const TargetRow({required this.id, this.url = '', this.role = ''});
 
-  void dispose() {
-    urlController.dispose();
-    roleController.dispose();
-  }
+  TargetRow copyWith({String? url, String? role}) =>
+      TargetRow(id: id, url: url ?? this.url, role: role ?? this.role);
 }

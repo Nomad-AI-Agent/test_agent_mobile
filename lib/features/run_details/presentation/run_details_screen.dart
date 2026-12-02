@@ -3,12 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/network/api_const.dart';
-import 'package:test_agent_mobile/core/network/api_exception.dart';
-import 'package:test_agent_mobile/core/run/data/models/runs/run_step_model.dart';
-import 'package:test_agent_mobile/core/run/domain/run_status_rules.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
-import 'package:test_agent_mobile/core/widgets/error_state_view.dart';
-import 'package:test_agent_mobile/core/widgets/section_title.dart';
+import 'package:test_agent_mobile/core/network/errors/api_exception.dart';
+import 'package:test_agent_mobile/shared/runs/data/models/runs/run_step_model.dart';
+import 'package:test_agent_mobile/shared/runs/domain/entity/run_status.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
+import 'package:test_agent_mobile/core/design/widgets/error_state_view.dart';
+import 'package:test_agent_mobile/core/design/widgets/section_title.dart';
 import 'package:test_agent_mobile/features/run_details/domain/run_session_state.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/logic/run_session_notifier.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/live_screenshot_view.dart';
@@ -45,9 +45,7 @@ class RunDetailsScreen extends ConsumerWidget {
       body = _RunBody(runId: runId, session: session);
     }
 
-    final isLive =
-        session != null &&
-        (session.isLive || RunStatusRules.isActive(session.run));
+    final isLive = session != null && (session.isLive || session.run.isActive);
 
     return Scaffold(
       backgroundColor: context.colors.surface,
@@ -134,9 +132,9 @@ class _RunBody extends ConsumerWidget {
     final notifier = ref.read(runSessionProvider(runId).notifier);
     final run = session.run;
     final steps = session.steps;
-    final status = RunStatusRules.statusOf(run);
-    final active = RunStatusRules.isActive(run);
-    final paused = run.paused == true;
+    final status = run.effectiveStatus;
+    final active = run.isActive;
+    final paused = status == RunStatus.paused;
     final isLive = session.isLive || active;
 
     // Screenshots in step order, for the live frame and the gallery.
@@ -168,89 +166,115 @@ class _RunBody extends ConsumerWidget {
       color: context.colors.primary,
       backgroundColor: context.colors.surfaceContainerLow,
       onRefresh: notifier.refresh,
-      child: ListView(
+      child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 32.h),
-        children: [
-          RunStatusBanner(session: session, onReconnect: notifier.reconnect),
-          if (showControls) ...[
-            SizedBox(height: 10.h),
-            RunControls(
-              canPause: active && !paused && status != 'pause_requested',
-              canResume: paused,
-              canCancel: active || paused,
-              busy: session.busy,
-              onPause: () =>
-                  _act(context, notifier.pause, "Couldn't pause the run."),
-              onResume: () =>
-                  _act(context, notifier.resume, "Couldn't resume the run."),
-              onCancel: () => _confirmStop(
-                context,
-                () => _act(context, notifier.cancel, "Couldn't stop the run."),
-              ),
-            ),
-          ],
-          SizedBox(height: 16.h),
-          if (finished) ...[
-            RecordingCard(
-              posterUrl: gallery.isEmpty ? null : gallery.first.url,
-              onPlay: () =>
-                  RunVideoPage.open(context, ApiConst.videoUrl(runId)),
-            ),
-            SizedBox(height: 14.h),
-            if (summary.isNotEmpty) ...[
-              RunSummaryCard(summary: summary),
-              SizedBox(height: 14.h),
-            ],
-          ] else ...[
-            LiveScreenshotView(
-              url: latest?.shot.url,
-              caption: latest?.shot.caption ?? run.url,
-              isLive: isLive,
-              onTap: () => ScreenshotGalleryPage.open(
-                context,
-                gallery,
-                initialIndex: gallery.length - 1,
-              ),
-            ),
-            SizedBox(height: 14.h),
-          ],
-          RunStoryCard(run: run),
-          SizedBox(height: 24.h),
-          SectionTitle(title: 'Steps', count: steps.length),
-          SizedBox(height: 14.h),
-          if (steps.isEmpty)
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 16.h),
-              child: Text(
-                isLive
-                    ? 'The agent is getting started…'
-                    : 'No steps were recorded for this run.',
-                style: TextStyle(
-                  fontSize: 13.sp,
-                  color: context.colors.textMuted,
+        slivers: [
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 0),
+            sliver: SliverList.list(
+              children: [
+                RunStatusBanner(
+                  session: session,
+                  onReconnect: notifier.reconnect,
                 ),
-              ),
-            )
-          else
-            for (var i = 0; i < steps.length; i++)
-              StepTile(
-                key: ValueKey('step-$i'),
-                number: i + 1,
-                step: steps[i],
-                role: roleOf(steps[i]),
-                isLive: isLive,
-                isLast: i == steps.length - 1,
-                screenshotUrl: ApiConst.screenshotUrl(
-                  runId,
-                  steps[i].screenshot,
-                ),
-                onOpenScreenshot: () => ScreenshotGalleryPage.open(
-                  context,
-                  gallery,
-                  initialIndex: shots.indexWhere((s) => s.stepIndex == i),
-                ),
-              ),
+                if (showControls) ...[
+                  SizedBox(height: 10.h),
+                  RunControls(
+                    canPause: active && status != RunStatus.pauseRequested,
+                    canResume: paused,
+                    canCancel: active || paused,
+                    busy: session.busy,
+                    onPause: () => _act(
+                      context,
+                      notifier.pause,
+                      "Couldn't pause the run.",
+                    ),
+                    onResume: () => _act(
+                      context,
+                      notifier.resume,
+                      "Couldn't resume the run.",
+                    ),
+                    onCancel: () => _confirmStop(
+                      context,
+                      () => _act(
+                        context,
+                        notifier.cancel,
+                        "Couldn't stop the run.",
+                      ),
+                    ),
+                  ),
+                ],
+                SizedBox(height: 16.h),
+                if (finished) ...[
+                  RecordingCard(
+                    posterUrl: gallery.isEmpty ? null : gallery.first.url,
+                    onPlay: () =>
+                        RunVideoPage.open(context, ApiConst.videoUrl(runId)),
+                  ),
+                  SizedBox(height: 14.h),
+                  if (summary.isNotEmpty) ...[
+                    RunSummaryCard(summary: summary),
+                    SizedBox(height: 14.h),
+                  ],
+                ] else ...[
+                  LiveScreenshotView(
+                    url: latest?.shot.url,
+                    caption: latest?.shot.caption ?? run.url,
+                    isLive: isLive,
+                    onTap: () => ScreenshotGalleryPage.open(
+                      context,
+                      gallery,
+                      initialIndex: gallery.length - 1,
+                    ),
+                  ),
+                  SizedBox(height: 14.h),
+                ],
+                RunStoryCard(run: run),
+                SizedBox(height: 24.h),
+                SectionTitle(title: 'Steps', count: steps.length),
+                SizedBox(height: 14.h),
+              ],
+            ),
+          ),
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 32.h),
+            sliver: steps.isEmpty
+                ? SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 16.h),
+                      child: Text(
+                        isLive
+                            ? 'The agent is getting started…'
+                            : 'No steps were recorded for this run.',
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          color: context.colors.textMuted,
+                        ),
+                      ),
+                    ),
+                  )
+                // Built lazily: long runs only build the steps on screen.
+                : SliverList.builder(
+                    itemCount: steps.length,
+                    itemBuilder: (context, i) => StepTile(
+                      key: ValueKey('step-$i'),
+                      number: i + 1,
+                      step: steps[i],
+                      role: roleOf(steps[i]),
+                      isLive: isLive,
+                      isLast: i == steps.length - 1,
+                      screenshotUrl: ApiConst.screenshotUrl(
+                        runId,
+                        steps[i].screenshot,
+                      ),
+                      onOpenScreenshot: () => ScreenshotGalleryPage.open(
+                        context,
+                        gallery,
+                        initialIndex: shots.indexWhere((s) => s.stepIndex == i),
+                      ),
+                    ),
+                  ),
+          ),
         ],
       ),
     );

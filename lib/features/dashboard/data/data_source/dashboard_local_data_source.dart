@@ -1,10 +1,12 @@
+import 'package:test_agent_mobile/core/auth/user_data_cache.dart';
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:test_agent_mobile/features/dashboard/data/models/dashboard_status_model.dart';
 
-abstract class DashboardLocalDataSource {
+abstract class DashboardLocalDataSource implements UserDataCache {
   Future<DashboardStatusModel?> getCached();
   Future<void> cacheStatus(DashboardStatusModel status);
+  @override
   Future<void> clear();
 }
 

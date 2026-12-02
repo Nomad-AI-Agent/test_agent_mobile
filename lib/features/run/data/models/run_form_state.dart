@@ -5,6 +5,7 @@ class RunFormState {
   final String? selectedProjectId;
   final bool multiRoleEnabled;
   final List<TargetRow> targets;
+  final String url;
   final String userStory;
   final bool isSubmitting;
 
@@ -12,6 +13,7 @@ class RunFormState {
     required this.targets,
     this.selectedProjectId,
     this.multiRoleEnabled = false,
+    this.url = '',
     this.userStory = '',
     this.isSubmitting = false,
   });
@@ -22,6 +24,7 @@ class RunFormState {
     String? Function()? selectedProjectId,
     bool? multiRoleEnabled,
     List<TargetRow>? targets,
+    String? url,
     String? userStory,
     bool? isSubmitting,
   }) {
@@ -31,6 +34,7 @@ class RunFormState {
           : this.selectedProjectId,
       multiRoleEnabled: multiRoleEnabled ?? this.multiRoleEnabled,
       targets: targets ?? this.targets,
+      url: url ?? this.url,
       userStory: userStory ?? this.userStory,
       isSubmitting: isSubmitting ?? this.isSubmitting,
     );

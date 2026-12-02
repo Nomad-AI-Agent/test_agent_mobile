@@ -1,10 +1,9 @@
 import 'dart:async';
 
-import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:test_agent_mobile/core/run/data/models/runs/latest_run_model.dart';
-import 'package:test_agent_mobile/core/run/domain/run_status_rules.dart';
-import 'package:test_agent_mobile/core/run/presentation/run_provider.dart';
+import 'package:test_agent_mobile/shared/runs/data/models/runs/latest_run_model.dart';
+import 'package:test_agent_mobile/shared/runs/domain/entity/run_status.dart';
+import 'package:test_agent_mobile/shared/runs/presentation/run_provider.dart';
 import 'package:test_agent_mobile/features/run_details/domain/run_session_state.dart';
 
 /// Loads one run and, while it's active, follows its live event stream.
@@ -14,7 +13,6 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
 
   final String runId;
 
-  CancelToken? _streamToken;
   StreamSubscription<Map<String, dynamic>>? _sub;
   Timer? _pollTimer;
 
@@ -23,7 +21,7 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
   @override
   Future<RunSessionState> build() async {
     ref.onDispose(_dispose);
-    final run = await ref.read(runControlDataSourceProvider).getRun(runId);
+    final run = await ref.read(runRepoProvider).getRun(runId);
     final initial = RunSessionState(run: run, rawSteps: _stepsOf(run));
     // Start streaming after the first state is published.
     Future.microtask(_afterUpdate);
@@ -37,19 +35,16 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
     state = AsyncData(
       _s.copyWith(live: () => LiveStatus.connecting, streamError: () => null),
     );
-    final token = _streamToken = CancelToken();
     _sub = ref
-        .read(runStreamDataSourceProvider)
-        .connect(runId, cancelToken: token)
+        .read(runRepoProvider)
+        .runEvents(runId)
         .listen(
           _onEvent,
           onError: (Object e) {
-            if (token.isCancelled) return;
             _closeStream(LiveStatus.disconnected);
             _refetch();
           },
           onDone: () {
-            if (token.isCancelled) return;
             _closeStream(null);
             _refetch();
           },
@@ -58,8 +53,6 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
   }
 
   void _closeStream(LiveStatus? finalStatus) {
-    _streamToken?.cancel();
-    _streamToken = null;
     _sub?.cancel();
     _sub = null;
     if (state.hasValue) {
@@ -76,7 +69,7 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
           _s.copyWith(
             rawSteps: _mergeStep(_s.rawSteps, data),
             live: () => LiveStatus.running,
-            run: run.copyWith(overallStatus: 'running'),
+            run: run.copyWith(overallStatus: RunStatus.running.wire),
           ),
         );
       case 'cancel_requested':
@@ -93,12 +86,17 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
         state = AsyncData(
           _s.copyWith(
             live: () => LiveStatus.pauseRequested,
-            run: run.copyWith(overallStatus: 'pause_requested'),
+            run: run.copyWith(overallStatus: RunStatus.pauseRequested.wire),
           ),
         );
       case 'paused':
         state = AsyncData(
-          _s.copyWith(run: run.copyWith(paused: true, overallStatus: 'paused')),
+          _s.copyWith(
+            run: run.copyWith(
+              paused: true,
+              overallStatus: RunStatus.paused.wire,
+            ),
+          ),
         );
         _closeStream(null);
         _refetch();
@@ -106,7 +104,10 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
         state = AsyncData(
           _s.copyWith(
             live: () => LiveStatus.running,
-            run: run.copyWith(paused: false, overallStatus: 'running'),
+            run: run.copyWith(
+              paused: false,
+              overallStatus: RunStatus.running.wire,
+            ),
           ),
         );
       case 'finished':
@@ -171,7 +172,7 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
 
   Future<void> _refetch() async {
     try {
-      final fresh = await ref.read(runControlDataSourceProvider).getRun(runId);
+      final fresh = await ref.read(runRepoProvider).getRun(runId);
       if (!state.hasValue) return;
       final serverSteps = _stepsOf(fresh);
       state = AsyncData(
@@ -191,9 +192,9 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
   void _afterUpdate() {
     if (!state.hasValue) return;
     final run = _s.run;
-    if (RunStatusRules.shouldStream(run) && _sub == null) _openStream();
+    if (run.shouldStream && _sub == null) _openStream();
 
-    final wantsPoll = RunStatusRules.needsPolling(run);
+    final wantsPoll = run.needsPolling;
     if (wantsPoll && _pollTimer == null) {
       _pollTimer = Timer.periodic(
         const Duration(milliseconds: 1500),
@@ -212,7 +213,6 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
 
   void _dispose() {
     _pollTimer?.cancel();
-    _streamToken?.cancel();
     _sub?.cancel();
   }
 
@@ -220,20 +220,21 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
 
   Future<void> pause() => _control(
     RunAction.pause,
-    optimistic: (r) => r.copyWith(overallStatus: 'pause_requested'),
-    call: () => ref.read(runControlDataSourceProvider).pause(runId),
+    optimistic: (r) => r.copyWith(overallStatus: RunStatus.pauseRequested.wire),
+    call: () => ref.read(runRepoProvider).pauseRun(runId),
   );
 
   Future<void> resume() => _control(
     RunAction.resume,
-    optimistic: (r) => r.copyWith(paused: false, overallStatus: 'resuming'),
-    call: () => ref.read(runControlDataSourceProvider).resume(runId),
+    optimistic: (r) =>
+        r.copyWith(paused: false, overallStatus: RunStatus.resuming.wire),
+    call: () => ref.read(runRepoProvider).resumeRun(runId),
   );
 
   Future<void> cancel() => _control(
     RunAction.cancel,
     optimistic: (r) => r.copyWith(canceled: true),
-    call: () => ref.read(runControlDataSourceProvider).cancel(runId),
+    call: () => ref.read(runRepoProvider).cancelRun(runId),
   );
 
   Future<void> _control(

@@ -1,5 +1,5 @@
-import 'package:test_agent_mobile/core/run/data/models/runs/latest_run_model.dart';
-import 'package:test_agent_mobile/core/run/data/models/runs/run_step_model.dart';
+import 'package:test_agent_mobile/shared/runs/data/models/runs/latest_run_model.dart';
+import 'package:test_agent_mobile/shared/runs/data/models/runs/run_step_model.dart';
 
 /// Connection state of the live event stream.
 enum LiveStatus {
@@ -37,9 +37,13 @@ class RunSessionState {
 
   bool get isLive => live != null;
 
-  List<RunStepModel> get steps => [
+  /// Parsed steps, computed once per state (the stream creates a new state
+  /// for every event, and the UI reads this several times per build).
+  List<RunStepModel> get steps => _parsedSteps[this] ??= [
     for (final s in rawSteps) RunStepModel.fromJson(s),
   ];
+
+  static final _parsedSteps = Expando<List<RunStepModel>>('steps');
 
   RunSessionState copyWith({
     LatestRunModel? run,

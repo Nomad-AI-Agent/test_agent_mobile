@@ -1,7 +1,8 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/styles/app_palette.dart';
-import 'package:test_agent_mobile/core/widgets/theme_toggle_button.dart';
+import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
+import 'package:test_agent_mobile/core/design/widgets/sign_out_button.dart';
+import 'package:test_agent_mobile/core/design/widgets/theme_toggle_button.dart';
 
 /// Date label, time-of-day greeting and theme toggle.
 class DashboardHeader extends StatelessWidget {
@@ -79,6 +80,8 @@ class DashboardHeader extends StatelessWidget {
           ),
         ),
         const ThemeToggleButton(),
+        SizedBox(width: 8.w),
+        const SignOutButton(),
       ],
     );
   }

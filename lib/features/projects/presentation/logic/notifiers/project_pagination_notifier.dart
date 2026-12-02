@@ -6,7 +6,7 @@ const int projectsPageSize = 4;
 class ProjectsPaginationNotifier extends Notifier<int> {
   @override
   int build() {
-    ref.listen(searchQueryProvider, (previous, next) {
+    ref.listen(projectSearchQueryProvider, (previous, next) {
       if (previous != next) {
         state = 1;
       }
