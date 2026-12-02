@@ -113,11 +113,32 @@ class ApiErrorHandler {
     }
 
     if (map != null) {
+      final detail = _detailMessage(map['detail']);
+      if (detail != null) return detail;
       final rawMsg = map['message'] ?? map['error'] ?? map['msg'];
       if (rawMsg != null) return rawMsg.toString();
     }
 
     return 'Server returned an unexpected response';
+  }
+
+  /// FastAPI puts the reason in `detail`: either a string, or (for 422
+  /// validation errors) a list like `[{"loc": ["body", "email"], "msg": "..."}]`.
+  static String? _detailMessage(dynamic detail) {
+    if (detail is String && detail.isNotEmpty) return detail;
+    if (detail is List && detail.isNotEmpty) {
+      final first = detail.first;
+      if (first is Map) {
+        final msg = first['msg']?.toString();
+        final loc = first['loc'];
+        final field = loc is List && loc.isNotEmpty
+            ? loc.last.toString()
+            : null;
+        if (msg != null) return field == null ? msg : '$field: $msg';
+      }
+      return first.toString();
+    }
+    return null;
   }
 
   static String? _extractErrorCode(Response? response) {

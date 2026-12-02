@@ -8,7 +8,8 @@ abstract class RegisterRequestModel with _$RegisterRequestModel {
   const factory RegisterRequestModel({
     required String email,
     required String username,
-    required String fullname,
+    // Backend expects snake_case `full_name` (same as the website).
+    @JsonKey(name: 'full_name') required String fullname,
     required String password,
   }) = _RegisterRequestModel;
 

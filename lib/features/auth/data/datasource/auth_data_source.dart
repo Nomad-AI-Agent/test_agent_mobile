@@ -1,3 +1,5 @@
+import 'package:test_agent_mobile/core/network/api_error_handler.dart';
+import 'package:test_agent_mobile/core/network/api_exception.dart';
 import 'package:test_agent_mobile/core/network/api_service.dart';
 import 'package:test_agent_mobile/features/auth/data/models/login/login_request_model.dart';
 import 'package:test_agent_mobile/features/auth/data/models/login/login_response_model.dart';
@@ -14,13 +16,20 @@ class AuthDataSourceImpl implements AuthDataSource {
   AuthDataSourceImpl({required this.apiService});
 
   @override
-  Future<LoginResponseModel> login(LoginRequestModel body) async {
-    final response = await apiService.login(body.toJson());
-    return response;
-  }
+  Future<LoginResponseModel> login(LoginRequestModel body) =>
+      _guard(() => apiService.login(body.toJson()));
 
   @override
-  Future<void> register(RegisterRequestModel body) async {
-    await apiService.register(body.toJson());
+  Future<void> register(RegisterRequestModel body) =>
+      _guard(() => apiService.register(body.toJson()));
+
+  /// Turns network/server failures into an [ApiException] whose message is
+  /// the server's own reason (e.g. "Email already registered").
+  Future<T> _guard<T>(Future<T> Function() request) async {
+    try {
+      return await request();
+    } catch (e) {
+      throw ApiException(ApiErrorHandler.handle(e));
+    }
   }
 }

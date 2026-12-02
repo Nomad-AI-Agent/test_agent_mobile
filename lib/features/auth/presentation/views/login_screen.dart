@@ -3,6 +3,7 @@ import 'package:test_agent_mobile/features/auth/presentation/widgets/common/auth
 import 'package:test_agent_mobile/features/auth/presentation/widgets/login/login_form.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:test_agent_mobile/core/network/api_exception.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:test_agent_mobile/core/routing/routes.dart';
@@ -37,6 +38,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   String _mapErrorToMessage(Object error) {
+    // Show the server's reason (e.g. "Email already registered") when we have it.
+    if (error is ApiException && error.message.isNotEmpty) return error.message;
     return 'Login failed. Please check your credentials and try again.';
   }
 
