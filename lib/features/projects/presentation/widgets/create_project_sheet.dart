@@ -2,7 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:test_agent_mobile/features/projects/data/models/create_project_model.dart';
-import 'package:test_agent_mobile/features/projects/presentation/logic/notifiers/create_project_notifier.dart';
+import 'package:test_agent_mobile/core/data/command/command_runner.dart';
+import 'package:test_agent_mobile/core/design/widgets/command_feedback.dart';
+import 'package:test_agent_mobile/features/projects/domain/commands/project_commands.dart';
+import 'package:test_agent_mobile/features/projects/presentation/logic/notifiers/get_projects_notifier.dart';
+import 'package:test_agent_mobile/features/projects/presentation/logic/project_provider.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/labeled_form_field.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/sheet_action_button.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/sheet_drag_handle.dart';
@@ -31,34 +35,25 @@ class _CreateProjectSheetState extends ConsumerState<CreateProjectSheet> {
   Future<void> _handleCreate() async {
     if (!_formKey.currentState!.validate()) return;
 
-    final success = await ref
-        .read(createProjectNotifierProvider.notifier)
-        .createProject(
-          createProjectModel: CreateProjectModel(
-            name: _nameController.text.trim(),
-            description: _descriptionController.text.trim(),
-          ),
-        );
-    if (success && mounted) {
-      Navigator.pop(context);
-    }
+    final result = await runCommand(
+      context,
+      ref,
+      CreateProjectCommand(
+        ref.read(createProjectUsecase),
+        CreateProjectModel(
+          name: _nameController.text.trim(),
+          description: _descriptionController.text.trim(),
+        ),
+      ),
+    );
+    if (!result.isSuccess) return; // the reason is already shown
+    await ref.read(projectsListProvider.notifier).refresh();
+    if (mounted) Navigator.pop(context);
   }
 
   @override
   Widget build(BuildContext context) {
-    final createState = ref.watch(createProjectNotifierProvider);
-    final isLoading = createState.isLoading;
-
-    ref.listen<AsyncValue<void>>(createProjectNotifierProvider, (
-      previous,
-      next,
-    ) {
-      if (next.hasError && !next.isLoading) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to create project: ${next.error}')),
-        );
-      }
-    });
+    final isLoading = ref.watch(isCommandRunningProvider('create_project'));
 
     return Padding(
       padding: EdgeInsets.only(
