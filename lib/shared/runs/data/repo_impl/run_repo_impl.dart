@@ -1,3 +1,4 @@
+import 'package:test_agent_mobile/core/network/errors/api_exception.dart';
 import 'package:test_agent_mobile/shared/runs/data/data_sources/run_control_data_source.dart';
 import 'package:test_agent_mobile/shared/runs/data/data_sources/run_stream_data_source.dart';
 import 'package:test_agent_mobile/core/data/fetch_strategy.dart';
@@ -50,8 +51,24 @@ class RunRepoImpl extends RunRepo {
     return _toResult(result);
   }
 
+  /// Fresh from the server, and saved on the device. When the network is
+  /// unavailable, the saved copy is returned instead (so a run can be opened
+  /// offline). "Not found" / "not yours" (404 / 403) are never answered from
+  /// the cache, so a deleted run shows as unavailable.
   @override
-  Future<LatestRunModel> getRun(String id) => control.getRun(id);
+  Future<LatestRunModel> getRun(String id) async {
+    try {
+      final run = await control.getRun(id);
+      await local.cacheRuns([run]);
+      return run;
+    } on ApiException catch (e) {
+      if (e.error.isNetworkError) {
+        final cached = await local.getById(id);
+        if (cached != null) return cached;
+      }
+      rethrow;
+    }
+  }
 
   @override
   Future<String> createRun({
