@@ -3,12 +3,14 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:async' as _i6;
+import 'dart:async' as _i8;
 
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:test_agent_mobile/core/network/api_service.dart' as _i5;
+import 'package:test_agent_mobile/core/network/api_service.dart' as _i7;
+import 'package:test_agent_mobile/core/run/data/models/runs/create_run_response_model.dart'
+    as _i5;
 import 'package:test_agent_mobile/core/run/data/models/runs/latest_run_model.dart'
-    as _i7;
+    as _i6;
 import 'package:test_agent_mobile/features/auth/data/models/login/login_response_model.dart'
     as _i2;
 import 'package:test_agent_mobile/features/dashboard/data/models/dashboard_status_model.dart'
@@ -48,89 +50,153 @@ class _FakeDashboardStatusModel_2 extends _i1.SmartFake
     : super(parent, parentInvocation);
 }
 
+class _FakeCreateRunResponseModel_3 extends _i1.SmartFake
+    implements _i5.CreateRunResponseModel {
+  _FakeCreateRunResponseModel_3(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
+class _FakeLatestRunModel_4 extends _i1.SmartFake
+    implements _i6.LatestRunModel {
+  _FakeLatestRunModel_4(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
 /// A class which mocks [ApiService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockApiService extends _i1.Mock implements _i5.ApiService {
+class MockApiService extends _i1.Mock implements _i7.ApiService {
   MockApiService() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i6.Future<_i2.LoginResponseModel> login(Map<String, dynamic>? body) =>
+  _i8.Future<_i2.LoginResponseModel> login(Map<String, dynamic>? body) =>
       (super.noSuchMethod(
             Invocation.method(#login, [body]),
-            returnValue: _i6.Future<_i2.LoginResponseModel>.value(
+            returnValue: _i8.Future<_i2.LoginResponseModel>.value(
               _FakeLoginResponseModel_0(
                 this,
                 Invocation.method(#login, [body]),
               ),
             ),
           )
-          as _i6.Future<_i2.LoginResponseModel>);
+          as _i8.Future<_i2.LoginResponseModel>);
 
   @override
-  _i6.Future<void> register(Map<String, dynamic>? body) =>
+  _i8.Future<void> register(Map<String, dynamic>? body) =>
       (super.noSuchMethod(
             Invocation.method(#register, [body]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i8.Future<void>.value(),
+            returnValueForMissingStub: _i8.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i8.Future<void>);
 
   @override
-  _i6.Future<List<_i3.ProjectModel>> getProjects() =>
+  _i8.Future<List<_i3.ProjectModel>> getProjects() =>
       (super.noSuchMethod(
             Invocation.method(#getProjects, []),
-            returnValue: _i6.Future<List<_i3.ProjectModel>>.value(
+            returnValue: _i8.Future<List<_i3.ProjectModel>>.value(
               <_i3.ProjectModel>[],
             ),
           )
-          as _i6.Future<List<_i3.ProjectModel>>);
+          as _i8.Future<List<_i3.ProjectModel>>);
 
   @override
-  _i6.Future<void> createProject(Map<String, dynamic>? body) =>
+  _i8.Future<void> createProject(Map<String, dynamic>? body) =>
       (super.noSuchMethod(
             Invocation.method(#createProject, [body]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i8.Future<void>.value(),
+            returnValueForMissingStub: _i8.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i8.Future<void>);
 
   @override
-  _i6.Future<_i3.ProjectModel> getProject(String? id) =>
+  _i8.Future<_i3.ProjectModel> getProject(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#getProject, [id]),
-            returnValue: _i6.Future<_i3.ProjectModel>.value(
+            returnValue: _i8.Future<_i3.ProjectModel>.value(
               _FakeProjectModel_1(this, Invocation.method(#getProject, [id])),
             ),
           )
-          as _i6.Future<_i3.ProjectModel>);
+          as _i8.Future<_i3.ProjectModel>);
 
   @override
-  _i6.Future<void> deleteProject(String? id) =>
+  _i8.Future<void> deleteProject(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#deleteProject, [id]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i8.Future<void>.value(),
+            returnValueForMissingStub: _i8.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i8.Future<void>);
 
   @override
-  _i6.Future<_i4.DashboardStatusModel> getDashboardStatus() =>
+  _i8.Future<_i4.DashboardStatusModel> getDashboardStatus() =>
       (super.noSuchMethod(
             Invocation.method(#getDashboardStatus, []),
-            returnValue: _i6.Future<_i4.DashboardStatusModel>.value(
+            returnValue: _i8.Future<_i4.DashboardStatusModel>.value(
               _FakeDashboardStatusModel_2(
                 this,
                 Invocation.method(#getDashboardStatus, []),
               ),
             ),
           )
-          as _i6.Future<_i4.DashboardStatusModel>);
+          as _i8.Future<_i4.DashboardStatusModel>);
 
   @override
-  _i6.Future<List<_i7.LatestRunModel>> getRuns({
+  _i8.Future<_i5.CreateRunResponseModel> createRun(
+    Map<String, dynamic>? body,
+  ) =>
+      (super.noSuchMethod(
+            Invocation.method(#createRun, [body]),
+            returnValue: _i8.Future<_i5.CreateRunResponseModel>.value(
+              _FakeCreateRunResponseModel_3(
+                this,
+                Invocation.method(#createRun, [body]),
+              ),
+            ),
+          )
+          as _i8.Future<_i5.CreateRunResponseModel>);
+
+  @override
+  _i8.Future<_i6.LatestRunModel> getRun(String? id) =>
+      (super.noSuchMethod(
+            Invocation.method(#getRun, [id]),
+            returnValue: _i8.Future<_i6.LatestRunModel>.value(
+              _FakeLatestRunModel_4(this, Invocation.method(#getRun, [id])),
+            ),
+          )
+          as _i8.Future<_i6.LatestRunModel>);
+
+  @override
+  _i8.Future<void> cancelRun(String? id, Map<String, dynamic>? body) =>
+      (super.noSuchMethod(
+            Invocation.method(#cancelRun, [id, body]),
+            returnValue: _i8.Future<void>.value(),
+            returnValueForMissingStub: _i8.Future<void>.value(),
+          )
+          as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> pauseRun(String? id, Map<String, dynamic>? body) =>
+      (super.noSuchMethod(
+            Invocation.method(#pauseRun, [id, body]),
+            returnValue: _i8.Future<void>.value(),
+            returnValueForMissingStub: _i8.Future<void>.value(),
+          )
+          as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> resumeRun(String? id) =>
+      (super.noSuchMethod(
+            Invocation.method(#resumeRun, [id]),
+            returnValue: _i8.Future<void>.value(),
+            returnValueForMissingStub: _i8.Future<void>.value(),
+          )
+          as _i8.Future<void>);
+
+  @override
+  _i8.Future<List<_i6.LatestRunModel>> getRuns({
     String? projectId,
     int? limit,
     int? offset,
@@ -141,9 +207,9 @@ class MockApiService extends _i1.Mock implements _i5.ApiService {
               #limit: limit,
               #offset: offset,
             }),
-            returnValue: _i6.Future<List<_i7.LatestRunModel>>.value(
-              <_i7.LatestRunModel>[],
+            returnValue: _i8.Future<List<_i6.LatestRunModel>>.value(
+              <_i6.LatestRunModel>[],
             ),
           )
-          as _i6.Future<List<_i7.LatestRunModel>>);
+          as _i8.Future<List<_i6.LatestRunModel>>);
 }

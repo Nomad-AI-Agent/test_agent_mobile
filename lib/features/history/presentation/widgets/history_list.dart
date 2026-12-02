@@ -39,7 +39,7 @@ class HistoryList extends ConsumerWidget {
         children.add(
           Padding(
             padding: EdgeInsets.only(bottom: 10.h),
-            child: SequenceCard(sequence: run, onTap: () {}),
+            child: SequenceCard(sequence: run),
           ),
         );
       }

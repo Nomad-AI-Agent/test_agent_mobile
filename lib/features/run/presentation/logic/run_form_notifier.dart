@@ -1,6 +1,8 @@
 // lib/features/run/presentation/providers/run_form_notifier.dart
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:test_agent_mobile/core/run/presentation/run_provider.dart';
+import 'package:test_agent_mobile/features/dashboard/presentation/logic/latest_run_notifier.dart';
 import 'package:test_agent_mobile/features/run/data/models/run_form_state.dart';
 import 'package:test_agent_mobile/features/run/data/models/target_row.dart';
 
@@ -55,19 +57,66 @@ class RunFormNotifier extends Notifier<RunFormState> {
     removed.dispose();
   }
 
-  Future<void> submit() async {
-    if (!state.canSubmit) return;
+  /// Creates the run on the server (POST /runs) and returns its id.
+  /// Throws [RunFormException] for missing input and ApiException for
+  /// server errors.
+  Future<String?> submit() async {
+    if (!state.canSubmit) return null;
+
+    final story = userStoryController.text.trim();
+    final url = _normalizeUrl(urlController.text);
+    final targets = state.multiRoleEnabled
+        ? [
+            for (final t in state.targets)
+              if (t.urlController.text.trim().isNotEmpty)
+                (
+                  url: _normalizeUrl(t.urlController.text),
+                  role: t.roleController.text.trim(),
+                ),
+          ]
+        : <({String url, String? role})>[];
+
+    if (state.multiRoleEnabled ? targets.isEmpty : url.isEmpty) {
+      throw const RunFormException('Add the URL Nomad should start from.');
+    }
 
     state = state.copyWith(isSubmitting: true);
     try {
-      // await ref.read(runRepositoryProvider).startRun(...)
-      await Future<void>.delayed(const Duration(seconds: 1));
+      final runId = await ref
+          .read(runControlDataSourceProvider)
+          .createRun(
+            story: story,
+            url: url,
+            targets: targets,
+            projectId: state.selectedProjectId,
+          );
+      // Dashboard / History will show the new run.
+      ref.invalidate(latestRunsProvider);
+      return runId;
     } finally {
       state = state.copyWith(isSubmitting: false);
     }
+  }
+
+  /// Adds https:// when the user typed a bare domain.
+  static String _normalizeUrl(String raw) {
+    final url = raw.trim();
+    if (url.isEmpty) return url;
+    return RegExp(r'^https?://', caseSensitive: false).hasMatch(url)
+        ? url
+        : 'https://$url';
   }
 }
 
 final runFormProvider = NotifierProvider<RunFormNotifier, RunFormState>(
   RunFormNotifier.new,
 );
+
+/// Input problem shown to the user before anything is sent.
+class RunFormException implements Exception {
+  final String message;
+  const RunFormException(this.message);
+
+  @override
+  String toString() => message;
+}

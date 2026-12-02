@@ -1,3 +1,5 @@
+import 'package:test_agent_mobile/core/run/data/data_sources/run_control_data_source.dart';
+import 'package:test_agent_mobile/core/run/data/data_sources/run_stream_data_source.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:test_agent_mobile/core/network/connectivity_provider.dart';
 import 'package:test_agent_mobile/core/run/data/data_sources/run_local_data_source.dart';
@@ -33,4 +35,12 @@ final getRunsByProjectIdProvider = Provider<GetProjectRunsUseCase>((ref) {
 
 final getAllRunsUseCaseProvider = Provider<GetAllRunsUseCase>((ref) {
   return GetAllRunsUseCase(runRepo: ref.watch(runRepoProvider));
+});
+
+final runControlDataSourceProvider = Provider<RunControlDataSource>((ref) {
+  return RunControlDataSource(api: ref.watch(apiProvider));
+});
+
+final runStreamDataSourceProvider = Provider<RunStreamDataSource>((ref) {
+  return RunStreamDataSource();
 });

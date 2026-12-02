@@ -40,7 +40,7 @@ class ProjectRunsSection extends ConsumerWidget {
           for (final run in sorted)
             Padding(
               padding: EdgeInsets.only(bottom: 10.h),
-              child: SequenceCard(sequence: run.toSequenceItem(), onTap: () {}),
+              child: SequenceCard(sequence: run.toSequenceItem()),
             ),
         ],
       );

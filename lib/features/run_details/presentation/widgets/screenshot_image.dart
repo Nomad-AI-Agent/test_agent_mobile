@@ -1,0 +1,50 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
+
+/// Network screenshot with loading and "unavailable" states.
+class ScreenshotImage extends StatelessWidget {
+  final String url;
+  final BoxFit fit;
+
+  const ScreenshotImage({
+    super.key,
+    required this.url,
+    this.fit = BoxFit.contain,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Image.network(
+      url,
+      fit: fit,
+      gaplessPlayback: true, // keep the previous frame while the next loads
+      loadingBuilder: (context, child, progress) => progress == null
+          ? child
+          : Center(
+              child: SizedBox(
+                width: 20.w,
+                height: 20.w,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: c.textMuted,
+                ),
+              ),
+            ),
+      errorBuilder: (context, error, stack) => Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.broken_image_outlined, size: 28.sp, color: c.textMuted),
+            SizedBox(height: 6.h),
+            Text(
+              'Screenshot unavailable',
+              style: TextStyle(fontSize: 12.sp, color: c.textMuted),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

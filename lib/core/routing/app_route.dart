@@ -9,6 +9,7 @@ import 'package:test_agent_mobile/features/navigation/main_nav_shell.dart';
 import 'package:test_agent_mobile/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:test_agent_mobile/features/project_details/presentation/project_details.dart';
 import 'package:test_agent_mobile/features/projects/presentation/projects_screen.dart';
+import 'package:test_agent_mobile/features/run_details/presentation/run_details_screen.dart';
 import 'package:test_agent_mobile/features/splash/animated_splash_screen.dart';
 
 class AppRoute {
@@ -60,6 +61,14 @@ class AppRoute {
         pageBuilder: (context, state) => _buildPageWithTransition(
           key: state.pageKey,
           child: ProjectDetails(projectId: state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: '${Routes.runDetails}/:id',
+        name: Routes.runDetails,
+        pageBuilder: (context, state) => _buildPageWithTransition(
+          key: state.pageKey,
+          child: RunDetailsScreen(runId: state.pathParameters['id']!),
         ),
       ),
       GoRoute(

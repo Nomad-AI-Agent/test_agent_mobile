@@ -84,10 +84,8 @@ class DashboardScreen extends ConsumerWidget {
                 sliver: SliverList.separated(
                   itemCount: runs.length,
                   separatorBuilder: (_, _) => SizedBox(height: 10.h),
-                  itemBuilder: (context, index) => SequenceCard(
-                    sequence: runs[index].toSequenceItem(),
-                    onTap: () {},
-                  ),
+                  itemBuilder: (context, index) =>
+                      SequenceCard(sequence: runs[index].toSequenceItem()),
                 ),
               ),
             SliverToBoxAdapter(child: SizedBox(height: 16.h)),
