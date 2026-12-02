@@ -2,9 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/network/errors/api_exception.dart';
+import 'package:test_agent_mobile/core/design/widgets/command_feedback.dart';
+import 'package:test_agent_mobile/features/projects/domain/commands/project_commands.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 import 'package:test_agent_mobile/core/design/widgets/error_state_view.dart';
+import 'package:test_agent_mobile/core/design/widgets/unavailable_view.dart';
 import 'package:test_agent_mobile/features/navigation/nav_index_provider.dart';
 import 'package:test_agent_mobile/features/project_details/domain/entity/project_run_stats.dart';
 import 'package:test_agent_mobile/features/project_details/presentation/logic/project_details_providers.dart';
@@ -51,28 +53,21 @@ class _ProjectDetailsState extends ConsumerState<ProjectDetails> {
   Future<void> _delete(String name) async {
     if (!await confirmDeleteProject(context, name) || !mounted) return;
     setState(() => _deleting = true);
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      await ref.read(deleteProjectUseCaseProvider).execute(_id);
-      // Don't leave a deleted project selected in the Run form.
-      if (ref.read(runFormProvider).selectedProjectId == _id) {
-        ref.read(runFormProvider.notifier).setProject(null);
-      }
-      ref.invalidate(projectsListProvider);
-      messenger.showSnackBar(SnackBar(content: Text('Deleted "$name"')));
-      if (mounted) context.pop();
-    } catch (e) {
+    final result = await runCommand(
+      context,
+      ref,
+      DeleteProjectCommand(ref.read(deleteProjectUseCaseProvider), _id, name),
+    );
+    if (!result.isSuccess) {
       if (mounted) setState(() => _deleting = false);
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            e is ApiException && e.message.isNotEmpty
-                ? e.message
-                : "Couldn't delete the project. Please try again.",
-          ),
-        ),
-      );
+      return; // the reason is already shown
     }
+    // Don't leave a deleted project selected in the Run form.
+    if (ref.read(runFormProvider).selectedProjectId == _id) {
+      ref.read(runFormProvider.notifier).setProject(null);
+    }
+    ref.invalidate(projectsListProvider);
+    if (mounted) context.pop();
   }
 
   @override
@@ -82,7 +77,9 @@ class _ProjectDetailsState extends ConsumerState<ProjectDetails> {
     final stats = ref.watch(projectRunStatsProvider(_id));
 
     final Widget body;
-    if (project == null && projectAsync.hasError) {
+    if (project == null && UnavailableView.matches(projectAsync.error)) {
+      body = const UnavailableView(title: "This project isn't available");
+    } else if (project == null && projectAsync.hasError) {
       body = ErrorStateView(
         error: projectAsync.error!,
         onRetry: () => ref.invalidate(projectDetailProvider(_id)),
