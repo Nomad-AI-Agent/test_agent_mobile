@@ -30,7 +30,7 @@ class SheetActionButtons extends StatelessWidget {
                 width: 1.5,
               ),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10.r),
+                borderRadius: BorderRadius.circular(99.r),
               ),
             ),
             child: Text(
@@ -51,7 +51,7 @@ class SheetActionButtons extends StatelessWidget {
               backgroundColor: context.colors.primary,
               padding: EdgeInsets.symmetric(vertical: 14.h),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10.r),
+                borderRadius: BorderRadius.circular(99.r),
               ),
             ),
             child: isLoading

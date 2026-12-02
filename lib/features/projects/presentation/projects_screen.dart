@@ -3,11 +3,35 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/create_project_fab.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/project_screen_header.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/projects_list_view.dart';
-import 'package:test_agent_mobile/features/projects/presentation/widgets/projects_search_bar.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:test_agent_mobile/core/widgets/search/collapsible_search.dart';
+import 'package:test_agent_mobile/features/projects/presentation/logic/project_provider.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
-class ProjectsScreen extends StatelessWidget {
+class ProjectsScreen extends ConsumerStatefulWidget {
   const ProjectsScreen({super.key});
+
+  @override
+  ConsumerState<ProjectsScreen> createState() => _ProjectsScreenState();
+}
+
+class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
+  bool _searchOpen = false;
+
+  void _setQuery(String q) => ref.read(searchQueryProvider.notifier).state = q;
+
+  void _toggleSearch() {
+    setState(() => _searchOpen = !_searchOpen);
+    if (!_searchOpen) {
+      _setQuery(''); // closing search also clears it
+      FocusScope.of(context).unfocus();
+    }
+  }
+
+  void _clearSearch() {
+    _setQuery('');
+    setState(() => _searchOpen = false);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,18 +39,29 @@ class ProjectsScreen extends StatelessWidget {
       backgroundColor: context.colors.surface,
       floatingActionButton: const CreateProjectFab(),
       body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 20.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const ProjectsScreenHeader(),
-              SizedBox(height: 16.h),
-              const ProjectsSearchBar(),
-              SizedBox(height: 16.h),
-              const Expanded(child: ProjectsListView()),
-            ],
-          ),
+        bottom: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0),
+              child: Column(
+                children: [
+                  ProjectsScreenHeader(
+                    isSearchOpen: _searchOpen,
+                    onToggleSearch: _toggleSearch,
+                  ),
+                  CollapsibleSearch(
+                    isOpen: _searchOpen,
+                    hint: 'Search projects',
+                    onChanged: _setQuery,
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 16.h),
+            Expanded(child: ProjectsListView(onClearSearch: _clearSearch)),
+          ],
         ),
       ),
     );

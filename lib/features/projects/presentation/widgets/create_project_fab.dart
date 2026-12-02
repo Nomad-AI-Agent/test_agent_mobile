@@ -1,25 +1,36 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/features/projects/presentation/widgets/create_project_sheet.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/features/projects/presentation/widgets/create_project_sheet.dart';
 
+/// Opens the "New project" bottom sheet. Also used by the empty state.
+void showCreateProjectSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (context) => const CreateProjectSheet(),
+  );
+}
+
+/// Pill-shaped "+ New project" button.
 class CreateProjectFab extends StatelessWidget {
   const CreateProjectFab({super.key});
 
-  void _showCreateProjectSheet(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => const CreateProjectSheet(),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    return FloatingActionButton(
-      onPressed: () => _showCreateProjectSheet(context),
-      backgroundColor: context.colors.primary,
-      child: Icon(Icons.add, color: context.colors.surface),
+    final c = context.colors;
+    return FloatingActionButton.extended(
+      onPressed: () => showCreateProjectSheet(context),
+      backgroundColor: c.primary,
+      foregroundColor: c.surface,
+      elevation: 2,
+      shape: const StadiumBorder(),
+      icon: Icon(Icons.add_rounded, size: 20.sp),
+      label: Text(
+        'New project',
+        style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600),
+      ),
     );
   }
 }

@@ -1,45 +1,53 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/network/connectivity_provider.dart';
-import 'package:test_agent_mobile/core/widgets/connectivity_indicator.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/core/widgets/search/search_toggle_button.dart';
 
-class ProjectsScreenHeader extends ConsumerWidget {
-  const ProjectsScreenHeader({super.key});
+class ProjectsScreenHeader extends StatelessWidget {
+  final bool isSearchOpen;
+  final VoidCallback onToggleSearch;
+
+  const ProjectsScreenHeader({
+    super.key,
+    required this.isSearchOpen,
+    required this.onToggleSearch,
+  });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final connectivity = ref.watch(connectivityStreamProvider);
-    final isConnected = connectivity.value ?? true;
-
-    return Column(
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                "Projects",
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'PROJECTS',
                 style: TextStyle(
+                  fontSize: 11.sp,
                   fontWeight: FontWeight.w600,
-                  fontFamily: "Newsreader",
-                  fontSize: 24.sp,
-                  color: context.colors.onSurface,
+                  letterSpacing: 1.6,
+                  color: c.textMuted,
                 ),
               ),
-            ),
-            ConnectivityIndicator(isConnected: isConnected),
-          ],
-        ),
-        Text(
-          "Group of test runs into projects for better organization.",
-          style: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w400,
-            color: context.colors.textSecondary,
+              SizedBox(height: 8.h),
+              Text(
+                'Organize your\ntest runs.',
+                style: TextStyle(
+                  fontFamily: 'Newsreader',
+                  fontSize: 30.sp,
+                  height: 1.1,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: -0.5,
+                  color: c.onSurface,
+                ),
+              ),
+            ],
           ),
         ),
+        SearchToggleButton(isOpen: isSearchOpen, onPressed: onToggleSearch),
       ],
     );
   }

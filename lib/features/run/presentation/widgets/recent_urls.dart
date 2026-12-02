@@ -1,0 +1,61 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/features/dashboard/presentation/helpers/run_formatters.dart';
+
+/// Tappable chips of recently tested URLs.
+class RecentUrls extends StatelessWidget {
+  final List<String> urls;
+  final ValueChanged<String> onSelected;
+
+  const RecentUrls({super.key, required this.urls, required this.onSelected});
+
+  @override
+  Widget build(BuildContext context) {
+    if (urls.isEmpty) return const SizedBox.shrink();
+    final c = context.colors;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'RECENTLY TESTED',
+          style: TextStyle(
+            fontSize: 10.sp,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 1.2,
+            color: c.textMuted,
+          ),
+        ),
+        SizedBox(height: 8.h),
+        Wrap(
+          spacing: 8.w,
+          runSpacing: 8.h,
+          children: [
+            for (final url in urls)
+              ActionChip(
+                onPressed: () => onSelected(url),
+                avatar: Icon(
+                  Icons.history_rounded,
+                  size: 14.sp,
+                  color: c.textMuted,
+                ),
+                label: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: 200.w),
+                  child: Text(
+                    RunFormatters.shortUrl(url),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                labelStyle: TextStyle(fontSize: 12.sp, color: c.textSecondary),
+                backgroundColor: c.surface,
+                side: BorderSide(color: c.outlineVariant),
+                shape: const StadiumBorder(),
+                visualDensity: VisualDensity.compact,
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}

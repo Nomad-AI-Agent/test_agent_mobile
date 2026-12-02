@@ -20,7 +20,7 @@ class SheetHeader extends StatelessWidget {
               height: 32.h,
               decoration: BoxDecoration(
                 color: context.colors.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(8.r),
+                borderRadius: BorderRadius.circular(10.r),
               ),
               alignment: Alignment.center,
               child: Icon(

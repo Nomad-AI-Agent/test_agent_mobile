@@ -1,64 +1,88 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:test_agent_mobile/core/widgets/error_state_view.dart';
-import 'package:test_agent_mobile/features/dashboard/presentation/logic/latest_run_notifier.dart';
-import 'package:test_agent_mobile/features/history/presentation/logic/history_pagination_notifier.dart';
-import 'package:test_agent_mobile/features/history/presentation/logic/history_providers.dart';
-import 'package:test_agent_mobile/features/history/presentation/widgets/history_header.dart';
-import 'package:test_agent_mobile/features/history/presentation/widgets/history_search_bar.dart';
-import 'package:test_agent_mobile/features/history/presentation/widgets/history_filter_chips.dart';
-import 'package:test_agent_mobile/features/history/presentation/widgets/history_list.dart';
-import 'package:test_agent_mobile/features/projects/presentation/widgets/pagination_controls.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/core/widgets/error_state_view.dart';
+import 'package:test_agent_mobile/core/widgets/search/collapsible_search.dart';
+import 'package:test_agent_mobile/features/dashboard/presentation/logic/latest_run_notifier.dart';
+import 'package:test_agent_mobile/features/history/domain/entity/history_page_data.dart';
+import 'package:test_agent_mobile/features/history/presentation/logic/history_providers.dart';
+import 'package:test_agent_mobile/features/history/presentation/widgets/history_filter_chips.dart';
+import 'package:test_agent_mobile/features/history/presentation/widgets/history_header.dart';
+import 'package:test_agent_mobile/features/history/presentation/widgets/history_list.dart';
 
-class HistoryScreen extends ConsumerWidget {
+class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HistoryScreen> createState() => _HistoryScreenState();
+}
+
+class _HistoryScreenState extends ConsumerState<HistoryScreen> {
+  bool _searchOpen = false;
+
+  void _setQuery(String q) =>
+      ref.read(historySearchQueryProvider.notifier).state = q;
+
+  void _toggleSearch() {
+    setState(() => _searchOpen = !_searchOpen);
+    if (!_searchOpen) {
+      _setQuery(''); // closing search also clears it
+      FocusScope.of(context).unfocus();
+    }
+  }
+
+  void _clearFilters() {
+    _setQuery('');
+    ref.read(historyStatusFilterProvider.notifier).state =
+        HistoryStatusFilter.all;
+    setState(() => _searchOpen = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final runsState = ref.watch(latestRunsProvider);
+
+    final Widget content;
+    if (runsState.hasError && runsState.value == null) {
+      content = ErrorStateView(
+        error: runsState.error!,
+        onRetry: () => ref.read(latestRunsProvider.notifier).refresh(),
+      );
+    } else if (runsState.value == null) {
+      content = const Center(child: CircularProgressIndicator());
+    } else {
+      content = HistoryList(onClearFilters: _clearFilters);
+    }
 
     return Scaffold(
       backgroundColor: context.colors.surface,
       body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 20.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const HistoryHeader(),
-              SizedBox(height: 20.h),
-              const HistorySearchBar(),
-              SizedBox(height: 12.h),
-              const HistoryFilterChips(),
-              SizedBox(height: 16.h),
-              Expanded(
-                child: runsState.isLoading
-                    ? const Center(child: CircularProgressIndicator())
-                    : runsState.hasError
-                    ? ErrorStateView(
-                        error: runsState.error!,
-                        onRetry: () =>
-                            ref.read(latestRunsProvider.notifier).refresh(),
-                      )
-                    : const HistoryList(),
+        bottom: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0),
+              child: Column(
+                children: [
+                  HistoryHeader(
+                    isSearchOpen: _searchOpen,
+                    onToggleSearch: _toggleSearch,
+                  ),
+                  CollapsibleSearch(
+                    isOpen: _searchOpen,
+                    hint: 'Search runs by title or URL',
+                    onChanged: _setQuery,
+                  ),
+                ],
               ),
-              SizedBox(height: 12.h),
-              Consumer(
-                builder: (context, ref, _) {
-                  final pageData = ref.watch(historyPageDataProvider);
-                  return PaginationControls(
-                    currentPage: pageData.currentPage,
-                    totalPages: pageData.totalPages,
-                    onPageChanged: (page) => ref
-                        .read(historyPaginationProvider.notifier)
-                        .setPage(page),
-                  );
-                },
-              ),
-            ],
-          ),
+            ),
+            SizedBox(height: 16.h),
+            const HistoryFilterChips(),
+            SizedBox(height: 8.h),
+            Expanded(child: content),
+          ],
         ),
       ),
     );

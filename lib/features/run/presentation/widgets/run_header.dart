@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
 class RunHeader extends StatelessWidget {
@@ -7,24 +7,38 @@ class RunHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Design New Narrative",
+          'NEW RUN',
           style: TextStyle(
-            fontFamily: "Newsreader",
-            fontSize: 26.sp,
-            fontWeight: FontWeight.bold,
-            color: context.colors.onSurface,
+            fontSize: 11.sp,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 1.6,
+            color: c.textMuted,
           ),
         ),
-        SizedBox(height: 6.h),
+        SizedBox(height: 8.h),
         Text(
-          "Establish the parameters and starting point for your automated testing.",
+          'Launch a\ntest run.',
+          style: TextStyle(
+            fontFamily: 'Newsreader',
+            fontSize: 30.sp,
+            height: 1.1,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.5,
+            color: c.onSurface,
+          ),
+        ),
+        SizedBox(height: 8.h),
+        Text(
+          'Tell Nomad where to start and what to check. It explores the rest.',
           style: TextStyle(
             fontSize: 14.sp,
-            color: context.colors.textSecondary,
+            height: 1.4,
+            color: c.textSecondary,
           ),
         ),
       ],
