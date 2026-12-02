@@ -59,6 +59,8 @@ class ScopeSection extends StatelessWidget {
         const RunFieldLabel('Project', suffix: 'optional'),
         projectsAsync.when(
           data: (result) => ProjectSelector(
+            // Rebuild when the project is set from outside (e.g. project details).
+            key: ValueKey(selectedProjectId),
             selectedProjectId: selectedProjectId,
             projects: result.projects
                 .map((p) => (id: p.id, name: p.name))

@@ -1,3 +1,5 @@
+import 'package:test_agent_mobile/features/projects/domain/use_cases/get_project_use_case.dart';
+import 'package:test_agent_mobile/features/projects/domain/use_cases/delete_project_use_case.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:test_agent_mobile/core/local_storage/app_database.dart';
@@ -82,4 +84,12 @@ final projectsPageDataProvider = Provider<ProjectsPageData>((ref) {
     hasProjects: allProjects.isNotEmpty,
     hasMatches: filtered.isNotEmpty,
   );
+});
+
+final getProjectUseCaseProvider = Provider<GetProjectUseCase>((ref) {
+  return GetProjectUseCase(projectsRepo: ref.watch(projectRepoProvider));
+});
+
+final deleteProjectUseCaseProvider = Provider<DeleteProjectUseCase>((ref) {
+  return DeleteProjectUseCase(projectsRepo: ref.watch(projectRepoProvider));
 });

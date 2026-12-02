@@ -20,6 +20,10 @@ abstract class ApiService {
   Future<List<ProjectModel>> getProjects();
   @POST(ApiConst.projects)
   Future<void> createProject(@Body() Map<String, dynamic> body);
+  @GET(ApiConst.projectById)
+  Future<ProjectModel> getProject(@Path('id') String id);
+  @DELETE(ApiConst.projectById)
+  Future<void> deleteProject(@Path('id') String id);
   @GET(ApiConst.dashboardStatus)
   Future<DashboardStatusModel> getDashboardStatus();
   @GET(ApiConst.runs)

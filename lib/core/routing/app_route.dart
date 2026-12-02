@@ -55,11 +55,11 @@ class AppRoute {
       ),
 
       GoRoute(
-        path: Routes.projectDetails,
+        path: '${Routes.projectDetails}/:id',
         name: Routes.projectDetails,
         pageBuilder: (context, state) => _buildPageWithTransition(
           key: state.pageKey,
-          child: const ProjectDetails(),
+          child: ProjectDetails(projectId: state.pathParameters['id']!),
         ),
       ),
       GoRoute(

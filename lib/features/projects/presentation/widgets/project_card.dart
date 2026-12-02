@@ -84,7 +84,7 @@ class ProjectCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                        if (hasRuns) ...[
+                        ...[
                           SizedBox(width: 10.w),
                           Icon(
                             Icons.schedule_rounded,
@@ -94,7 +94,7 @@ class ProjectCard extends StatelessWidget {
                           SizedBox(width: 4.w),
                           Flexible(
                             child: Text(
-                              'Last run ${RunFormatters.timeAgo(p.lastRunDate)}',
+                              'Created ${RunFormatters.timeAgo(p.lastRunDate)}',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(

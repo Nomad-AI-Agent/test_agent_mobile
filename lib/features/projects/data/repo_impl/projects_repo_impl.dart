@@ -1,3 +1,4 @@
+import 'package:test_agent_mobile/features/projects/data/models/project_model.dart';
 import 'package:test_agent_mobile/core/network/api_error_model.dart';
 import 'package:test_agent_mobile/core/network/api_exception.dart';
 import 'package:test_agent_mobile/core/network/local_status_codes.dart';
@@ -50,6 +51,46 @@ class ProjectsRepoImpl extends ProjectsRepo {
         }
         throw ApiException(error);
       },
+    );
+  }
+
+  /// One project by id. Falls back to the cached project list when offline
+  /// or when the request fails.
+  @override
+  Future<ProjectModel> getProject(String id) async {
+    Future<ProjectModel?> cached() async {
+      final all = await local.getAll();
+      for (final p in all) {
+        if (p.id == id) return p;
+      }
+      return null;
+    }
+
+    if (!await connectivity.isConnected) {
+      final p = await cached();
+      if (p != null) return p;
+      throw const ApiException(
+        ApiErrorModel(
+          statusCode: LocalStatusCodes.connectionError,
+          type: ApiErrorType.connectionError,
+          message: 'No internet connection.',
+        ),
+      );
+    }
+
+    final result = await remote.getProject(id);
+    return result.when(
+      onSuccess: (data) async => data,
+      onError: (error) async => await cached() ?? (throw ApiException(error)),
+    );
+  }
+
+  @override
+  Future<void> deleteProject(String id) async {
+    final result = await remote.deleteProject(id);
+    return result.when(
+      onSuccess: (_) {},
+      onError: (error) => throw ApiException(error),
     );
   }
 

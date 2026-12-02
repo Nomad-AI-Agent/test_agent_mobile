@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:test_agent_mobile/features/navigation/nav_index_provider.dart';
 import 'package:test_agent_mobile/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:test_agent_mobile/features/history/presentation/history_screen.dart';
 import 'package:test_agent_mobile/features/navigation/widgets/app_nav_bar.dart';
@@ -8,16 +10,14 @@ import 'package:test_agent_mobile/features/projects/presentation/projects_screen
 import 'package:test_agent_mobile/features/run/presentation/run_screen.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
 
-class MainNavShell extends StatefulWidget {
+class MainNavShell extends ConsumerStatefulWidget {
   const MainNavShell({super.key});
 
   @override
-  State<MainNavShell> createState() => _MainNavShellState();
+  ConsumerState<MainNavShell> createState() => _MainNavShellState();
 }
 
-class _MainNavShellState extends State<MainNavShell> {
-  int _currentIndex = 0;
-
+class _MainNavShellState extends ConsumerState<MainNavShell> {
   final List<Widget> _screens = const [
     DashboardScreen(),
     RunScreen(),
@@ -27,6 +27,7 @@ class _MainNavShellState extends State<MainNavShell> {
 
   @override
   Widget build(BuildContext context) {
+    final currentIndex = ref.watch(navIndexProvider);
     final mediaQuery = MediaQuery.of(context);
     final navBarHeight = AppNavBar.totalHeight(context);
     // The keyboard overlaps the nav bar first, so the tab screens above it
@@ -50,12 +51,12 @@ class _MainNavShellState extends State<MainNavShell> {
                   bottom: contentBottomInset,
                 ),
               ),
-              child: IndexedStack(index: _currentIndex, children: _screens),
+              child: IndexedStack(index: currentIndex, children: _screens),
             ),
           ),
           AppNavBar(
-            currentIndex: _currentIndex,
-            onTap: (index) => setState(() => _currentIndex = index),
+            currentIndex: currentIndex,
+            onTap: ref.read(navIndexProvider.notifier).select,
           ),
         ],
       ),
