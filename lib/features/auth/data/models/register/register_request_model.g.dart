@@ -11,7 +11,7 @@ _RegisterRequestModel _$RegisterRequestModelFromJson(
 ) => _RegisterRequestModel(
   email: json['email'] as String,
   username: json['username'] as String,
-  fullname: json['fullname'] as String,
+  fullname: json['full_name'] as String,
   password: json['password'] as String,
 );
 
@@ -20,6 +20,6 @@ Map<String, dynamic> _$RegisterRequestModelToJson(
 ) => <String, dynamic>{
   'email': instance.email,
   'username': instance.username,
-  'fullname': instance.fullname,
+  'full_name': instance.fullname,
   'password': instance.password,
 };

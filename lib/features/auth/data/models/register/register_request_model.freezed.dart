@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$RegisterRequestModel {
 
- String get email; String get username; String get fullname; String get password;
+ String get email; String get username;// Backend expects snake_case `full_name` (same as the website).
+@JsonKey(name: 'full_name') String get fullname; String get password;
 /// Create a copy of RegisterRequestModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +49,7 @@ abstract mixin class $RegisterRequestModelCopyWith<$Res>  {
   factory $RegisterRequestModelCopyWith(RegisterRequestModel value, $Res Function(RegisterRequestModel) _then) = _$RegisterRequestModelCopyWithImpl;
 @useResult
 $Res call({
- String email, String username, String fullname, String password
+ String email, String username,@JsonKey(name: 'full_name') String fullname, String password
 });
 
 
@@ -156,7 +157,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String email,  String username,  String fullname,  String password)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String email,  String username, @JsonKey(name: 'full_name')  String fullname,  String password)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RegisterRequestModel() when $default != null:
 return $default(_that.email,_that.username,_that.fullname,_that.password);case _:
@@ -177,7 +178,7 @@ return $default(_that.email,_that.username,_that.fullname,_that.password);case _
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String email,  String username,  String fullname,  String password)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String email,  String username, @JsonKey(name: 'full_name')  String fullname,  String password)  $default,) {final _that = this;
 switch (_that) {
 case _RegisterRequestModel():
 return $default(_that.email,_that.username,_that.fullname,_that.password);case _:
@@ -197,7 +198,7 @@ return $default(_that.email,_that.username,_that.fullname,_that.password);case _
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String email,  String username,  String fullname,  String password)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String email,  String username, @JsonKey(name: 'full_name')  String fullname,  String password)?  $default,) {final _that = this;
 switch (_that) {
 case _RegisterRequestModel() when $default != null:
 return $default(_that.email,_that.username,_that.fullname,_that.password);case _:
@@ -212,12 +213,13 @@ return $default(_that.email,_that.username,_that.fullname,_that.password);case _
 @JsonSerializable()
 
 class _RegisterRequestModel implements RegisterRequestModel {
-  const _RegisterRequestModel({required this.email, required this.username, required this.fullname, required this.password});
+  const _RegisterRequestModel({required this.email, required this.username, @JsonKey(name: 'full_name') required this.fullname, required this.password});
   factory _RegisterRequestModel.fromJson(Map<String, dynamic> json) => _$RegisterRequestModelFromJson(json);
 
 @override final  String email;
 @override final  String username;
-@override final  String fullname;
+// Backend expects snake_case `full_name` (same as the website).
+@override@JsonKey(name: 'full_name') final  String fullname;
 @override final  String password;
 
 /// Create a copy of RegisterRequestModel
@@ -253,7 +255,7 @@ abstract mixin class _$RegisterRequestModelCopyWith<$Res> implements $RegisterRe
   factory _$RegisterRequestModelCopyWith(_RegisterRequestModel value, $Res Function(_RegisterRequestModel) _then) = __$RegisterRequestModelCopyWithImpl;
 @override @useResult
 $Res call({
- String email, String username, String fullname, String password
+ String email, String username,@JsonKey(name: 'full_name') String fullname, String password
 });
 
 
