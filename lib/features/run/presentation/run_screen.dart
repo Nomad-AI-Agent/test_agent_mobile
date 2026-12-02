@@ -1,4 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:test_agent_mobile/core/network/api_exception.dart';
+import 'package:test_agent_mobile/core/routing/routes.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
@@ -12,6 +15,32 @@ import 'package:test_agent_mobile/features/run/presentation/widgets/story_sectio
 
 class RunScreen extends ConsumerWidget {
   const RunScreen({super.key});
+
+  /// Start the run, then open its live view.
+  Future<void> _launch(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final router = GoRouter.of(context);
+    FocusScope.of(context).unfocus();
+    try {
+      final runId = await ref.read(runFormProvider.notifier).submit();
+      if (runId == null) return;
+      router.pushNamed(Routes.runDetails, pathParameters: {'id': runId});
+    } on RunFormException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+    } on ApiException catch (e) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            e.message.isNotEmpty ? e.message : "Couldn't start the run.",
+          ),
+        ),
+      );
+    } catch (_) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text("Couldn't start the run.")),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -60,7 +89,7 @@ class RunScreen extends ConsumerWidget {
             LaunchBar(
               canSubmit: formState.canSubmit,
               isSubmitting: formState.isSubmitting,
-              onSubmit: notifier.submit,
+              onSubmit: () => _launch(context, ref),
             ),
           ],
         ),

@@ -1,4 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:test_agent_mobile/core/routing/routes.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/styles/app_palette.dart';
 import 'package:test_agent_mobile/features/dashboard/domain/entity/sequence_item.dart';
@@ -8,7 +10,8 @@ import 'package:test_agent_mobile/features/dashboard/presentation/widgets/sequen
 import 'package:test_agent_mobile/features/dashboard/presentation/widgets/sequence_status_icon.dart';
 import 'package:test_agent_mobile/features/dashboard/presentation/widgets/sequence_steps_bar.dart';
 
-/// Run card used on the dashboard and in History.
+/// Run card used on the dashboard, History and project details.
+/// Tapping opens the run (live view or report) unless [onTap] is given.
 class SequenceCard extends StatelessWidget {
   final SequenceItem sequence;
   final VoidCallback? onTap;
@@ -24,7 +27,12 @@ class SequenceCard extends StatelessWidget {
       color: c.surfaceContainerLow,
       borderRadius: BorderRadius.circular(18.r),
       child: InkWell(
-        onTap: onTap,
+        onTap:
+            onTap ??
+            () => context.pushNamed(
+              Routes.runDetails,
+              pathParameters: {'id': sequence.id},
+            ),
         borderRadius: BorderRadius.circular(18.r),
         child: Container(
           padding: EdgeInsets.all(14.w),

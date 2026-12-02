@@ -7,4 +7,5 @@ class Routes {
   static const String projectScreen = '/project';
   static const String projectDetails = "/projectDetails";
   static const String navigationScreen = '/navigation';
+  static const String runDetails = '/run';
 }

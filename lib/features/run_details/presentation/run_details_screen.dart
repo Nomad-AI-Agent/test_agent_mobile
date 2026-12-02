@@ -1,0 +1,267 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:test_agent_mobile/core/network/api_const.dart';
+import 'package:test_agent_mobile/core/network/api_exception.dart';
+import 'package:test_agent_mobile/core/run/data/models/runs/run_step_model.dart';
+import 'package:test_agent_mobile/core/run/domain/run_status_rules.dart';
+import 'package:test_agent_mobile/core/styles/app_palette.dart';
+import 'package:test_agent_mobile/core/widgets/error_state_view.dart';
+import 'package:test_agent_mobile/features/dashboard/presentation/widgets/section_title.dart';
+import 'package:test_agent_mobile/features/run_details/domain/run_session_state.dart';
+import 'package:test_agent_mobile/features/run_details/presentation/logic/run_session_notifier.dart';
+import 'package:test_agent_mobile/features/run_details/presentation/widgets/live_screenshot_view.dart';
+import 'package:test_agent_mobile/features/run_details/presentation/widgets/recording_card.dart';
+import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_controls.dart';
+import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_details_top_bar.dart';
+import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_status_banner.dart';
+import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_story_card.dart';
+import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_summary_card.dart';
+import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_video_page.dart';
+import 'package:test_agent_mobile/features/run_details/presentation/widgets/screenshot_gallery_page.dart';
+import 'package:test_agent_mobile/features/run_details/presentation/widgets/step_tile.dart';
+
+/// Live execution view while a run is going, and its full report after.
+class RunDetailsScreen extends ConsumerWidget {
+  final String runId;
+
+  const RunDetailsScreen({super.key, required this.runId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final async = ref.watch(runSessionProvider(runId));
+    final session = async.value;
+
+    final Widget body;
+    if (session == null && async.hasError) {
+      body = ErrorStateView(
+        error: async.error!,
+        onRetry: () => ref.invalidate(runSessionProvider(runId)),
+      );
+    } else if (session == null) {
+      body = const Center(child: CircularProgressIndicator());
+    } else {
+      body = _RunBody(runId: runId, session: session);
+    }
+
+    final isLive =
+        session != null &&
+        (session.isLive || RunStatusRules.isActive(session.run));
+
+    return Scaffold(
+      backgroundColor: context.colors.surface,
+      body: SafeArea(
+        child: Column(
+          children: [
+            RunDetailsTopBar(
+              title: isLive ? 'Live run' : 'Run report',
+              runId: runId,
+              onBack: () => context.pop(),
+            ),
+            Expanded(child: body),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RunBody extends ConsumerWidget {
+  final String runId;
+  final RunSessionState session;
+
+  const _RunBody({required this.runId, required this.session});
+
+  Future<void> _act(
+    BuildContext context,
+    Future<void> Function() action,
+    String fallback,
+  ) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await action();
+    } catch (e) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            e is ApiException && e.message.isNotEmpty ? e.message : fallback,
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> _confirmStop(BuildContext context, VoidCallback onStop) async {
+    final c = context.colors;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: c.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(22.r),
+        ),
+        title: Text(
+          'Stop this run?',
+          style: TextStyle(
+            fontFamily: 'Newsreader',
+            fontSize: 20.sp,
+            fontWeight: FontWeight.w600,
+            color: c.onSurface,
+          ),
+        ),
+        content: Text(
+          'The agent will stop after its current step. You can’t resume a stopped run.',
+          style: TextStyle(fontSize: 14.sp, color: c.textSecondary),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text('Keep running', style: TextStyle(color: c.textPrimary)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text('Stop run', style: TextStyle(color: c.fail)),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) onStop();
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final notifier = ref.read(runSessionProvider(runId).notifier);
+    final run = session.run;
+    final steps = session.steps;
+    final status = RunStatusRules.statusOf(run);
+    final active = RunStatusRules.isActive(run);
+    final paused = run.paused == true;
+    final isLive = session.isLive || active;
+
+    // Screenshots in step order, for the live frame and the gallery.
+    final shots = <({int stepIndex, GalleryShot shot})>[];
+    for (var i = 0; i < steps.length; i++) {
+      final url = ApiConst.screenshotUrl(runId, steps[i].screenshot);
+      if (url != null) {
+        shots.add((
+          stepIndex: i,
+          shot: GalleryShot(url: url, caption: _caption(i, steps[i])),
+        ));
+      }
+    }
+    final gallery = [for (final s in shots) s.shot];
+    final latest = shots.isEmpty ? null : shots.last;
+
+    String? roleOf(RunStepModel step) {
+      final targets = run.targets;
+      if (targets == null || targets.length < 2) return null;
+      final i = step.targetIndex ?? 0;
+      return i >= 0 && i < targets.length ? targets[i].role : null;
+    }
+
+    final showControls = run.canceled != true && (active || paused);
+    final finished = !active && !paused && !session.isLive;
+    final summary = run.summary?.trim() ?? '';
+
+    return RefreshIndicator(
+      color: context.colors.primary,
+      backgroundColor: context.colors.surfaceContainerLow,
+      onRefresh: notifier.refresh,
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 32.h),
+        children: [
+          RunStatusBanner(session: session, onReconnect: notifier.reconnect),
+          if (showControls) ...[
+            SizedBox(height: 10.h),
+            RunControls(
+              canPause: active && !paused && status != 'pause_requested',
+              canResume: paused,
+              canCancel: active || paused,
+              busy: session.busy,
+              onPause: () =>
+                  _act(context, notifier.pause, "Couldn't pause the run."),
+              onResume: () =>
+                  _act(context, notifier.resume, "Couldn't resume the run."),
+              onCancel: () => _confirmStop(
+                context,
+                () => _act(context, notifier.cancel, "Couldn't stop the run."),
+              ),
+            ),
+          ],
+          SizedBox(height: 16.h),
+          if (finished) ...[
+            RecordingCard(
+              posterUrl: gallery.isEmpty ? null : gallery.first.url,
+              onPlay: () =>
+                  RunVideoPage.open(context, ApiConst.videoUrl(runId)),
+            ),
+            SizedBox(height: 14.h),
+            if (summary.isNotEmpty) ...[
+              RunSummaryCard(summary: summary),
+              SizedBox(height: 14.h),
+            ],
+          ] else ...[
+            LiveScreenshotView(
+              url: latest?.shot.url,
+              caption: latest?.shot.caption ?? run.url,
+              isLive: isLive,
+              onTap: () => ScreenshotGalleryPage.open(
+                context,
+                gallery,
+                initialIndex: gallery.length - 1,
+              ),
+            ),
+            SizedBox(height: 14.h),
+          ],
+          RunStoryCard(run: run),
+          SizedBox(height: 24.h),
+          SectionTitle(title: 'Steps', count: steps.length),
+          SizedBox(height: 14.h),
+          if (steps.isEmpty)
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 16.h),
+              child: Text(
+                isLive
+                    ? 'The agent is getting started…'
+                    : 'No steps were recorded for this run.',
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  color: context.colors.textMuted,
+                ),
+              ),
+            )
+          else
+            for (var i = 0; i < steps.length; i++)
+              StepTile(
+                key: ValueKey('step-$i'),
+                number: i + 1,
+                step: steps[i],
+                role: roleOf(steps[i]),
+                isLive: isLive,
+                isLast: i == steps.length - 1,
+                screenshotUrl: ApiConst.screenshotUrl(
+                  runId,
+                  steps[i].screenshot,
+                ),
+                onOpenScreenshot: () => ScreenshotGalleryPage.open(
+                  context,
+                  gallery,
+                  initialIndex: shots.indexWhere((s) => s.stepIndex == i),
+                ),
+              ),
+        ],
+      ),
+    );
+  }
+
+  static String _caption(int i, RunStepModel step) {
+    final parts = [
+      'Step ${i + 1}',
+      if (step.action?.isNotEmpty ?? false) step.action!,
+    ].join(' · ');
+    final desc = step.description?.trim() ?? '';
+    return desc.isEmpty ? parts : '$parts — $desc';
+  }
+}
