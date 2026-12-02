@@ -39,4 +39,9 @@ const List<NavItemData> navItems = [
     activeIcon: Icons.folder_rounded,
     label: 'Projects',
   ),
+  NavItemData(
+    icon: Icons.settings_outlined,
+    activeIcon: Icons.settings_rounded,
+    label: 'Settings',
+  ),
 ];
