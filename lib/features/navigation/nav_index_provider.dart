@@ -7,6 +7,7 @@ abstract final class NavTab {
   static const run = 1;
   static const history = 2;
   static const projects = 3;
+  static const settings = 4;
 }
 
 /// Selected bottom-nav tab. Lets other screens switch tabs, e.g. project

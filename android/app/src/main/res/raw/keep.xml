@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The notification sound and status-bar icon are only referenced by name
+     from Dart, so tell the release resource shrinker to keep them. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/nomad_notification,@drawable/ic_stat_nomad" />

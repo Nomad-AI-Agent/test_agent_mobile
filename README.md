@@ -100,6 +100,44 @@ Repositories pick where data comes from with a **fetch strategy** (network-first
 cache-first) and keep an offline copy in Drift. Screens read state through Riverpod
 providers, and everything about runs goes through the `RunRepo` facade.
 
+## Notifications
+
+The bell on the dashboard shows the latest 3 notifications; **See all** opens the
+Notifications screen. Today they come from **push messages** (Firebase Cloud Messaging)
+received by the device and stored locally. The backend does not have notification or
+invitation endpoints yet; this is the contract the app expects.
+
+**Push payload** (`data` fields of the FCM message):
+
+| `type` | Extra fields | Shown as |
+|---|---|---|
+| `run_finished` | `run_id` | Tapping opens that run's report (`/run/{run_id}`) |
+| `invitation` | `invitation_id`, `project_name`, `inviter_name` | Accept / Decline buttons |
+| anything else | | Plain notification |
+
+Any message may also carry `link`, an in-app path such as `/run/abc` or
+`/projectDetails/p1`; tapping the notification opens it. This works whether the app was
+open, in the background or closed.
+
+**Duplicates.** Send a `notification_id` in `data` that stays the same if the same event is
+sent again, and use it as the Android `notification.tag` (and the iOS `apns-collapse-id`).
+The app already merges repeats of the same event (by `notification_id`, else by `run_id` /
+`invitation_id`). The tag also makes the phone replace the tray notification it shows
+while the app is in the background, instead of stacking a second one.
+
+**When a run finishes**, the backend should send a `run_finished` push to the user's
+devices. The app reports its Firebase installation ID through `sendToken` in
+`push_notification_service.dart`, which still needs a backend endpoint to store it.
+
+**Invitation answers** (to be added to the backend, authenticated like other calls):
+
+```text
+POST /api/invitations/{invitation_id}/accept
+POST /api/invitations/{invitation_id}/decline
+```
+
+Until these exist, Accept / Decline show the server's error and the invitation stays pending.
+
 ## Getting started
 
 **Requirements:** Flutter 3.50+ (Dart 3.11+), Android Studio or Xcode, and a device or emulator.

@@ -36,7 +36,7 @@ class NavBarItem extends StatelessWidget {
           duration: _duration,
           curve: _curve,
           height: 46.h,
-          padding: EdgeInsets.symmetric(horizontal: isActive ? 16.w : 12.w),
+          padding: EdgeInsets.symmetric(horizontal: isActive ? 14.w : 10.w),
           decoration: BoxDecoration(
             color: isActive ? c.primary : Colors.transparent,
             borderRadius: BorderRadius.circular(99.r),

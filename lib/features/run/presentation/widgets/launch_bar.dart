@@ -8,16 +8,21 @@ class LaunchBar extends StatelessWidget {
   final bool isSubmitting;
   final VoidCallback onSubmit;
 
+  /// Starting a run needs the server: disabled (with a hint) while offline.
+  final bool isOffline;
+
   const LaunchBar({
     super.key,
     required this.canSubmit,
     required this.isSubmitting,
     required this.onSubmit,
+    this.isOffline = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final enabled = canSubmit && !isOffline;
     return Container(
       padding: EdgeInsets.fromLTRB(20.w, 10.h, 20.w, 10.h),
       decoration: BoxDecoration(
@@ -30,16 +35,21 @@ class LaunchBar extends StatelessWidget {
             child: Text(
               isSubmitting
                   ? 'Starting your run…'
+                  : isOffline
+                  ? "You're offline. Connect to start a run."
                   : canSubmit
                   ? 'Ready when you are.'
                   : 'Add a user story to launch.',
-              style: TextStyle(fontSize: 12.sp, color: c.textMuted),
+              style: TextStyle(
+                fontSize: 12.sp,
+                color: isOffline ? c.warn : c.textMuted,
+              ),
             ),
           ),
           SizedBox(
             height: 48.h,
             child: ElevatedButton(
-              onPressed: canSubmit ? onSubmit : null,
+              onPressed: enabled ? onSubmit : null,
               style: ElevatedButton.styleFrom(
                 backgroundColor: c.primary,
                 foregroundColor: c.surface,

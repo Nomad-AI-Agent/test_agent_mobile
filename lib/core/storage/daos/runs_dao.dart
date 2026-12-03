@@ -17,6 +17,9 @@ class RunsDao extends DatabaseAccessor<AppDatabase> with _$RunsDaoMixin {
         .get();
   }
 
+  Future<Run?> getById(String id) =>
+      (select(runs)..where((t) => t.id.equals(id))).getSingleOrNull();
+
   /// Targets of many runs in one query (avoids one query per run).
   Future<List<RunTarget>> getTargetsForRuns(List<String> runIds) {
     if (runIds.isEmpty) return Future.value(const []);

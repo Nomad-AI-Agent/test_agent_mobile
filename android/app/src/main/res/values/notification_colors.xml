@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accent tint for the notification icon (Nomad "pass" green). -->
+    <color name="nomad_notification">#4CAF7C</color>
+</resources>

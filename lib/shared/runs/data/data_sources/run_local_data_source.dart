@@ -6,6 +6,7 @@ import 'package:test_agent_mobile/shared/runs/data/models/runs/latest_run_model.
 abstract class RunLocalDataSource {
   Future<List<LatestRunModel>> getPage({int? limit, int offset = 0});
   Future<List<LatestRunModel>> getByProject(String projectId);
+  Future<LatestRunModel?> getById(String id);
   Future<void> cacheRuns(List<LatestRunModel> runs);
 }
 
@@ -18,6 +19,13 @@ class RunLocalDataSourceImpl implements RunLocalDataSource {
   Future<List<LatestRunModel>> getPage({int? limit, int offset = 0}) async {
     final rows = await dao.getPage(limit: limit, offset: offset);
     return _toModels(rows);
+  }
+
+  @override
+  Future<LatestRunModel?> getById(String id) async {
+    final row = await dao.getById(id);
+    if (row == null) return null;
+    return (await _toModels([row])).single;
   }
 
   @override

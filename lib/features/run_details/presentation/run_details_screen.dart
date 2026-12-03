@@ -3,7 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/network/api_const.dart';
-import 'package:test_agent_mobile/core/network/errors/api_exception.dart';
+import 'package:test_agent_mobile/core/data/command/command_result.dart';
+import 'package:test_agent_mobile/core/design/widgets/command_feedback.dart';
 import 'package:test_agent_mobile/shared/runs/data/models/runs/run_step_model.dart';
 import 'package:test_agent_mobile/shared/runs/domain/entity/run_status.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -18,6 +19,7 @@ import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_status_banner.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_story_card.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_summary_card.dart';
+import 'package:test_agent_mobile/core/design/widgets/unavailable_view.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_video_page.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/screenshot_gallery_page.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/step_tile.dart';
@@ -34,7 +36,9 @@ class RunDetailsScreen extends ConsumerWidget {
     final session = async.value;
 
     final Widget body;
-    if (session == null && async.hasError) {
+    if (session == null && UnavailableView.matches(async.error)) {
+      body = const UnavailableView(title: "This run isn't available");
+    } else if (session == null && async.hasError) {
       body = ErrorStateView(
         error: async.error!,
         onRetry: () => ref.invalidate(runSessionProvider(runId)),
@@ -71,23 +75,14 @@ class _RunBody extends ConsumerWidget {
 
   const _RunBody({required this.runId, required this.session});
 
+  /// Runs a control (pause / resume / stop) and tells the user if it failed.
   Future<void> _act(
     BuildContext context,
-    Future<void> Function() action,
-    String fallback,
+    WidgetRef ref,
+    Future<CommandResult<void>> Function() action,
   ) async {
     final messenger = ScaffoldMessenger.of(context);
-    try {
-      await action();
-    } catch (e) {
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            e is ApiException && e.message.isNotEmpty ? e.message : fallback,
-          ),
-        ),
-      );
-    }
+    showCommandResult(messenger, ref, await action());
   }
 
   Future<void> _confirmStop(BuildContext context, VoidCallback onStop) async {
@@ -184,23 +179,11 @@ class _RunBody extends ConsumerWidget {
                     canResume: paused,
                     canCancel: active || paused,
                     busy: session.busy,
-                    onPause: () => _act(
-                      context,
-                      notifier.pause,
-                      "Couldn't pause the run.",
-                    ),
-                    onResume: () => _act(
-                      context,
-                      notifier.resume,
-                      "Couldn't resume the run.",
-                    ),
+                    onPause: () => _act(context, ref, notifier.pause),
+                    onResume: () => _act(context, ref, notifier.resume),
                     onCancel: () => _confirmStop(
                       context,
-                      () => _act(
-                        context,
-                        notifier.cancel,
-                        "Couldn't stop the run.",
-                      ),
+                      () => _act(context, ref, notifier.cancel),
                     ),
                   ),
                 ],

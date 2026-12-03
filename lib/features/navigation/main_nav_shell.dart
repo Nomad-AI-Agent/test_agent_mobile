@@ -8,6 +8,7 @@ import 'package:test_agent_mobile/features/history/presentation/history_screen.d
 import 'package:test_agent_mobile/features/navigation/widgets/app_nav_bar.dart';
 import 'package:test_agent_mobile/features/projects/presentation/projects_screen.dart';
 import 'package:test_agent_mobile/features/run/presentation/run_screen.dart';
+import 'package:test_agent_mobile/features/settings/presentation/settings_screen.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 
 class MainNavShell extends ConsumerStatefulWidget {
@@ -23,6 +24,7 @@ class _MainNavShellState extends ConsumerState<MainNavShell> {
     RunScreen(),
     HistoryScreen(),
     ProjectsScreen(),
+    SettingsScreen(),
   ];
 
   @override

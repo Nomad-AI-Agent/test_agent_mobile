@@ -40,6 +40,21 @@ class RunStatusBanner extends StatelessWidget {
         'Opening the live feed',
         true,
       ),
+      LiveStatus.offline => (
+        c.warn,
+        c.warnDim,
+        "You're offline",
+        "Your test keeps running on the server. We'll reconnect when "
+            "you're back online.",
+        false,
+      ),
+      LiveStatus.reconnecting => (
+        c.warn,
+        c.warnDim,
+        'Reconnecting…',
+        'The live feed dropped. Trying again.',
+        true,
+      ),
       LiveStatus.running => (
         c.pass,
         c.passDim,
@@ -189,6 +204,7 @@ class RunStatusBanner extends StatelessWidget {
     'FAILED' => Icons.cancel_rounded,
     'Canceled' => Icons.block_rounded,
     'Paused' => Icons.pause_circle_rounded,
+    "You're offline" => Icons.wifi_off_rounded,
     _ => Icons.error_outline_rounded,
   };
 }

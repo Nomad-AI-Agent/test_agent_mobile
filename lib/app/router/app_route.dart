@@ -1,3 +1,4 @@
+import 'package:test_agent_mobile/features/notifications/presentation/notifications_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:test_agent_mobile/app/router/initial_route.dart';
@@ -67,6 +68,14 @@ class AppRoute {
         pageBuilder: (context, state) => _buildPageWithTransition(
           key: state.pageKey,
           child: RunDetailsScreen(runId: state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: Routes.notifications,
+        name: Routes.notifications,
+        pageBuilder: (context, state) => _buildPageWithTransition(
+          key: state.pageKey,
+          child: const NotificationsScreen(),
         ),
       ),
       GoRoute(
