@@ -5,6 +5,7 @@ import 'package:test_agent_mobile/app/router/initial_route.dart';
 import 'package:test_agent_mobile/shared/routes.dart';
 import 'package:test_agent_mobile/features/auth/presentation/views/login_screen.dart';
 import 'package:test_agent_mobile/features/auth/presentation/views/register_screen.dart';
+import 'package:test_agent_mobile/features/history/presentation/history_screen.dart';
 import 'package:test_agent_mobile/features/navigation/main_nav_shell.dart';
 import 'package:test_agent_mobile/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:test_agent_mobile/features/project_details/presentation/project_details.dart';
@@ -68,6 +69,14 @@ class AppRoute {
         pageBuilder: (context, state) => _buildPageWithTransition(
           key: state.pageKey,
           child: RunDetailsScreen(runId: state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: Routes.history,
+        name: Routes.history,
+        pageBuilder: (context, state) => _buildPageWithTransition(
+          key: state.pageKey,
+          child: const HistoryScreen(),
         ),
       ),
       GoRoute(

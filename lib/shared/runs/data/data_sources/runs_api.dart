@@ -40,4 +40,11 @@ abstract class RunsApi {
 
   @POST(ApiConst.runResume)
   Future<void> resumeRun(@Path('id') String id);
+
+  /// Answers the agent's pending input request (empty value = skip).
+  @POST(ApiConst.runInput)
+  Future<void> submitInput(
+    @Path('id') String id,
+    @Body() Map<String, dynamic> body,
+  );
 }

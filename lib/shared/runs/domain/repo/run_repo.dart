@@ -24,6 +24,10 @@ abstract class RunRepo {
   Future<void> resumeRun(String id);
   Future<void> cancelRun(String id);
 
+  /// Answers the agent's pending input request. An empty [value] tells the
+  /// agent to skip it and carry on.
+  Future<void> submitRunInput(String id, String value);
+
   /// Live events (`step`, `paused`, `finished`, …). Cancel to disconnect.
   Stream<Map<String, dynamic>> runEvents(String id);
 }

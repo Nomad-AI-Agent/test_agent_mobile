@@ -75,6 +75,22 @@ class RunFormNotifier extends Notifier<RunFormState> {
     if (state.multiRoleEnabled ? targets.isEmpty : url.isEmpty) {
       throw const RunFormException('Add the URL Nomad should start from.');
     }
+    // Catch typos here, with a clear message, instead of a vague server error.
+    if (state.multiRoleEnabled) {
+      for (var i = 0; i < targets.length; i++) {
+        if (!isValidWebUrl(targets[i].url)) {
+          throw RunFormException(
+            'Target ${i + 1}: that doesn\'t look like a web address. '
+            'Try something like https://your-app.com',
+          );
+        }
+      }
+    } else if (!isValidWebUrl(url)) {
+      throw const RunFormException(
+        "That doesn't look like a web address. "
+        'Try something like https://your-app.com',
+      );
+    }
 
     state = state.copyWith(isSubmitting: true);
     try {
@@ -99,6 +115,21 @@ class RunFormNotifier extends Notifier<RunFormState> {
     } finally {
       state = state.copyWith(isSubmitting: false);
     }
+  }
+
+  /// An http(s) address with a real host: a domain with a dot
+  /// (`your-app.com`), `localhost`, or an IP address. No spaces.
+  static bool isValidWebUrl(String url) {
+    if (url.contains(RegExp(r'\s'))) return false;
+    final uri = Uri.tryParse(url);
+    if (uri == null || !(uri.scheme == 'http' || uri.scheme == 'https')) {
+      return false;
+    }
+    final host = uri.host;
+    if (host.isEmpty) return false;
+    if (host == 'localhost') return true;
+    final labels = host.split('.');
+    return labels.length >= 2 && labels.every((l) => l.isNotEmpty);
   }
 
   /// Adds https:// when the user typed a bare domain.

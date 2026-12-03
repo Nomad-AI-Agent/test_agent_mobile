@@ -93,6 +93,10 @@ class RunRepoImpl extends RunRepo {
   Future<void> cancelRun(String id) => control.cancel(id);
 
   @override
+  Future<void> submitRunInput(String id, String value) =>
+      control.submitInput(id, value);
+
+  @override
   Stream<Map<String, dynamic>> runEvents(String id) => stream.events(id);
 
   RunsResult _toResult(CachedData<List<LatestRunModel>> result) => RunsResult(

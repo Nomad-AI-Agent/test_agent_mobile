@@ -6,11 +6,13 @@ import 'package:test_agent_mobile/core/design/widgets/search/search_toggle_butto
 class HistoryHeader extends StatelessWidget {
   final bool isSearchOpen;
   final VoidCallback onToggleSearch;
+  final VoidCallback onBack;
 
   const HistoryHeader({
     super.key,
     required this.isSearchOpen,
     required this.onToggleSearch,
+    required this.onBack,
   });
 
   @override
@@ -19,6 +21,24 @@ class HistoryHeader extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        SizedBox(
+          width: 40.w,
+          height: 40.w,
+          child: OutlinedButton(
+            onPressed: onBack,
+            style: OutlinedButton.styleFrom(
+              padding: EdgeInsets.zero,
+              shape: const CircleBorder(),
+              side: BorderSide(color: c.outlineVariant, width: 1.5),
+            ),
+            child: Icon(
+              Icons.arrow_back_rounded,
+              size: 18.sp,
+              color: c.textPrimary,
+            ),
+          ),
+        ),
+        SizedBox(width: 12.w),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

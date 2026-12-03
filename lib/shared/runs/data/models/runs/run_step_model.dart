@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:test_agent_mobile/core/security/sensitive_text.dart';
 
 part 'run_step_model.freezed.dart';
 part 'run_step_model.g.dart';
@@ -29,6 +30,10 @@ abstract class RunStepModel with _$RunStepModel {
     @JsonKey(name: 'target_index') int? targetIndex,
   }) = _RunStepModel;
 
+  /// What the agent typed is masked when the step is about a password, PIN
+  /// or one-time code, before it's shown, cached or kept anywhere.
   factory RunStepModel.fromJson(Map<String, dynamic> json) =>
-      _$RunStepModelFromJson(json);
+      _$RunStepModelFromJson(
+        Map<String, dynamic>.from(SensitiveText.redact(json)! as Map),
+      );
 }

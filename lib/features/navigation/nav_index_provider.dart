@@ -5,9 +5,8 @@ import 'package:test_agent_mobile/core/auth/session_provider.dart';
 abstract final class NavTab {
   static const dashboard = 0;
   static const run = 1;
-  static const history = 2;
-  static const projects = 3;
-  static const settings = 4;
+  static const projects = 2;
+  static const settings = 3;
 }
 
 /// Selected bottom-nav tab. Lets other screens switch tabs, e.g. project

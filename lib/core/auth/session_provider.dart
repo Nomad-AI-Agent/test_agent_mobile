@@ -10,14 +10,19 @@ class Session {
   final int epoch;
   final SessionEnd? ended;
 
-  const Session({this.epoch = 0, this.ended});
+  /// Who signed in (the login they typed), when this session started with a
+  /// sign-in in this app run. Null after a restart with a saved token.
+  final String? account;
+
+  const Session({this.epoch = 0, this.ended, this.account});
 }
 
 class SessionNotifier extends Notifier<Session> {
   @override
   Session build() => const Session();
 
-  void signedIn() => state = Session(epoch: state.epoch + 1);
+  void signedIn({String? account}) =>
+      state = Session(epoch: state.epoch + 1, account: account);
 
   void expired() =>
       state = Session(epoch: state.epoch + 1, ended: SessionEnd.expired);

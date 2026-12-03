@@ -9,4 +9,5 @@ class Routes {
   static const String navigationScreen = '/navigation';
   static const String runDetails = '/run';
   static const String notifications = '/notifications';
+  static const String history = '/history';
 }

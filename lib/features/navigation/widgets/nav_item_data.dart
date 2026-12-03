@@ -30,11 +30,6 @@ const List<NavItemData> navItems = [
     showLiveDot: true,
   ),
   NavItemData(
-    icon: Icons.history_rounded,
-    activeIcon: Icons.history_rounded,
-    label: 'History',
-  ),
-  NavItemData(
     icon: Icons.folder_outlined,
     activeIcon: Icons.folder_rounded,
     label: 'Projects',

@@ -1,8 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/network/connectivity/connectivity_provider.dart';
 import 'package:test_agent_mobile/core/network/connectivity/refresh_on_reconnect.dart';
+import 'package:test_agent_mobile/core/network/errors/api_exception.dart';
+import 'package:test_agent_mobile/shared/runs/data/models/runs/run_input_request_model.dart';
 import 'package:test_agent_mobile/shared/runs/data/watched_runs_store.dart';
 import 'package:test_agent_mobile/core/data/command/app_command.dart';
 import 'package:test_agent_mobile/core/data/command/command_result.dart';
@@ -32,18 +35,69 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
   int _retries = 0;
   Timer? _retryTimer;
 
+  /// No live event for this long → assume the feed died silently (proxy,
+  /// background) and check the run with the server.
+  static const silenceLimit = Duration(seconds: 90);
+  Timer? _watchdog;
+
+  /// While paused, check now and then in case it was resumed elsewhere
+  /// (e.g. from the website).
+  static const pausedCheckEvery = Duration(seconds: 15);
+  Timer? _pausedTimer;
+
+  /// Debounces reloads triggered by live events this app doesn't know.
+  Timer? _unknownEventReload;
+
   RunSessionState get _s => state.requireValue;
+
+  /// The question the user last answered (ignored if the stream replays it).
+  RunInputRequestModel? _answered;
+
+  /// The server's pending question, unless it's the one just answered.
+  RunInputRequestModel? _serverPending(LatestRunModel run) {
+    final request = run.inputRequest;
+    if (run.waitingForInput != true || request == null) return null;
+    if (_answered != null && request.sameQuestionAs(_answered!)) return null;
+    return request;
+  }
+
+  /// Answers the agent's question (empty [value] = skip it).
+  Future<CommandResult<void>> submitInput(String value) async {
+    final question = state.value?.pendingInput;
+    final result = await ref
+        .read(commandRunnerProvider.notifier)
+        .run(SubmitRunInputCommand(ref.read(runRepoProvider), runId, value));
+    if (!state.hasValue) return result;
+    if (result.isSuccess) {
+      _answered = question;
+      state = AsyncData(_s.copyWith(pendingInput: () => null));
+    } else if (result case CommandFailure(
+      :final error,
+    ) when error is ApiException && error.error.statusCode == 400) {
+      // "No input request pending": it was answered elsewhere or timed out.
+      state = AsyncData(_s.copyWith(pendingInput: () => null));
+      _refetch();
+    }
+    return result;
+  }
 
   @override
   Future<RunSessionState> build() async {
     ref.onDispose(_dispose);
     // Back online after a drop: reload by itself (live feed or final result).
     refreshOnReconnect(ref, _onBackOnline);
+    // Back from the background: the live feed may have died silently.
+    final lifecycle = AppLifecycleListener(onResume: _onAppResumed);
+    ref.onDispose(lifecycle.dispose);
     final run = await ref.read(runRepoProvider).getRun(runId);
     // Remember it, so if the user goes offline / leaves, they're told when
     // it finishes (see app/finished_runs_watcher.dart).
     if (run.isActive) ref.read(watchedRunsStoreProvider).watch(runId);
-    final initial = RunSessionState(run: run, rawSteps: _stepsOf(run));
+    final initial = RunSessionState(
+      run: run,
+      rawSteps: _stepsOf(run),
+      pendingInput: _serverPending(run),
+    );
     // Start streaming after the first state is published.
     Future.microtask(_afterUpdate);
     return initial;
@@ -68,9 +122,11 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
           },
           cancelOnError: true,
         );
+    _kickWatchdog();
   }
 
   void _closeStream(LiveStatus? finalStatus) {
+    _watchdog?.cancel();
     _sub?.cancel();
     _sub = null;
     if (state.hasValue) {
@@ -106,17 +162,59 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
     _refetch();
   }
 
+  /// Back in the foreground: reload, and restart the live feed if the run is
+  /// still going (Android often closes it without an error in background).
+  void _onAppResumed() {
+    if (!state.hasValue) {
+      ref.invalidateSelf();
+      return;
+    }
+    if (_sub != null) _closeStream(LiveStatus.reconnecting);
+    _refetch(); // reopens the feed if still active
+  }
+
+  /// Restarts the silence countdown (on every event, and when the feed opens).
+  void _kickWatchdog() {
+    _watchdog?.cancel();
+    _watchdog = Timer(silenceLimit, () {
+      if (_sub == null || !state.hasValue) return;
+      _closeStream(LiveStatus.reconnecting);
+      _refetch(); // reopens the feed if the run is still going
+    });
+  }
+
+  /// An event type this app doesn't know (e.g. added to the backend later):
+  /// don't drop it silently, reload the run so the screen stays correct.
+  void _onUnknownEvent() {
+    _unknownEventReload?.cancel();
+    _unknownEventReload = Timer(const Duration(seconds: 1), _refetch);
+  }
+
   void _onEvent(Map<String, dynamic> data) {
     if (!state.hasValue) return;
     _retries = 0; // the feed works again
+    _kickWatchdog();
     final run = _s.run;
     switch (data['type']) {
       case 'step':
+        _answered = null; // the agent moved on
         state = AsyncData(
           _s.copyWith(
             rawSteps: _mergeStep(_s.rawSteps, data),
             live: () => LiveStatus.running,
             run: run.copyWith(overallStatus: RunStatus.running.wire),
+            pendingInput: () => null,
+          ),
+        );
+      case 'input_request':
+        final request = RunInputRequestModel.fromJson(data);
+        // The stream replays past events on reconnect: don't ask again for
+        // something the user just answered.
+        if (_answered != null && request.sameQuestionAs(_answered!)) break;
+        state = AsyncData(
+          _s.copyWith(
+            pendingInput: () => request,
+            live: () => LiveStatus.running,
           ),
         );
       case 'cancel_requested':
@@ -186,6 +284,8 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
       case 'done':
         _closeStream(null);
         _refetch();
+      default:
+        _onUnknownEvent();
     }
   }
 
@@ -227,6 +327,7 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
           run: fresh,
           // Keep live steps if the server record doesn't carry them yet.
           rawSteps: serverSteps.isNotEmpty ? serverSteps : _s.rawSteps,
+          pendingInput: () => _serverPending(fresh),
         ),
       );
       _afterUpdate();
@@ -239,11 +340,23 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
   void _afterUpdate() {
     if (!state.hasValue) return;
     final run = _s.run;
+    // Paused, stopped or finished: the agent no longer waits for an answer.
+    if (!run.isActive && _s.pendingInput != null) {
+      state = AsyncData(_s.copyWith(pendingInput: () => null));
+    }
     // The user is looking at the result: no "finished" notification needed.
     if (run.effectiveStatus.isFinished) {
       ref.read(watchedRunsStoreProvider).unwatch(runId);
     }
     if (run.shouldStream && _sub == null) _openStream();
+
+    final paused = run.effectiveStatus == RunStatus.paused;
+    if (paused && _pausedTimer == null) {
+      _pausedTimer = Timer.periodic(pausedCheckEvery, (_) => _refetch());
+    } else if (!paused) {
+      _pausedTimer?.cancel();
+      _pausedTimer = null;
+    }
 
     final wantsPoll = run.needsPolling;
     if (wantsPoll && _pollTimer == null) {
@@ -268,6 +381,9 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
   void _dispose() {
     _pollTimer?.cancel();
     _retryTimer?.cancel();
+    _watchdog?.cancel();
+    _pausedTimer?.cancel();
+    _unknownEventReload?.cancel();
     _sub?.cancel();
   }
 

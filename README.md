@@ -113,6 +113,7 @@ invitation endpoints yet; this is the contract the app expects.
 |---|---|---|
 | `run_finished` | `run_id` | Tapping opens that run's report (`/run/{run_id}`) |
 | `invitation` | `invitation_id`, `project_name`, `inviter_name` | Accept / Decline buttons |
+| `run_input` | `run_id`, `prompt`, `input_type`, `target` | **Reply** and **Skip** in the notification; the answer goes to `POST /api/runs/{run_id}/input` |
 | anything else | | Plain notification |
 
 Any message may also carry `link`, an in-app path such as `/run/abc` or
@@ -128,6 +129,13 @@ while the app is in the background, instead of stacking a second one.
 **When a run finishes**, the backend should send a `run_finished` push to the user's
 devices. The app reports its Firebase installation ID through `sendToken` in
 `push_notification_service.dart`, which still needs a backend endpoint to store it.
+
+**When a run needs the user's input**, the backend should send a `run_input` push to the
+user's devices. On Android, send it **data-only** (no `notification` block). The app then
+shows it with a reply box (Reply / Skip), like a chat message, even when the app is closed.
+If the push has a `notification` block, Android shows it without the reply box. On iOS, send
+an alert push with `aps.category = "run_input"`. Password and PIN questions get an
+"Answer in app" button instead of a reply box.
 
 **Invitation answers** (to be added to the backend, authenticated like other calls):
 

@@ -75,6 +75,10 @@ class _AuthTextFieldState extends State<AuthTextField> {
           textInputAction: widget.textInputAction,
           autofillHints: widget.autofillHints,
           obscureText: widget.isPassword && _obscure,
+          // Never suggested, corrected or learned by the keyboard.
+          autocorrect: !widget.isPassword,
+          enableSuggestions: !widget.isPassword,
+          enableIMEPersonalizedLearning: !widget.isPassword,
           cursorColor: c.primary,
           style: TextStyle(fontSize: 15.sp, color: c.textPrimary),
           decoration: InputDecoration(
