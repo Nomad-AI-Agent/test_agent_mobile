@@ -10,6 +10,7 @@ import 'package:test_agent_mobile/app/app_overrides.dart';
 import 'package:test_agent_mobile/app/finished_runs_watcher.dart';
 import 'package:test_agent_mobile/app/notification_taps.dart';
 import 'package:test_agent_mobile/app/push_session_sync.dart';
+import 'package:test_agent_mobile/app/welcome_on_first_sign_in.dart';
 import 'package:test_agent_mobile/features/notifications/data/push/local_notification_service.dart';
 import 'package:test_agent_mobile/features/notifications/data/push/push_notification_service.dart';
 import 'package:test_agent_mobile/firebase_options.dart';
@@ -32,6 +33,7 @@ Future<void> main() async {
   handleNotificationTaps(container);
   syncPushWithSession(container);
   watchFinishedRuns(container);
+  welcomeOnFirstSignIn(container);
 
   // Push setup asks for permission and talks to Firebase, so it runs in the
   // background instead of delaying the first frame; a failure (offline,

@@ -18,7 +18,7 @@ class LoginNotifier extends AsyncNotifier<LoginResponseModel?> {
 
     state = await AsyncValue.guard(() => authRepo.login(body));
     if (state.hasValue && state.value != null) {
-      ref.read(sessionProvider.notifier).signedIn();
+      ref.read(sessionProvider.notifier).signedIn(account: body.login);
     }
   }
 
