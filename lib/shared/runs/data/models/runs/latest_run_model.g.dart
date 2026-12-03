@@ -32,6 +32,12 @@ _LatestRunModel _$LatestRunModelFromJson(Map<String, dynamic> json) =>
       steps: (json['steps'] as List<dynamic>?)
           ?.map((e) => RunStepModel.fromJson(e as Map<String, dynamic>))
           .toList(),
+      waitingForInput: json['waiting_for_input'] as bool?,
+      inputRequest: json['input_request'] == null
+          ? null
+          : RunInputRequestModel.fromJson(
+              json['input_request'] as Map<String, dynamic>,
+            ),
     );
 
 Map<String, dynamic> _$LatestRunModelToJson(_LatestRunModel instance) =>
@@ -56,4 +62,6 @@ Map<String, dynamic> _$LatestRunModelToJson(_LatestRunModel instance) =>
       'summary': instance.summary,
       'video_url': instance.videoUrl,
       'steps': instance.steps,
+      'waiting_for_input': instance.waitingForInput,
+      'input_request': instance.inputRequest,
     };

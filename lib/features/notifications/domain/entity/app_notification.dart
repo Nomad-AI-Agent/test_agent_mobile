@@ -1,6 +1,7 @@
 /// What a notification is about.
 enum NotificationType {
   runFinished('run_finished'),
+  runInput('run_input'),
   invitation('invitation'),
   general('general');
 

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 import 'package:test_agent_mobile/core/design/widgets/error_state_view.dart';
@@ -20,6 +21,19 @@ class HistoryScreen extends ConsumerStatefulWidget {
 
 class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   bool _searchOpen = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // A fresh screen each time: no search or filter left from last visit.
+    Future.microtask(() {
+      if (!mounted) return;
+      _setQuery('');
+      ref
+          .read(historyStatusFilterProvider.notifier)
+          .set(HistoryStatusFilter.all);
+    });
+  }
 
   void _setQuery(String q) =>
       ref.read(historySearchQueryProvider.notifier).set(q);
@@ -57,7 +71,6 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     return Scaffold(
       backgroundColor: context.colors.surface,
       body: SafeArea(
-        bottom: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -68,6 +81,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   HistoryHeader(
                     isSearchOpen: _searchOpen,
                     onToggleSearch: _toggleSearch,
+                    onBack: () => context.pop(),
                   ),
                   CollapsibleSearch(
                     isOpen: _searchOpen,

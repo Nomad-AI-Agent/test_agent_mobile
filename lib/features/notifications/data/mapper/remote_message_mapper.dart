@@ -4,7 +4,8 @@ import 'package:test_agent_mobile/features/notifications/domain/entity/app_notif
 /// Expected `data` keys (see README "Notifications"):
 /// * `type`: `run_finished` | `invitation` | anything else (general)
 /// * `notification_id` (recommended): the server's id for this notification
-/// * run_finished: `run_id`; invitation: `invitation_id`, `project_name`,
+/// * run_finished: `run_id`; run_input: `run_id`, `prompt`, `input_type`,
+///   `target` (sent data-only, so the app can add Reply / Skip); invitation: `invitation_id`, `project_name`,
 ///   `inviter_name`; optional `link`: in-app path to open on tap
 extension RemoteMessageToNotification on RemoteMessage {
   /// One id per real-world event, so the same event sent twice (a retry,
@@ -24,6 +25,10 @@ extension RemoteMessageToNotification on RemoteMessage {
         (type == NotificationType.runFinished && runId != null
             ? 'run_finished:$runId'
             : null) ??
+        // One per run: a newer question replaces the older one.
+        (type == NotificationType.runInput && runId != null
+            ? 'run_input:$runId'
+            : null) ??
         (type == NotificationType.invitation && invitationId != null
             ? 'invitation:$invitationId'
             : null) ??
@@ -40,11 +45,19 @@ extension RemoteMessageToNotification on RemoteMessage {
       type: type,
       title:
           notification?.title ??
+          data['title'] as String? ??
+          (type == NotificationType.runInput
+              ? 'Nomad needs your input'
+              : null) ??
           (type == NotificationType.invitation
               ? 'Project invitation'
               : 'Nomad'),
       body:
           notification?.body ??
+          data['body'] as String? ??
+          (type == NotificationType.runInput
+              ? data['prompt'] as String?
+              : null) ??
           (type == NotificationType.invitation && projectName != null
               ? '${inviterName ?? 'Someone'} invited you to $projectName'
               : ''),

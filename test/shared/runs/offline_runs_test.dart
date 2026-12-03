@@ -8,6 +8,7 @@ import 'package:test_agent_mobile/shared/runs/data/data_sources/run_local_data_s
 import 'package:test_agent_mobile/shared/runs/data/data_sources/run_remote_data_source.dart';
 import 'package:test_agent_mobile/shared/runs/data/data_sources/run_stream_data_source.dart';
 import 'package:test_agent_mobile/shared/runs/data/models/runs/latest_run_model.dart';
+import 'package:test_agent_mobile/shared/runs/data/models/runs/run_input_request_model.dart';
 import 'package:test_agent_mobile/shared/runs/data/repo_impl/run_repo_impl.dart';
 import 'package:test_agent_mobile/shared/runs/data/watched_runs_store.dart';
 import 'package:test_agent_mobile/shared/runs/domain/finished_runs_checker.dart';
@@ -181,6 +182,27 @@ void main() {
       await checker(control, online: false).check();
       expect(control.asked, isEmpty);
       expect(store.ids, ['r1']);
+    });
+
+    test('a run waiting for input is reported once per question', () async {
+      store.watch('r1');
+      final asking = run('r1', 'running').copyWith(
+        waitingForInput: true,
+        inputRequest: const RunInputRequestModel(prompt: 'OTP?'),
+      );
+      final needs = <String>[];
+      final c = FinishedRunsChecker(
+        repo: repo(FakeControl(runs: {'r1': asking}), FakeLocal()),
+        watched: store,
+        isOnline: () async => true,
+        onFinished: (r) async => reported.add(r.id),
+        onNeedsInput: (r) async => needs.add(r.inputRequest!.prompt),
+      );
+      await c.check();
+      await c.check();
+      expect(needs, ['OTP?']);
+      expect(reported, isEmpty);
+      expect(store.ids, ['r1']); // still watched
     });
 
     test('a network error keeps it for next time', () async {

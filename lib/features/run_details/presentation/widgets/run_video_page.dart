@@ -21,31 +21,51 @@ class RunVideoPage extends StatefulWidget {
 }
 
 class _RunVideoPageState extends State<RunVideoPage> {
-  late final VideoPlayerController _controller =
-      VideoPlayerController.networkUrl(Uri.parse(widget.url));
+  late VideoPlayerController _controller;
   bool _failed = false;
 
   @override
   void initState() {
     super.initState();
-    _controller.addListener(_onUpdate);
-    _controller
+    _load();
+  }
+
+  /// Creates a fresh player for the URL. Also used by "Try again": right
+  /// after a run finishes the server may still be preparing the video.
+  void _load() {
+    _controller = VideoPlayerController.networkUrl(Uri.parse(widget.url))
+      ..addListener(_onUpdate);
+    final controller = _controller;
+    controller
         .initialize()
         .then((_) {
-          if (mounted) {
+          if (mounted && controller == _controller) {
             setState(() {});
-            _controller.play();
+            controller.play();
           }
         })
         .catchError((Object _) {
-          if (mounted) setState(() => _failed = true);
+          if (mounted && controller == _controller) {
+            setState(() => _failed = true);
+          }
         });
   }
 
+  void _retry() {
+    final old = _controller;
+    old.removeListener(_onUpdate);
+    setState(() {
+      _failed = false;
+      _load();
+    });
+    old.dispose();
+  }
+
   void _onUpdate() {
+    if (!mounted) return;
     if (_controller.value.hasError && !_failed) {
       setState(() => _failed = true);
-    } else if (mounted) {
+    } else {
       setState(() {});
     }
   }
@@ -79,6 +99,19 @@ class _RunVideoPageState extends State<RunVideoPage> {
             "It may still be processing, or this run wasn't recorded.",
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 12.sp, color: Colors.white60),
+          ),
+          SizedBox(height: 16.h),
+          OutlinedButton.icon(
+            onPressed: _retry,
+            style: OutlinedButton.styleFrom(
+              shape: const StadiumBorder(),
+              side: const BorderSide(color: Colors.white38, width: 1.5),
+            ),
+            icon: Icon(Icons.refresh_rounded, size: 18.sp, color: Colors.white),
+            label: Text(
+              'Try again',
+              style: TextStyle(fontSize: 13.sp, color: Colors.white),
+            ),
           ),
         ],
       );

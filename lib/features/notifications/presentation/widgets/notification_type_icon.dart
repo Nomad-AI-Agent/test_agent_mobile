@@ -15,6 +15,11 @@ class NotificationTypeIcon extends StatelessWidget {
     final c = context.colors;
     final (IconData icon, Color fg, Color bg) = switch (type) {
       NotificationType.runFinished => (Icons.bolt_rounded, c.pass, c.passDim),
+      NotificationType.runInput => (
+        Icons.keyboard_alt_outlined,
+        c.warn,
+        c.warnDim,
+      ),
       NotificationType.invitation => (
         Icons.group_add_rounded,
         c.warn,

@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$LatestRunModel {
 
  String get id;@JsonKey(name: 'user_id') String? get userId;@JsonKey(name: 'project_id') String? get projectId; List<RunTargetModel>? get targets; String get url; String get story;@JsonKey(name: 'created_at') int get createdAt;// ⚠️ TS بيقول string مش int!
-@JsonKey(name: 'created_at_seconds') double? get createdAtSeconds;@JsonKey(name: 'created_at_iso') String? get createdAtIso;@JsonKey(name: 'overall_status') String get overallStatus;@JsonKey(name: 'goal_achieved') bool? get goalAchieved; bool? get canceled;@JsonKey(name: 'cancel_reason') String? get cancelReason; bool? get paused; int? get passed; int? get failed;@JsonKey(name: 'total_duration_ms') int? get totalDurationMs; String? get summary;@JsonKey(name: 'video_url') String? get videoUrl; List<RunStepModel>? get steps;
+@JsonKey(name: 'created_at_seconds') double? get createdAtSeconds;@JsonKey(name: 'created_at_iso') String? get createdAtIso;@JsonKey(name: 'overall_status') String get overallStatus;@JsonKey(name: 'goal_achieved') bool? get goalAchieved; bool? get canceled;@JsonKey(name: 'cancel_reason') String? get cancelReason; bool? get paused; int? get passed; int? get failed;@JsonKey(name: 'total_duration_ms') int? get totalDurationMs; String? get summary;@JsonKey(name: 'video_url') String? get videoUrl; List<RunStepModel>? get steps;/// The agent is waiting for the user to answer [inputRequest].
+@JsonKey(name: 'waiting_for_input') bool? get waitingForInput;@JsonKey(name: 'input_request') RunInputRequestModel? get inputRequest;
 /// Create a copy of LatestRunModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,16 +30,16 @@ $LatestRunModelCopyWith<LatestRunModel> get copyWith => _$LatestRunModelCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LatestRunModel&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.projectId, projectId) || other.projectId == projectId)&&const DeepCollectionEquality().equals(other.targets, targets)&&(identical(other.url, url) || other.url == url)&&(identical(other.story, story) || other.story == story)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.createdAtSeconds, createdAtSeconds) || other.createdAtSeconds == createdAtSeconds)&&(identical(other.createdAtIso, createdAtIso) || other.createdAtIso == createdAtIso)&&(identical(other.overallStatus, overallStatus) || other.overallStatus == overallStatus)&&(identical(other.goalAchieved, goalAchieved) || other.goalAchieved == goalAchieved)&&(identical(other.canceled, canceled) || other.canceled == canceled)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&(identical(other.paused, paused) || other.paused == paused)&&(identical(other.passed, passed) || other.passed == passed)&&(identical(other.failed, failed) || other.failed == failed)&&(identical(other.totalDurationMs, totalDurationMs) || other.totalDurationMs == totalDurationMs)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.videoUrl, videoUrl) || other.videoUrl == videoUrl)&&const DeepCollectionEquality().equals(other.steps, steps));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LatestRunModel&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.projectId, projectId) || other.projectId == projectId)&&const DeepCollectionEquality().equals(other.targets, targets)&&(identical(other.url, url) || other.url == url)&&(identical(other.story, story) || other.story == story)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.createdAtSeconds, createdAtSeconds) || other.createdAtSeconds == createdAtSeconds)&&(identical(other.createdAtIso, createdAtIso) || other.createdAtIso == createdAtIso)&&(identical(other.overallStatus, overallStatus) || other.overallStatus == overallStatus)&&(identical(other.goalAchieved, goalAchieved) || other.goalAchieved == goalAchieved)&&(identical(other.canceled, canceled) || other.canceled == canceled)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&(identical(other.paused, paused) || other.paused == paused)&&(identical(other.passed, passed) || other.passed == passed)&&(identical(other.failed, failed) || other.failed == failed)&&(identical(other.totalDurationMs, totalDurationMs) || other.totalDurationMs == totalDurationMs)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.videoUrl, videoUrl) || other.videoUrl == videoUrl)&&const DeepCollectionEquality().equals(other.steps, steps)&&(identical(other.waitingForInput, waitingForInput) || other.waitingForInput == waitingForInput)&&(identical(other.inputRequest, inputRequest) || other.inputRequest == inputRequest));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,userId,projectId,const DeepCollectionEquality().hash(targets),url,story,createdAt,createdAtSeconds,createdAtIso,overallStatus,goalAchieved,canceled,cancelReason,paused,passed,failed,totalDurationMs,summary,videoUrl,const DeepCollectionEquality().hash(steps)]);
+int get hashCode => Object.hashAll([runtimeType,id,userId,projectId,const DeepCollectionEquality().hash(targets),url,story,createdAt,createdAtSeconds,createdAtIso,overallStatus,goalAchieved,canceled,cancelReason,paused,passed,failed,totalDurationMs,summary,videoUrl,const DeepCollectionEquality().hash(steps),waitingForInput,inputRequest]);
 
 @override
 String toString() {
-  return 'LatestRunModel(id: $id, userId: $userId, projectId: $projectId, targets: $targets, url: $url, story: $story, createdAt: $createdAt, createdAtSeconds: $createdAtSeconds, createdAtIso: $createdAtIso, overallStatus: $overallStatus, goalAchieved: $goalAchieved, canceled: $canceled, cancelReason: $cancelReason, paused: $paused, passed: $passed, failed: $failed, totalDurationMs: $totalDurationMs, summary: $summary, videoUrl: $videoUrl, steps: $steps)';
+  return 'LatestRunModel(id: $id, userId: $userId, projectId: $projectId, targets: $targets, url: $url, story: $story, createdAt: $createdAt, createdAtSeconds: $createdAtSeconds, createdAtIso: $createdAtIso, overallStatus: $overallStatus, goalAchieved: $goalAchieved, canceled: $canceled, cancelReason: $cancelReason, paused: $paused, passed: $passed, failed: $failed, totalDurationMs: $totalDurationMs, summary: $summary, videoUrl: $videoUrl, steps: $steps, waitingForInput: $waitingForInput, inputRequest: $inputRequest)';
 }
 
 
@@ -49,11 +50,11 @@ abstract mixin class $LatestRunModelCopyWith<$Res>  {
   factory $LatestRunModelCopyWith(LatestRunModel value, $Res Function(LatestRunModel) _then) = _$LatestRunModelCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'user_id') String? userId,@JsonKey(name: 'project_id') String? projectId, List<RunTargetModel>? targets, String url, String story,@JsonKey(name: 'created_at') int createdAt,@JsonKey(name: 'created_at_seconds') double? createdAtSeconds,@JsonKey(name: 'created_at_iso') String? createdAtIso,@JsonKey(name: 'overall_status') String overallStatus,@JsonKey(name: 'goal_achieved') bool? goalAchieved, bool? canceled,@JsonKey(name: 'cancel_reason') String? cancelReason, bool? paused, int? passed, int? failed,@JsonKey(name: 'total_duration_ms') int? totalDurationMs, String? summary,@JsonKey(name: 'video_url') String? videoUrl, List<RunStepModel>? steps
+ String id,@JsonKey(name: 'user_id') String? userId,@JsonKey(name: 'project_id') String? projectId, List<RunTargetModel>? targets, String url, String story,@JsonKey(name: 'created_at') int createdAt,@JsonKey(name: 'created_at_seconds') double? createdAtSeconds,@JsonKey(name: 'created_at_iso') String? createdAtIso,@JsonKey(name: 'overall_status') String overallStatus,@JsonKey(name: 'goal_achieved') bool? goalAchieved, bool? canceled,@JsonKey(name: 'cancel_reason') String? cancelReason, bool? paused, int? passed, int? failed,@JsonKey(name: 'total_duration_ms') int? totalDurationMs, String? summary,@JsonKey(name: 'video_url') String? videoUrl, List<RunStepModel>? steps,@JsonKey(name: 'waiting_for_input') bool? waitingForInput,@JsonKey(name: 'input_request') RunInputRequestModel? inputRequest
 });
 
 
-
+$RunInputRequestModelCopyWith<$Res>? get inputRequest;
 
 }
 /// @nodoc
@@ -66,7 +67,7 @@ class _$LatestRunModelCopyWithImpl<$Res>
 
 /// Create a copy of LatestRunModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = freezed,Object? projectId = freezed,Object? targets = freezed,Object? url = null,Object? story = null,Object? createdAt = null,Object? createdAtSeconds = freezed,Object? createdAtIso = freezed,Object? overallStatus = null,Object? goalAchieved = freezed,Object? canceled = freezed,Object? cancelReason = freezed,Object? paused = freezed,Object? passed = freezed,Object? failed = freezed,Object? totalDurationMs = freezed,Object? summary = freezed,Object? videoUrl = freezed,Object? steps = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = freezed,Object? projectId = freezed,Object? targets = freezed,Object? url = null,Object? story = null,Object? createdAt = null,Object? createdAtSeconds = freezed,Object? createdAtIso = freezed,Object? overallStatus = null,Object? goalAchieved = freezed,Object? canceled = freezed,Object? cancelReason = freezed,Object? paused = freezed,Object? passed = freezed,Object? failed = freezed,Object? totalDurationMs = freezed,Object? summary = freezed,Object? videoUrl = freezed,Object? steps = freezed,Object? waitingForInput = freezed,Object? inputRequest = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,userId: freezed == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -88,10 +89,24 @@ as int?,totalDurationMs: freezed == totalDurationMs ? _self.totalDurationMs : to
 as int?,summary: freezed == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as String?,videoUrl: freezed == videoUrl ? _self.videoUrl : videoUrl // ignore: cast_nullable_to_non_nullable
 as String?,steps: freezed == steps ? _self.steps : steps // ignore: cast_nullable_to_non_nullable
-as List<RunStepModel>?,
+as List<RunStepModel>?,waitingForInput: freezed == waitingForInput ? _self.waitingForInput : waitingForInput // ignore: cast_nullable_to_non_nullable
+as bool?,inputRequest: freezed == inputRequest ? _self.inputRequest : inputRequest // ignore: cast_nullable_to_non_nullable
+as RunInputRequestModel?,
   ));
 }
+/// Create a copy of LatestRunModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RunInputRequestModelCopyWith<$Res>? get inputRequest {
+    if (_self.inputRequest == null) {
+    return null;
+  }
 
+  return $RunInputRequestModelCopyWith<$Res>(_self.inputRequest!, (value) {
+    return _then(_self.copyWith(inputRequest: value));
+  });
+}
 }
 
 
@@ -173,10 +188,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String? userId, @JsonKey(name: 'project_id')  String? projectId,  List<RunTargetModel>? targets,  String url,  String story, @JsonKey(name: 'created_at')  int createdAt, @JsonKey(name: 'created_at_seconds')  double? createdAtSeconds, @JsonKey(name: 'created_at_iso')  String? createdAtIso, @JsonKey(name: 'overall_status')  String overallStatus, @JsonKey(name: 'goal_achieved')  bool? goalAchieved,  bool? canceled, @JsonKey(name: 'cancel_reason')  String? cancelReason,  bool? paused,  int? passed,  int? failed, @JsonKey(name: 'total_duration_ms')  int? totalDurationMs,  String? summary, @JsonKey(name: 'video_url')  String? videoUrl,  List<RunStepModel>? steps)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String? userId, @JsonKey(name: 'project_id')  String? projectId,  List<RunTargetModel>? targets,  String url,  String story, @JsonKey(name: 'created_at')  int createdAt, @JsonKey(name: 'created_at_seconds')  double? createdAtSeconds, @JsonKey(name: 'created_at_iso')  String? createdAtIso, @JsonKey(name: 'overall_status')  String overallStatus, @JsonKey(name: 'goal_achieved')  bool? goalAchieved,  bool? canceled, @JsonKey(name: 'cancel_reason')  String? cancelReason,  bool? paused,  int? passed,  int? failed, @JsonKey(name: 'total_duration_ms')  int? totalDurationMs,  String? summary, @JsonKey(name: 'video_url')  String? videoUrl,  List<RunStepModel>? steps, @JsonKey(name: 'waiting_for_input')  bool? waitingForInput, @JsonKey(name: 'input_request')  RunInputRequestModel? inputRequest)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LatestRunModel() when $default != null:
-return $default(_that.id,_that.userId,_that.projectId,_that.targets,_that.url,_that.story,_that.createdAt,_that.createdAtSeconds,_that.createdAtIso,_that.overallStatus,_that.goalAchieved,_that.canceled,_that.cancelReason,_that.paused,_that.passed,_that.failed,_that.totalDurationMs,_that.summary,_that.videoUrl,_that.steps);case _:
+return $default(_that.id,_that.userId,_that.projectId,_that.targets,_that.url,_that.story,_that.createdAt,_that.createdAtSeconds,_that.createdAtIso,_that.overallStatus,_that.goalAchieved,_that.canceled,_that.cancelReason,_that.paused,_that.passed,_that.failed,_that.totalDurationMs,_that.summary,_that.videoUrl,_that.steps,_that.waitingForInput,_that.inputRequest);case _:
   return orElse();
 
 }
@@ -194,10 +209,10 @@ return $default(_that.id,_that.userId,_that.projectId,_that.targets,_that.url,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String? userId, @JsonKey(name: 'project_id')  String? projectId,  List<RunTargetModel>? targets,  String url,  String story, @JsonKey(name: 'created_at')  int createdAt, @JsonKey(name: 'created_at_seconds')  double? createdAtSeconds, @JsonKey(name: 'created_at_iso')  String? createdAtIso, @JsonKey(name: 'overall_status')  String overallStatus, @JsonKey(name: 'goal_achieved')  bool? goalAchieved,  bool? canceled, @JsonKey(name: 'cancel_reason')  String? cancelReason,  bool? paused,  int? passed,  int? failed, @JsonKey(name: 'total_duration_ms')  int? totalDurationMs,  String? summary, @JsonKey(name: 'video_url')  String? videoUrl,  List<RunStepModel>? steps)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String? userId, @JsonKey(name: 'project_id')  String? projectId,  List<RunTargetModel>? targets,  String url,  String story, @JsonKey(name: 'created_at')  int createdAt, @JsonKey(name: 'created_at_seconds')  double? createdAtSeconds, @JsonKey(name: 'created_at_iso')  String? createdAtIso, @JsonKey(name: 'overall_status')  String overallStatus, @JsonKey(name: 'goal_achieved')  bool? goalAchieved,  bool? canceled, @JsonKey(name: 'cancel_reason')  String? cancelReason,  bool? paused,  int? passed,  int? failed, @JsonKey(name: 'total_duration_ms')  int? totalDurationMs,  String? summary, @JsonKey(name: 'video_url')  String? videoUrl,  List<RunStepModel>? steps, @JsonKey(name: 'waiting_for_input')  bool? waitingForInput, @JsonKey(name: 'input_request')  RunInputRequestModel? inputRequest)  $default,) {final _that = this;
 switch (_that) {
 case _LatestRunModel():
-return $default(_that.id,_that.userId,_that.projectId,_that.targets,_that.url,_that.story,_that.createdAt,_that.createdAtSeconds,_that.createdAtIso,_that.overallStatus,_that.goalAchieved,_that.canceled,_that.cancelReason,_that.paused,_that.passed,_that.failed,_that.totalDurationMs,_that.summary,_that.videoUrl,_that.steps);case _:
+return $default(_that.id,_that.userId,_that.projectId,_that.targets,_that.url,_that.story,_that.createdAt,_that.createdAtSeconds,_that.createdAtIso,_that.overallStatus,_that.goalAchieved,_that.canceled,_that.cancelReason,_that.paused,_that.passed,_that.failed,_that.totalDurationMs,_that.summary,_that.videoUrl,_that.steps,_that.waitingForInput,_that.inputRequest);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -214,10 +229,10 @@ return $default(_that.id,_that.userId,_that.projectId,_that.targets,_that.url,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'user_id')  String? userId, @JsonKey(name: 'project_id')  String? projectId,  List<RunTargetModel>? targets,  String url,  String story, @JsonKey(name: 'created_at')  int createdAt, @JsonKey(name: 'created_at_seconds')  double? createdAtSeconds, @JsonKey(name: 'created_at_iso')  String? createdAtIso, @JsonKey(name: 'overall_status')  String overallStatus, @JsonKey(name: 'goal_achieved')  bool? goalAchieved,  bool? canceled, @JsonKey(name: 'cancel_reason')  String? cancelReason,  bool? paused,  int? passed,  int? failed, @JsonKey(name: 'total_duration_ms')  int? totalDurationMs,  String? summary, @JsonKey(name: 'video_url')  String? videoUrl,  List<RunStepModel>? steps)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'user_id')  String? userId, @JsonKey(name: 'project_id')  String? projectId,  List<RunTargetModel>? targets,  String url,  String story, @JsonKey(name: 'created_at')  int createdAt, @JsonKey(name: 'created_at_seconds')  double? createdAtSeconds, @JsonKey(name: 'created_at_iso')  String? createdAtIso, @JsonKey(name: 'overall_status')  String overallStatus, @JsonKey(name: 'goal_achieved')  bool? goalAchieved,  bool? canceled, @JsonKey(name: 'cancel_reason')  String? cancelReason,  bool? paused,  int? passed,  int? failed, @JsonKey(name: 'total_duration_ms')  int? totalDurationMs,  String? summary, @JsonKey(name: 'video_url')  String? videoUrl,  List<RunStepModel>? steps, @JsonKey(name: 'waiting_for_input')  bool? waitingForInput, @JsonKey(name: 'input_request')  RunInputRequestModel? inputRequest)?  $default,) {final _that = this;
 switch (_that) {
 case _LatestRunModel() when $default != null:
-return $default(_that.id,_that.userId,_that.projectId,_that.targets,_that.url,_that.story,_that.createdAt,_that.createdAtSeconds,_that.createdAtIso,_that.overallStatus,_that.goalAchieved,_that.canceled,_that.cancelReason,_that.paused,_that.passed,_that.failed,_that.totalDurationMs,_that.summary,_that.videoUrl,_that.steps);case _:
+return $default(_that.id,_that.userId,_that.projectId,_that.targets,_that.url,_that.story,_that.createdAt,_that.createdAtSeconds,_that.createdAtIso,_that.overallStatus,_that.goalAchieved,_that.canceled,_that.cancelReason,_that.paused,_that.passed,_that.failed,_that.totalDurationMs,_that.summary,_that.videoUrl,_that.steps,_that.waitingForInput,_that.inputRequest);case _:
   return null;
 
 }
@@ -229,7 +244,7 @@ return $default(_that.id,_that.userId,_that.projectId,_that.targets,_that.url,_t
 @JsonSerializable()
 
 class _LatestRunModel implements LatestRunModel {
-  const _LatestRunModel({required this.id, @JsonKey(name: 'user_id') this.userId, @JsonKey(name: 'project_id') this.projectId, final  List<RunTargetModel>? targets, required this.url, required this.story, @JsonKey(name: 'created_at') required this.createdAt, @JsonKey(name: 'created_at_seconds') this.createdAtSeconds, @JsonKey(name: 'created_at_iso') this.createdAtIso, @JsonKey(name: 'overall_status') required this.overallStatus, @JsonKey(name: 'goal_achieved') this.goalAchieved, this.canceled, @JsonKey(name: 'cancel_reason') this.cancelReason, this.paused, this.passed, this.failed, @JsonKey(name: 'total_duration_ms') this.totalDurationMs, this.summary, @JsonKey(name: 'video_url') this.videoUrl, final  List<RunStepModel>? steps}): _targets = targets,_steps = steps;
+  const _LatestRunModel({required this.id, @JsonKey(name: 'user_id') this.userId, @JsonKey(name: 'project_id') this.projectId, final  List<RunTargetModel>? targets, required this.url, required this.story, @JsonKey(name: 'created_at') required this.createdAt, @JsonKey(name: 'created_at_seconds') this.createdAtSeconds, @JsonKey(name: 'created_at_iso') this.createdAtIso, @JsonKey(name: 'overall_status') required this.overallStatus, @JsonKey(name: 'goal_achieved') this.goalAchieved, this.canceled, @JsonKey(name: 'cancel_reason') this.cancelReason, this.paused, this.passed, this.failed, @JsonKey(name: 'total_duration_ms') this.totalDurationMs, this.summary, @JsonKey(name: 'video_url') this.videoUrl, final  List<RunStepModel>? steps, @JsonKey(name: 'waiting_for_input') this.waitingForInput, @JsonKey(name: 'input_request') this.inputRequest}): _targets = targets,_steps = steps;
   factory _LatestRunModel.fromJson(Map<String, dynamic> json) => _$LatestRunModelFromJson(json);
 
 @override final  String id;
@@ -269,6 +284,9 @@ class _LatestRunModel implements LatestRunModel {
   return EqualUnmodifiableListView(value);
 }
 
+/// The agent is waiting for the user to answer [inputRequest].
+@override@JsonKey(name: 'waiting_for_input') final  bool? waitingForInput;
+@override@JsonKey(name: 'input_request') final  RunInputRequestModel? inputRequest;
 
 /// Create a copy of LatestRunModel
 /// with the given fields replaced by the non-null parameter values.
@@ -283,16 +301,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LatestRunModel&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.projectId, projectId) || other.projectId == projectId)&&const DeepCollectionEquality().equals(other._targets, _targets)&&(identical(other.url, url) || other.url == url)&&(identical(other.story, story) || other.story == story)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.createdAtSeconds, createdAtSeconds) || other.createdAtSeconds == createdAtSeconds)&&(identical(other.createdAtIso, createdAtIso) || other.createdAtIso == createdAtIso)&&(identical(other.overallStatus, overallStatus) || other.overallStatus == overallStatus)&&(identical(other.goalAchieved, goalAchieved) || other.goalAchieved == goalAchieved)&&(identical(other.canceled, canceled) || other.canceled == canceled)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&(identical(other.paused, paused) || other.paused == paused)&&(identical(other.passed, passed) || other.passed == passed)&&(identical(other.failed, failed) || other.failed == failed)&&(identical(other.totalDurationMs, totalDurationMs) || other.totalDurationMs == totalDurationMs)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.videoUrl, videoUrl) || other.videoUrl == videoUrl)&&const DeepCollectionEquality().equals(other._steps, _steps));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LatestRunModel&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.projectId, projectId) || other.projectId == projectId)&&const DeepCollectionEquality().equals(other._targets, _targets)&&(identical(other.url, url) || other.url == url)&&(identical(other.story, story) || other.story == story)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.createdAtSeconds, createdAtSeconds) || other.createdAtSeconds == createdAtSeconds)&&(identical(other.createdAtIso, createdAtIso) || other.createdAtIso == createdAtIso)&&(identical(other.overallStatus, overallStatus) || other.overallStatus == overallStatus)&&(identical(other.goalAchieved, goalAchieved) || other.goalAchieved == goalAchieved)&&(identical(other.canceled, canceled) || other.canceled == canceled)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&(identical(other.paused, paused) || other.paused == paused)&&(identical(other.passed, passed) || other.passed == passed)&&(identical(other.failed, failed) || other.failed == failed)&&(identical(other.totalDurationMs, totalDurationMs) || other.totalDurationMs == totalDurationMs)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.videoUrl, videoUrl) || other.videoUrl == videoUrl)&&const DeepCollectionEquality().equals(other._steps, _steps)&&(identical(other.waitingForInput, waitingForInput) || other.waitingForInput == waitingForInput)&&(identical(other.inputRequest, inputRequest) || other.inputRequest == inputRequest));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,userId,projectId,const DeepCollectionEquality().hash(_targets),url,story,createdAt,createdAtSeconds,createdAtIso,overallStatus,goalAchieved,canceled,cancelReason,paused,passed,failed,totalDurationMs,summary,videoUrl,const DeepCollectionEquality().hash(_steps)]);
+int get hashCode => Object.hashAll([runtimeType,id,userId,projectId,const DeepCollectionEquality().hash(_targets),url,story,createdAt,createdAtSeconds,createdAtIso,overallStatus,goalAchieved,canceled,cancelReason,paused,passed,failed,totalDurationMs,summary,videoUrl,const DeepCollectionEquality().hash(_steps),waitingForInput,inputRequest]);
 
 @override
 String toString() {
-  return 'LatestRunModel(id: $id, userId: $userId, projectId: $projectId, targets: $targets, url: $url, story: $story, createdAt: $createdAt, createdAtSeconds: $createdAtSeconds, createdAtIso: $createdAtIso, overallStatus: $overallStatus, goalAchieved: $goalAchieved, canceled: $canceled, cancelReason: $cancelReason, paused: $paused, passed: $passed, failed: $failed, totalDurationMs: $totalDurationMs, summary: $summary, videoUrl: $videoUrl, steps: $steps)';
+  return 'LatestRunModel(id: $id, userId: $userId, projectId: $projectId, targets: $targets, url: $url, story: $story, createdAt: $createdAt, createdAtSeconds: $createdAtSeconds, createdAtIso: $createdAtIso, overallStatus: $overallStatus, goalAchieved: $goalAchieved, canceled: $canceled, cancelReason: $cancelReason, paused: $paused, passed: $passed, failed: $failed, totalDurationMs: $totalDurationMs, summary: $summary, videoUrl: $videoUrl, steps: $steps, waitingForInput: $waitingForInput, inputRequest: $inputRequest)';
 }
 
 
@@ -303,11 +321,11 @@ abstract mixin class _$LatestRunModelCopyWith<$Res> implements $LatestRunModelCo
   factory _$LatestRunModelCopyWith(_LatestRunModel value, $Res Function(_LatestRunModel) _then) = __$LatestRunModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'user_id') String? userId,@JsonKey(name: 'project_id') String? projectId, List<RunTargetModel>? targets, String url, String story,@JsonKey(name: 'created_at') int createdAt,@JsonKey(name: 'created_at_seconds') double? createdAtSeconds,@JsonKey(name: 'created_at_iso') String? createdAtIso,@JsonKey(name: 'overall_status') String overallStatus,@JsonKey(name: 'goal_achieved') bool? goalAchieved, bool? canceled,@JsonKey(name: 'cancel_reason') String? cancelReason, bool? paused, int? passed, int? failed,@JsonKey(name: 'total_duration_ms') int? totalDurationMs, String? summary,@JsonKey(name: 'video_url') String? videoUrl, List<RunStepModel>? steps
+ String id,@JsonKey(name: 'user_id') String? userId,@JsonKey(name: 'project_id') String? projectId, List<RunTargetModel>? targets, String url, String story,@JsonKey(name: 'created_at') int createdAt,@JsonKey(name: 'created_at_seconds') double? createdAtSeconds,@JsonKey(name: 'created_at_iso') String? createdAtIso,@JsonKey(name: 'overall_status') String overallStatus,@JsonKey(name: 'goal_achieved') bool? goalAchieved, bool? canceled,@JsonKey(name: 'cancel_reason') String? cancelReason, bool? paused, int? passed, int? failed,@JsonKey(name: 'total_duration_ms') int? totalDurationMs, String? summary,@JsonKey(name: 'video_url') String? videoUrl, List<RunStepModel>? steps,@JsonKey(name: 'waiting_for_input') bool? waitingForInput,@JsonKey(name: 'input_request') RunInputRequestModel? inputRequest
 });
 
 
-
+@override $RunInputRequestModelCopyWith<$Res>? get inputRequest;
 
 }
 /// @nodoc
@@ -320,7 +338,7 @@ class __$LatestRunModelCopyWithImpl<$Res>
 
 /// Create a copy of LatestRunModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = freezed,Object? projectId = freezed,Object? targets = freezed,Object? url = null,Object? story = null,Object? createdAt = null,Object? createdAtSeconds = freezed,Object? createdAtIso = freezed,Object? overallStatus = null,Object? goalAchieved = freezed,Object? canceled = freezed,Object? cancelReason = freezed,Object? paused = freezed,Object? passed = freezed,Object? failed = freezed,Object? totalDurationMs = freezed,Object? summary = freezed,Object? videoUrl = freezed,Object? steps = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = freezed,Object? projectId = freezed,Object? targets = freezed,Object? url = null,Object? story = null,Object? createdAt = null,Object? createdAtSeconds = freezed,Object? createdAtIso = freezed,Object? overallStatus = null,Object? goalAchieved = freezed,Object? canceled = freezed,Object? cancelReason = freezed,Object? paused = freezed,Object? passed = freezed,Object? failed = freezed,Object? totalDurationMs = freezed,Object? summary = freezed,Object? videoUrl = freezed,Object? steps = freezed,Object? waitingForInput = freezed,Object? inputRequest = freezed,}) {
   return _then(_LatestRunModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,userId: freezed == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -342,11 +360,25 @@ as int?,totalDurationMs: freezed == totalDurationMs ? _self.totalDurationMs : to
 as int?,summary: freezed == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as String?,videoUrl: freezed == videoUrl ? _self.videoUrl : videoUrl // ignore: cast_nullable_to_non_nullable
 as String?,steps: freezed == steps ? _self._steps : steps // ignore: cast_nullable_to_non_nullable
-as List<RunStepModel>?,
+as List<RunStepModel>?,waitingForInput: freezed == waitingForInput ? _self.waitingForInput : waitingForInput // ignore: cast_nullable_to_non_nullable
+as bool?,inputRequest: freezed == inputRequest ? _self.inputRequest : inputRequest // ignore: cast_nullable_to_non_nullable
+as RunInputRequestModel?,
   ));
 }
 
+/// Create a copy of LatestRunModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RunInputRequestModelCopyWith<$Res>? get inputRequest {
+    if (_self.inputRequest == null) {
+    return null;
+  }
 
+  return $RunInputRequestModelCopyWith<$Res>(_self.inputRequest!, (value) {
+    return _then(_self.copyWith(inputRequest: value));
+  });
+}
 }
 
 // dart format on

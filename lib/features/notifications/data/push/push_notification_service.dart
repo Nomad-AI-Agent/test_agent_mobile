@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:test_agent_mobile/features/notifications/data/datasources/notifications_local_data_source.dart';
 import 'package:test_agent_mobile/features/notifications/data/mapper/remote_message_mapper.dart';
 import 'package:test_agent_mobile/features/notifications/data/push/local_notification_service.dart';
+import 'package:test_agent_mobile/features/notifications/data/push/run_input_notification.dart';
 import 'package:test_agent_mobile/features/notifications/domain/entity/app_notification.dart';
 import 'package:test_agent_mobile/firebase_options.dart';
 
@@ -44,7 +45,10 @@ class PushNotificationService {
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
       log(message.notification?.title ?? 'push message');
       await _save(message);
-      if (message.notification != null) {
+      if (RunInputNotification.isFor(message)) {
+        // With Reply / Skip, so it can be answered without opening the run.
+        await RunInputNotification.show(message);
+      } else if (message.notification != null) {
         await LocalNotificationService.showBasicNotification(message);
       }
     });
@@ -143,6 +147,13 @@ class PushNotificationService {
     await NotificationsLocalDataSource(
       prefs,
     ).addToInbox(message.toAppNotification());
+    // A data-only run_input push (no `notification` block): show it
+    // ourselves with Reply / Skip. (With a `notification` block the system
+    // shows it, without the reply box.)
+    if (RunInputNotification.isFor(message) && message.notification == null) {
+      await LocalNotificationService.init();
+      await RunInputNotification.show(message);
+    }
   }
 
   static void sendToken(String installationId) {

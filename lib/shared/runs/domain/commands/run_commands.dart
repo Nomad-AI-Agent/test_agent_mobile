@@ -79,3 +79,24 @@ class CancelRunCommand extends AppCommand<void> {
   @override
   Future<void> execute() => _repo.cancelRun(runId);
 }
+
+/// Answers the agent's question during a run (credentials, OTP, …).
+/// An empty [value] means "skip": the agent carries on without it.
+class SubmitRunInputCommand extends AppCommand<void> {
+  const SubmitRunInputCommand(this._repo, this.runId, this.value);
+
+  final RunRepo _repo;
+  final String runId;
+
+  /// Never logged (the runner only logs [key]); may be a password.
+  final String value;
+
+  @override
+  String get key => 'run_input:$runId';
+
+  @override
+  String get failureMessage => "Couldn't send your answer. Please try again.";
+
+  @override
+  Future<void> execute() => _repo.submitRunInput(runId, value);
+}

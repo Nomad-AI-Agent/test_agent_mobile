@@ -16,6 +16,7 @@ import 'package:test_agent_mobile/features/run_details/presentation/widgets/live
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/recording_card.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_controls.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_details_top_bar.dart';
+import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_input_request_card.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_status_banner.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_story_card.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_summary_card.dart';
@@ -185,6 +186,15 @@ class _RunBody extends ConsumerWidget {
                       context,
                       () => _act(context, ref, notifier.cancel),
                     ),
+                  ),
+                ],
+                if (session.pendingInput != null) ...[
+                  SizedBox(height: 12.h),
+                  RunInputRequestCard(
+                    runId: runId,
+                    request: session.pendingInput!,
+                    onSubmit: (value) =>
+                        _act(context, ref, () => notifier.submitInput(value)),
                   ),
                 ],
                 SizedBox(height: 16.h),

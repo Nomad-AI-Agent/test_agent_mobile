@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/features/navigation/nav_index_provider.dart';
 import 'package:test_agent_mobile/features/dashboard/presentation/dashboard_screen.dart';
-import 'package:test_agent_mobile/features/history/presentation/history_screen.dart';
 import 'package:test_agent_mobile/features/navigation/widgets/app_nav_bar.dart';
 import 'package:test_agent_mobile/features/projects/presentation/projects_screen.dart';
 import 'package:test_agent_mobile/features/run/presentation/run_screen.dart';
@@ -22,7 +21,6 @@ class _MainNavShellState extends ConsumerState<MainNavShell> {
   final List<Widget> _screens = const [
     DashboardScreen(),
     RunScreen(),
-    HistoryScreen(),
     ProjectsScreen(),
     SettingsScreen(),
   ];

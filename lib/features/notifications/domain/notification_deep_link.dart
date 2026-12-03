@@ -15,7 +15,7 @@ bool isAllowedDeepLink(String path) =>
 
 /// The in-app location a tapped notification opens:
 /// * an explicit `link` from the server, if it's an allowed destination;
-/// * a finished run → that run's report (`/run/{id}`);
+/// * a finished run, or one waiting for an answer → that run (`/run/{id}`);
 /// * anything else → the Notifications screen.
 String deepLinkFor(AppNotification notification) {
   final link = notification.link?.trim();
@@ -25,7 +25,8 @@ String deepLinkFor(AppNotification notification) {
   }
 
   final runId = notification.runId;
-  if (notification.type == NotificationType.runFinished &&
+  if ((notification.type == NotificationType.runFinished ||
+          notification.type == NotificationType.runInput) &&
       runId != null &&
       runId.isNotEmpty) {
     return '${Routes.runDetails}/${Uri.encodeComponent(runId)}';

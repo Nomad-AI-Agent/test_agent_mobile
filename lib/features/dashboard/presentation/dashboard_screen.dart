@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:test_agent_mobile/shared/routes.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 import 'package:test_agent_mobile/core/design/widgets/error_state_view.dart';
 import 'package:test_agent_mobile/shared/runs/data/mapper/run_to_sequence_mapper.dart';
@@ -68,7 +70,12 @@ class DashboardScreen extends ConsumerWidget {
                     avgDuration: status.avgDur,
                   ),
                   SizedBox(height: 28.h),
-                  SectionTitle(title: 'Recent runs', count: runs.length),
+                  SectionTitle(
+                    title: 'Recent runs',
+                    count: runs.length,
+                    actionLabel: runs.isEmpty ? null : 'See all',
+                    onAction: () => context.push(Routes.history),
+                  ),
                   SizedBox(height: 12.h),
                 ],
               ),

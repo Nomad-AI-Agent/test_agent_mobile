@@ -42,6 +42,9 @@ class RunControlDataSource {
 
   Future<void> resume(String id) => _guard(() => api.resumeRun(id));
 
+  Future<void> submitInput(String id, String value) =>
+      _guard(() => api.submitInput(id, {'value': value}));
+
   Future<void> cancel(String id) => _guard(
     () => api.cancelRun(id, {'reason': 'Stopped by user from the mobile app'}),
   );

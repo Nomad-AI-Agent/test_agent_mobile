@@ -13,12 +13,19 @@ class FinishedRunsChecker {
     required this.watched,
     required this.isOnline,
     required this.onFinished,
+    this.onNeedsInput,
   });
 
   final RunRepo repo;
   final WatchedRunsStore watched;
   final Future<bool> Function() isOnline;
   final Future<void> Function(LatestRunModel run) onFinished;
+
+  /// A watched run is paused waiting for the user's answer. Called once per
+  /// question (per app session), not on every check.
+  final Future<void> Function(LatestRunModel run)? onNeedsInput;
+
+  final _askedAbout = <String>{};
 
   bool _checking = false;
 
@@ -33,6 +40,13 @@ class FinishedRunsChecker {
           if (run.effectiveStatus.isFinished) {
             watched.unwatch(id);
             await onFinished(run);
+          } else if (run.waitingForInput == true &&
+              run.inputRequest != null &&
+              onNeedsInput != null) {
+            final question =
+                '$id|${run.inputRequest!.prompt}|'
+                '${run.inputRequest!.target}';
+            if (_askedAbout.add(question)) await onNeedsInput!(run);
           }
         } on ApiException catch (e) {
           // Deleted / not this account's: stop watching. Other errors

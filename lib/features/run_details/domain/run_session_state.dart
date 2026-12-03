@@ -1,4 +1,5 @@
 import 'package:test_agent_mobile/shared/runs/data/models/runs/latest_run_model.dart';
+import 'package:test_agent_mobile/shared/runs/data/models/runs/run_input_request_model.dart';
 import 'package:test_agent_mobile/shared/runs/data/models/runs/run_step_model.dart';
 
 /// Connection state of the live event stream.
@@ -34,12 +35,16 @@ class RunSessionState {
   /// Control request in flight, if any.
   final RunAction? busy;
 
+  /// The agent is waiting for the user to answer this.
+  final RunInputRequestModel? pendingInput;
+
   const RunSessionState({
     required this.run,
     required this.rawSteps,
     this.live,
     this.streamError,
     this.busy,
+    this.pendingInput,
   });
 
   bool get isLive => live != null;
@@ -58,6 +63,7 @@ class RunSessionState {
     LiveStatus? Function()? live,
     String? Function()? streamError,
     RunAction? Function()? busy,
+    RunInputRequestModel? Function()? pendingInput,
   }) {
     return RunSessionState(
       run: run ?? this.run,
@@ -65,6 +71,7 @@ class RunSessionState {
       live: live != null ? live() : this.live,
       streamError: streamError != null ? streamError() : this.streamError,
       busy: busy != null ? busy() : this.busy,
+      pendingInput: pendingInput != null ? pendingInput() : this.pendingInput,
     );
   }
 }

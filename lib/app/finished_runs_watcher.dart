@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +8,7 @@ import 'package:test_agent_mobile/core/auth/token_store.dart';
 import 'package:test_agent_mobile/core/network/connectivity/connectivity_provider.dart';
 import 'package:test_agent_mobile/features/notifications/data/mapper/remote_message_mapper.dart';
 import 'package:test_agent_mobile/features/notifications/data/push/local_notification_service.dart';
+import 'package:test_agent_mobile/features/notifications/data/push/run_input_notification.dart';
 import 'package:test_agent_mobile/features/notifications/presentation/logic/notifications_providers.dart';
 import 'package:test_agent_mobile/shared/routes.dart';
 import 'package:test_agent_mobile/shared/runs/data/models/runs/latest_run_model.dart';
@@ -18,12 +21,15 @@ import 'package:test_agent_mobile/shared/runs/presentation/run_provider.dart';
 /// runs when the app starts, when the connection comes back, and when the
 /// app returns to the foreground, and notifies about finished ones (bell +
 /// tray notification that opens the result).
+const _foregroundCheckEvery = Duration(seconds: 30);
+
 void watchFinishedRuns(ProviderContainer container) {
   final checker = FinishedRunsChecker(
     repo: container.read(runRepoProvider),
     watched: container.read(watchedRunsStoreProvider),
     isOnline: () => container.read(connectivityServiceProvider).isConnected,
     onFinished: (run) => _notifyFinished(container, run),
+    onNeedsInput: (run) => _notifyNeedsInput(container, run),
   );
 
   Future<void> check() async {
@@ -34,9 +40,67 @@ void watchFinishedRuns(ProviderContainer container) {
   container.listen(connectivityStreamProvider, (previous, next) {
     if (previous?.value == false && next.value == true) check();
   });
+  // No "needs your input" notification for the run on screen (the answer
+  // card is there), and opening a run clears its question from the tray.
+  RunInputNotification.isShowingRun = _isOnRunScreen;
+  final router = AppRoute.router.routerDelegate;
+  router.addListener(() {
+    final path = router.currentConfiguration.uri.path;
+    const prefix = '${Routes.runDetails}/';
+    if (path.startsWith(prefix)) {
+      RunInputNotification.dismiss(path.substring(prefix.length)).ignore();
+    }
+  });
+
   // Lives as long as the app.
   AppLifecycleListener(onResume: check);
+  // While the app is open on another screen, a run may stop to ask the
+  // user something; look every so often (only in the foreground).
+  Timer.periodic(_foregroundCheckEvery, (_) {
+    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      check();
+    }
+  });
   check();
+}
+
+bool _isOnRunScreen(String runId) =>
+    AppRoute.router.routerDelegate.currentConfiguration.uri.path ==
+    '${Routes.runDetails}/$runId';
+
+Future<void> _post(
+  ProviderContainer container,
+  RemoteMessage message, {
+  Future<void> Function(RemoteMessage) show =
+      LocalNotificationService.showBasicNotification,
+}) async {
+  await container
+      .read(notificationsRepoProvider)
+      .add(message.toAppNotification());
+  await container.read(notificationsProvider.notifier).reload();
+  await show(message);
+}
+
+/// "Nomad needs your input": the run is paused on a question the user must
+/// answer on the run screen. Tapping opens it.
+Future<void> _notifyNeedsInput(
+  ProviderContainer container,
+  LatestRunModel run,
+) async {
+  if (_isOnRunScreen(run.id)) return; // the answer card is in front of them
+  final request = run.inputRequest!;
+  final message = RemoteMessage(
+    data: {
+      'type': RunInputNotification.type,
+      'run_id': run.id,
+      'link': '${Routes.runDetails}/${run.id}',
+      'prompt': request.prompt,
+      'input_type': request.inputType,
+      'target': ?request.target,
+    },
+    sentTime: DateTime.now(),
+  );
+  await _post(container, message, show: RunInputNotification.show);
 }
 
 Future<void> _notifyFinished(
@@ -44,8 +108,7 @@ Future<void> _notifyFinished(
   LatestRunModel run,
 ) async {
   // Already on that run's screen: they can see the result.
-  final path = AppRoute.router.routerDelegate.currentConfiguration.uri.path;
-  if (path == '${Routes.runDetails}/${run.id}') return;
+  if (_isOnRunScreen(run.id)) return;
 
   final title = switch (run.effectiveStatus) {
     RunStatus.pass => 'Run passed',
@@ -65,9 +128,5 @@ Future<void> _notifyFinished(
     sentTime: DateTime.now(),
   );
 
-  await container
-      .read(notificationsRepoProvider)
-      .add(message.toAppNotification());
-  await container.read(notificationsProvider.notifier).reload();
-  await LocalNotificationService.showBasicNotification(message);
+  await _post(container, message);
 }

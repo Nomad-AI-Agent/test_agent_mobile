@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:test_agent_mobile/features/notifications/data/mapper/remote_message_mapper.dart';
+import 'package:test_agent_mobile/features/notifications/data/push/run_input_notification.dart';
 
 class LocalNotificationService {
   static FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
@@ -24,9 +25,26 @@ class LocalNotificationService {
       receiveTimeout: const Duration(seconds: 10),
     ),
   );
+
+  /// A tap or an action, with the app running.
+  static void onTap(NotificationResponse response) {
+    if (RunInputNotification.isAnswer(response)) {
+      // Replied from the notification: send it, don't open anything.
+      RunInputNotification.answer(response).ignore();
+      return;
+    }
+    streamController.add(response);
+  }
+
+  /// An action chosen while the app was closed / asleep: runs in a separate
+  /// isolate the plugin starts, with no app or providers around.
   @pragma('vm:entry-point')
-  static void onTap(NotificationResponse notificationResponse) {
-    streamController.add(notificationResponse);
+  static Future<void> onBackgroundResponse(
+    NotificationResponse response,
+  ) async {
+    if (!RunInputNotification.isAnswer(response)) return;
+    await init(); // this isolate's plugin instance
+    await RunInputNotification.answer(response);
   }
 
   /// White-on-transparent status-bar icon
@@ -69,20 +87,22 @@ class LocalNotificationService {
   /// The channel for a push message, from its `type` data field.
   static AndroidNotificationChannel channelFor(RemoteMessage message) =>
       switch (message.data['type']) {
-        'run_finished' => runsChannel,
+        'run_finished' || 'run_input' => runsChannel,
         'invitation' => invitationsChannel,
         _ => generalChannel,
       };
 
   static Future init() async {
-    InitializationSettings settings = const InitializationSettings(
-      android: AndroidInitializationSettings('@drawable/ic_stat_nomad'),
-      iOS: DarwinInitializationSettings(),
+    final settings = InitializationSettings(
+      android: const AndroidInitializationSettings('@drawable/ic_stat_nomad'),
+      iOS: DarwinInitializationSettings(
+        notificationCategories: RunInputNotification.darwinCategories,
+      ),
     );
     await flutterLocalNotificationsPlugin.initialize(
       settings: settings,
       onDidReceiveNotificationResponse: onTap,
-      onDidReceiveBackgroundNotificationResponse: onTap,
+      onDidReceiveBackgroundNotificationResponse: onBackgroundResponse,
     );
     // Create the channels up front: Firebase also posts background push
     // messages to them (by `channel_id`, default nomad_runs), so they get the
