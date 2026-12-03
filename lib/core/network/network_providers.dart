@@ -5,6 +5,7 @@ import 'package:test_agent_mobile/core/auth/session_provider.dart';
 import 'package:test_agent_mobile/core/auth/token_store.dart';
 import 'package:test_agent_mobile/core/network/api_const.dart';
 import 'package:test_agent_mobile/core/network/auth_interceptor.dart';
+import 'package:test_agent_mobile/core/network/safe_log_interceptor.dart';
 
 final dioProvider = Provider<Dio>((ref) {
   final dio = Dio(
@@ -22,11 +23,9 @@ final dioProvider = Provider<Dio>((ref) {
     ),
   );
 
-  // Full request/response logging only in debug builds: it's slow and would
-  // print credentials and user data to the device log in release.
-  if (kDebugMode) {
-    dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
-  }
+  // Request logging only in debug builds, and even then with passwords,
+  // tokens, one-time codes and the Authorization header masked.
+  if (kDebugMode) dio.interceptors.add(SafeLogInterceptor());
 
   return dio;
 });

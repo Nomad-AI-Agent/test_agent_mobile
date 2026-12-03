@@ -115,17 +115,33 @@ class _RunInputRequestCardState extends ConsumerState<RunInputRequestCard> {
             autofocus: true,
             enabled: !busy,
             obscureText: _obscure,
-            autocorrect: !request.isSecret,
-            enableSuggestions: !request.isSecret,
-            keyboardType: request.isEmail
+            // Passwords and codes: no suggestions, and the keyboard must
+            // not learn them.
+            autocorrect: !request.isSensitive,
+            enableSuggestions: !request.isSensitive,
+            enableIMEPersonalizedLearning: !request.isSensitive,
+            keyboardType: request.isOneTimeCode
+                ? TextInputType.number
+                : request.isEmail
                 ? TextInputType.emailAddress
+                : request.isSecret
+                ? TextInputType.visiblePassword
                 : TextInputType.text,
+            autofillHints: request.isOneTimeCode
+                ? const [AutofillHints.oneTimeCode]
+                : request.isSecret
+                ? const [AutofillHints.password]
+                : null,
             textInputAction: TextInputAction.send,
             onSubmitted: (_) => _send(),
             cursorColor: c.primary,
             style: TextStyle(fontSize: 15.sp, color: c.textPrimary),
             decoration: InputDecoration(
-              hintText: request.isSecret ? '••••••••' : 'Type your answer',
+              hintText: request.isSecret
+                  ? '••••••••'
+                  : request.isOneTimeCode
+                  ? 'Enter the code'
+                  : 'Type your answer',
               hintStyle: TextStyle(fontSize: 15.sp, color: c.textMuted),
               filled: true,
               fillColor: c.surface,
