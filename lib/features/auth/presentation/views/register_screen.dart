@@ -7,6 +7,7 @@ import 'package:test_agent_mobile/core/network/errors/api_exception.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:test_agent_mobile/features/auth/presentation/logic/register_notifier.dart';
+import 'package:test_agent_mobile/core/design/widgets/app_snack_bar.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -55,9 +56,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           context.pop();
         },
         error: (error, stackTrace) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(_mapErrorToMessage(error))));
+          AppSnackBar.show(_mapErrorToMessage(error), tone: SnackTone.error);
         },
       );
     });

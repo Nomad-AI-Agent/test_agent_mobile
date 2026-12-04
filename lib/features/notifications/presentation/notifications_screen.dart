@@ -154,11 +154,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                   if (unread > 0)
                     TextButton(
                       onPressed: () async {
-                        final messenger = ScaffoldMessenger.of(context);
                         final result = await ref
                             .read(notificationsProvider.notifier)
                             .markAllRead();
-                        showCommandResult(messenger, ref, result);
+                        showCommandResult(ref, result);
                       },
                       child: Text(
                         'Mark all read',

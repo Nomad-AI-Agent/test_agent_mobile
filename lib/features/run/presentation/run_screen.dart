@@ -15,6 +15,7 @@ import 'package:test_agent_mobile/features/run/presentation/widgets/launch_bar.d
 import 'package:test_agent_mobile/features/run/presentation/widgets/run_header.dart';
 import 'package:test_agent_mobile/features/run/presentation/widgets/scope_section.dart';
 import 'package:test_agent_mobile/features/run/presentation/widgets/story_section.dart';
+import 'package:test_agent_mobile/core/design/widgets/app_snack_bar.dart';
 
 class RunScreen extends ConsumerStatefulWidget {
   const RunScreen({super.key});
@@ -44,14 +45,13 @@ class _RunScreenState extends ConsumerState<RunScreen> {
 
   /// Start the run, then open its live view.
   Future<void> _launch() async {
-    final messenger = ScaffoldMessenger.of(context);
     final router = GoRouter.of(context);
     FocusScope.of(context).unfocus();
     final CommandResult<String>? result;
     try {
       result = await ref.read(runFormProvider.notifier).submit();
     } on RunFormException catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+      AppSnackBar.show(e.message, tone: SnackTone.warning);
       return;
     }
     if (result == null) return;
@@ -60,7 +60,7 @@ class _RunScreenState extends ConsumerState<RunScreen> {
       // Good moment to offer "notify me when it finishes" (asked once).
       if (mounted) await maybeAskForNotifications(context, ref);
     } else {
-      showCommandResult(messenger, ref, result);
+      showCommandResult(ref, result);
     }
   }
 

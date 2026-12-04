@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:test_agent_mobile/shared/routes.dart';
 import 'package:test_agent_mobile/features/auth/data/models/login/login_response_model.dart';
 import 'package:test_agent_mobile/features/auth/presentation/logic/login_notifier.dart';
+import 'package:test_agent_mobile/core/design/widgets/app_snack_bar.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -56,9 +57,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           }
         },
         error: (error, stackTrace) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(_mapErrorToMessage(error))));
+          AppSnackBar.show(_mapErrorToMessage(error), tone: SnackTone.error);
         },
       );
     });

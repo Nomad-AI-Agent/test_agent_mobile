@@ -4,6 +4,7 @@ import 'dart:developer';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:test_agent_mobile/features/notifications/data/datasources/notifications_local_data_source.dart';
@@ -157,6 +158,10 @@ class PushNotificationService {
   }
 
   static void sendToken(String installationId) {
+    // Debug builds only: lets you copy it to send a test message from the
+    // Firebase console (Messaging → Send test message). Never in release:
+    // anyone with this ID and server access can push to this device.
+    if (kDebugMode) debugPrint('FCM token: $installationId');
     //you have 2 options
     //1- send the ID to the server to save it and send notifications later
     //2- use firebase as a server and send notifications from the console

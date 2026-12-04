@@ -12,3 +12,5 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+# Release signing (Phase 0): keep the key and its passwords out of git.
+upload-keystore.*
