@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -38,7 +40,9 @@ class RunDetailsScreen extends ConsumerWidget {
 
     final Widget body;
     if (session == null && UnavailableView.matches(async.error)) {
-      body = const UnavailableView(title: "This run isn't available");
+      body = UnavailableView(
+        title: context.tr(LocaleKeys.runDetails_unavailable),
+      );
     } else if (session == null && async.hasError) {
       body = ErrorStateView(
         error: async.error!,
@@ -58,7 +62,11 @@ class RunDetailsScreen extends ConsumerWidget {
         child: Column(
           children: [
             RunDetailsTopBar(
-              title: isLive ? 'Live run' : 'Run report',
+              title: context.tr(
+                isLive
+                    ? LocaleKeys.runDetails_titleLive
+                    : LocaleKeys.runDetails_titleReport,
+              ),
               runId: runId,
               onBack: () => context.pop(),
             ),
@@ -95,7 +103,7 @@ class _RunBody extends ConsumerWidget {
           borderRadius: BorderRadius.circular(22.r),
         ),
         title: Text(
-          'Stop this run?',
+          context.tr(LocaleKeys.runDetails_stopDialog_title),
           style: TextStyle(
             fontFamily: 'Newsreader',
             fontSize: 20.sp,
@@ -104,17 +112,23 @@ class _RunBody extends ConsumerWidget {
           ),
         ),
         content: Text(
-          'The agent will stop after its current step. You can’t resume a stopped run.',
+          context.tr(LocaleKeys.runDetails_stopDialog_body),
           style: TextStyle(fontSize: 14.sp, color: c.textSecondary),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text('Keep running', style: TextStyle(color: c.textPrimary)),
+            child: Text(
+              context.tr(LocaleKeys.runDetails_stopDialog_keepRunning),
+              style: TextStyle(color: c.textPrimary),
+            ),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text('Stop run', style: TextStyle(color: c.fail)),
+            child: Text(
+              context.tr(LocaleKeys.runDetails_stopDialog_confirm),
+              style: TextStyle(color: c.fail),
+            ),
           ),
         ],
       ),
@@ -139,7 +153,7 @@ class _RunBody extends ConsumerWidget {
       if (url != null) {
         shots.add((
           stepIndex: i,
-          shot: GalleryShot(url: url, caption: _caption(i, steps[i])),
+          shot: GalleryShot(url: url, caption: _caption(context, i, steps[i])),
         ));
       }
     }
@@ -223,7 +237,10 @@ class _RunBody extends ConsumerWidget {
                 ],
                 RunStoryCard(run: run),
                 SizedBox(height: 24.h),
-                SectionTitle(title: 'Steps', count: steps.length),
+                SectionTitle(
+                  title: context.tr(LocaleKeys.runDetails_steps_title),
+                  count: steps.length,
+                ),
                 SizedBox(height: 14.h),
               ],
             ),
@@ -235,9 +252,11 @@ class _RunBody extends ConsumerWidget {
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 16.h),
                       child: Text(
-                        isLive
-                            ? 'The agent is getting started…'
-                            : 'No steps were recorded for this run.',
+                        context.tr(
+                          isLive
+                              ? LocaleKeys.runDetails_steps_starting
+                              : LocaleKeys.runDetails_steps_none,
+                        ),
                         style: TextStyle(
                           fontSize: 13.sp,
                           color: context.colors.textMuted,
@@ -272,9 +291,12 @@ class _RunBody extends ConsumerWidget {
     );
   }
 
-  static String _caption(int i, RunStepModel step) {
+  static String _caption(BuildContext context, int i, RunStepModel step) {
     final parts = [
-      'Step ${i + 1}',
+      context.tr(
+        LocaleKeys.runDetails_steps_caption,
+        namedArgs: {'number': '${i + 1}'},
+      ),
       if (step.action?.isNotEmpty ?? false) step.action!,
     ].join(' · ');
     final desc = step.description?.trim() ?? '';

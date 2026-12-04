@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:test_agent_mobile/core/data/command/app_command.dart';
 import 'package:test_agent_mobile/features/projects/data/models/create_project_model.dart';
 import 'package:test_agent_mobile/features/projects/domain/use_cases/create_project_use_case.dart';
@@ -13,10 +15,12 @@ class CreateProjectCommand extends AppCommand<void> {
   String get key => 'create_project';
 
   @override
-  String get failureMessage => "Couldn't create the project. Please try again.";
+  String get failureMessage => LocaleKeys.projects_commands_createFailed.tr();
 
   @override
-  String get successMessage => 'Project "${project.name}" created';
+  String get successMessage => LocaleKeys.projects_commands_createSuccess.tr(
+    namedArgs: {'name': project.name},
+  );
 
   @override
   Future<void> execute() => _createProject.execute(project);
@@ -33,10 +37,11 @@ class DeleteProjectCommand extends AppCommand<void> {
   String get key => 'delete_project:$projectId';
 
   @override
-  String get failureMessage => "Couldn't delete the project. Please try again.";
+  String get failureMessage => LocaleKeys.projects_commands_deleteFailed.tr();
 
   @override
-  String get successMessage => 'Deleted "$name"';
+  String get successMessage =>
+      LocaleKeys.projects_commands_deleteSuccess.tr(namedArgs: {'name': name});
 
   @override
   Future<void> execute() => _deleteProject.execute(projectId);

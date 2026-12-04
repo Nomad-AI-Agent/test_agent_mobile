@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -20,7 +22,7 @@ class RecentRunsEmpty extends StatelessWidget {
           Icon(Icons.radar_rounded, size: 32.sp, color: c.textMuted),
           SizedBox(height: 12.h),
           Text(
-            'No runs yet',
+            context.tr(LocaleKeys.shared_runs_emptyTitle),
             style: TextStyle(
               fontSize: 15.sp,
               fontWeight: FontWeight.w600,
@@ -29,7 +31,7 @@ class RecentRunsEmpty extends StatelessWidget {
           ),
           SizedBox(height: 4.h),
           Text(
-            'Start your first test from the Run tab.',
+            context.tr(LocaleKeys.shared_runs_emptyMessage),
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13.sp, color: c.textMuted),
           ),

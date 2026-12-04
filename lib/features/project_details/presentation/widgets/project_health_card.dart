@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -11,13 +13,13 @@ class ProjectHealthCard extends StatelessWidget {
 
   const ProjectHealthCard({super.key, required this.stats});
 
-  String _verdict(double? rate) {
-    if (stats.total == 0) return 'No runs yet';
-    if (rate == null) return 'Waiting for results';
-    if (rate >= 0.9) return 'Looking healthy';
-    if (rate >= 0.7) return 'Mostly passing';
-    if (rate >= 0.5) return 'Needs attention';
-    return 'Many failures';
+  String _verdictKey(double? rate) {
+    if (stats.total == 0) return LocaleKeys.projectDetails_verdict_noRuns;
+    if (rate == null) return LocaleKeys.projectDetails_verdict_waiting;
+    if (rate >= 0.9) return LocaleKeys.projectDetails_verdict_healthy;
+    if (rate >= 0.7) return LocaleKeys.projectDetails_verdict_mostlyPassing;
+    if (rate >= 0.5) return LocaleKeys.projectDetails_verdict_needsAttention;
+    return LocaleKeys.projectDetails_verdict_manyFailures;
   }
 
   @override
@@ -46,7 +48,7 @@ class ProjectHealthCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'PASS RATE',
+                      context.tr(LocaleKeys.projectDetails_passRate),
                       style: TextStyle(
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w600,
@@ -56,7 +58,7 @@ class ProjectHealthCard extends StatelessWidget {
                     ),
                     SizedBox(height: 6.h),
                     Text(
-                      _verdict(rate),
+                      context.tr(_verdictKey(rate)),
                       style: TextStyle(
                         fontFamily: 'Newsreader',
                         fontSize: 20.sp,
@@ -66,7 +68,7 @@ class ProjectHealthCard extends StatelessWidget {
                     ),
                     SizedBox(height: 4.h),
                     Text(
-                      'Of finished runs in this project',
+                      context.tr(LocaleKeys.projectDetails_passRateCaption),
                       style: TextStyle(fontSize: 12.sp, color: c.textSecondary),
                     ),
                   ],
@@ -77,22 +79,25 @@ class ProjectHealthCard extends StatelessWidget {
           SizedBox(height: 14.h),
           Row(
             children: [
-              ProjectStatChip(label: 'Total', value: stats.total),
+              ProjectStatChip(
+                label: context.tr(LocaleKeys.projectDetails_stats_total),
+                value: stats.total,
+              ),
               SizedBox(width: 8.w),
               ProjectStatChip(
-                label: 'Passed',
+                label: context.tr(LocaleKeys.projectDetails_stats_passed),
                 value: stats.passed,
                 dot: c.pass,
               ),
               SizedBox(width: 8.w),
               ProjectStatChip(
-                label: 'Failed',
+                label: context.tr(LocaleKeys.projectDetails_stats_failed),
                 value: stats.failed,
                 dot: c.fail,
               ),
               SizedBox(width: 8.w),
               ProjectStatChip(
-                label: 'Running',
+                label: context.tr(LocaleKeys.projectDetails_stats_running),
                 value: stats.inProgress,
                 dot: c.warn,
               ),

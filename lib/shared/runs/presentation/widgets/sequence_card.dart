@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:test_agent_mobile/shared/routes.dart';
@@ -92,7 +94,13 @@ class SequenceCard extends StatelessWidget {
                         ),
                         (
                           Icons.checklist_rounded,
-                          '${s.passedSteps} passed · ${s.failedSteps} failed',
+                          context.tr(
+                            LocaleKeys.shared_runs_stepCounts,
+                            namedArgs: {
+                              'passed': '${s.passedSteps}',
+                              'failed': '${s.failedSteps}',
+                            },
+                          ),
                         ),
                       ],
                     ),

@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:test_agent_mobile/shared/runs/domain/entity/run_status.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -173,9 +175,19 @@ class _StepTileState extends State<StepTile> {
                                     ),
                                   ),
                                 if (step.target?.isNotEmpty ?? false)
-                                  detail('target', step.target!),
+                                  detail(
+                                    context.tr(
+                                      LocaleKeys.runDetails_steps_target,
+                                    ),
+                                    step.target!,
+                                  ),
                                 if (step.value?.isNotEmpty ?? false)
-                                  detail('value', step.value!),
+                                  detail(
+                                    context.tr(
+                                      LocaleKeys.runDetails_steps_value,
+                                    ),
+                                    step.value!,
+                                  ),
                                 if (widget.screenshotUrl != null)
                                   GestureDetector(
                                     onTap: widget.onOpenScreenshot,

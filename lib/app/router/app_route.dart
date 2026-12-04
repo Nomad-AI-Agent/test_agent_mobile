@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:test_agent_mobile/features/notifications/presentation/notifications_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -123,7 +125,15 @@ class AppRoute {
         ),
       ),
     ],
-    errorBuilder: (context, state) =>
-        Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),
+    errorBuilder: (context, state) => Scaffold(
+      body: Center(
+        child: Text(
+          context.tr(
+            LocaleKeys.app_pageNotFound,
+            namedArgs: {'uri': '${state.uri}'},
+          ),
+        ),
+      ),
+    ),
   );
 }

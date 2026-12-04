@@ -236,7 +236,12 @@ class _BannerCard extends StatelessWidget {
               ),
             ],
           ),
-          padding: EdgeInsets.fromLTRB(12, 12, onAction == null ? 16 : 6, 12),
+          padding: EdgeInsetsDirectional.fromSTEB(
+            12,
+            12,
+            onAction == null ? 16 : 6,
+            12,
+          ),
           child: Row(
             children: [
               Container(

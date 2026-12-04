@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -34,7 +36,7 @@ class SheetActionButtons extends StatelessWidget {
               ),
             ),
             child: Text(
-              "Cancel",
+              context.tr(LocaleKeys.common_cancel),
               style: TextStyle(
                 fontSize: 15.sp,
                 color: context.colors.textSecondary,

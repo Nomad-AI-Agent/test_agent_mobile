@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:test_agent_mobile/core/data/command/app_command.dart';
 import 'package:test_agent_mobile/core/data/command/command_result.dart';
@@ -19,7 +21,7 @@ void showCommandResult(WidgetRef ref, CommandResult<Object?> result) {
   AppSnackBar.show(
     text,
     tone: result.isSuccess ? SnackTone.success : SnackTone.error,
-    actionLabel: canUndo ? 'Undo' : null,
+    actionLabel: canUndo ? LocaleKeys.common_undo.tr() : null,
     onAction: canUndo
         ? () async {
             final undone = await ref

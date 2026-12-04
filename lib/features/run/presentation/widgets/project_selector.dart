@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -32,14 +34,14 @@ class ProjectSelector extends StatelessWidget {
       style: TextStyle(fontSize: 14.sp, color: c.textPrimary),
       decoration: runInputDecoration(
         context,
-        hint: 'No project',
+        hint: context.tr(LocaleKeys.run_project_none),
         icon: Icons.folder_outlined,
       ),
       items: [
         DropdownMenuItem<String?>(
           value: null,
           child: Text(
-            'No project',
+            context.tr(LocaleKeys.run_project_none),
             style: TextStyle(fontSize: 14.sp, color: c.textSecondary),
           ),
         ),

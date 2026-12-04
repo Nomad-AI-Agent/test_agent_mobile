@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -24,7 +26,7 @@ class ProjectsScreenHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'PROJECTS',
+                context.tr(LocaleKeys.projects_eyebrow),
                 style: TextStyle(
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w600,
@@ -34,7 +36,7 @@ class ProjectsScreenHeader extends StatelessWidget {
               ),
               SizedBox(height: 8.h),
               Text(
-                'Organize your\ntest runs.',
+                context.tr(LocaleKeys.projects_title),
                 style: TextStyle(
                   fontFamily: 'Newsreader',
                   fontSize: 30.sp,

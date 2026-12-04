@@ -23,6 +23,12 @@ class PushNotificationService {
   static final StreamController<void> _received = StreamController.broadcast();
   static Stream<void> get received => _received.stream;
 
+  /// Fires with the run id of a `run_finished` push received while the app
+  /// is open, so screens showing runs can reload.
+  static final StreamController<String> _runFinished =
+      StreamController.broadcast();
+  static Stream<String> get runFinished => _runFinished.stream;
+
   /// Fires with the notification the user tapped to open the app.
   static final StreamController<AppNotification> _opened =
       StreamController.broadcast();
@@ -45,6 +51,10 @@ class PushNotificationService {
     // save and show them ourselves (with the Nomad sound).
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
       log(message.notification?.title ?? 'push message');
+      final runId = message.data['run_id'];
+      if (message.data['type'] == 'run_finished' && runId is String) {
+        _runFinished.add(runId);
+      }
       await _save(message);
       if (RunInputNotification.isFor(message)) {
         // With Reply / Skip, so it can be answered without opening the run.

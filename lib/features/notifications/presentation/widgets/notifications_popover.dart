@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -13,17 +15,19 @@ import 'package:test_agent_mobile/features/notifications/presentation/widgets/no
 /// Opens the bell's drop-down card just below [anchor].
 Future<void> showNotificationsPopover(BuildContext context, Rect anchor) {
   final screen = MediaQuery.sizeOf(context);
+  // Lined up with the bell's end edge (its right edge in LTR, left in RTL).
+  final rtl = Directionality.of(context) == TextDirection.rtl;
   return showGeneralDialog(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'Close notifications',
+    barrierLabel: context.tr(LocaleKeys.notifications_popover_close),
     barrierColor: Colors.black.withValues(alpha: 0.25),
     transitionDuration: const Duration(milliseconds: 180),
     pageBuilder: (_, _, _) => Stack(
       children: [
-        Positioned(
+        PositionedDirectional(
           top: anchor.bottom + 8,
-          right: screen.width - anchor.right,
+          end: rtl ? anchor.left : screen.width - anchor.right,
           child: const NotificationsPopover(),
         ),
       ],
@@ -31,7 +35,7 @@ Future<void> showNotificationsPopover(BuildContext context, Rect anchor) {
     transitionBuilder: (_, animation, _, child) => FadeTransition(
       opacity: animation,
       child: ScaleTransition(
-        alignment: Alignment.topRight,
+        alignment: rtl ? Alignment.topLeft : Alignment.topRight,
         scale: Tween(begin: 0.95, end: 1.0).animate(
           CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
         ),
@@ -74,11 +78,11 @@ class NotificationsPopover extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(14.w, 8.h, 4.w, 0),
+              padding: EdgeInsetsDirectional.fromSTEB(14.w, 8.h, 4.w, 0),
               child: Row(
                 children: [
                   Text(
-                    'Notifications',
+                    context.tr(LocaleKeys.notifications_title),
                     style: TextStyle(
                       fontFamily: 'Newsreader',
                       fontSize: 16.sp,
@@ -96,7 +100,7 @@ class NotificationsPopover extends ConsumerWidget {
                         showCommandResult(ref, result);
                       },
                       child: Text(
-                        'Mark all read',
+                        context.tr(LocaleKeys.notifications_markAllRead),
                         style: TextStyle(
                           fontSize: 12.sp,
                           color: c.textSecondary,
@@ -134,8 +138,11 @@ class NotificationsPopover extends ConsumerWidget {
                   children: [
                     Text(
                       items.length > previewCount
-                          ? 'See all ${items.length} notifications'
-                          : 'See all notifications',
+                          ? context.tr(
+                              LocaleKeys.notifications_popover_seeAllCount,
+                              namedArgs: {'count': '${items.length}'},
+                            )
+                          : context.tr(LocaleKeys.notifications_popover_seeAll),
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w600,

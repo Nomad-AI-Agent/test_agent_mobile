@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -19,7 +21,7 @@ class RecentUrls extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'RECENTLY TESTED',
+          context.tr(LocaleKeys.run_scope_recentlyTested),
           style: TextStyle(
             fontSize: 10.sp,
             fontWeight: FontWeight.w600,
@@ -42,9 +44,13 @@ class RecentUrls extends StatelessWidget {
                 ),
                 label: ConstrainedBox(
                   constraints: BoxConstraints(maxWidth: 200.w),
-                  child: Text(
-                    RunFormatters.shortUrl(url),
-                    overflow: TextOverflow.ellipsis,
+                  // URLs read left to right, even in RTL layouts.
+                  child: Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Text(
+                      RunFormatters.shortUrl(url),
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ),
                 labelStyle: TextStyle(fontSize: 12.sp, color: c.textSecondary),

@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/common/auth_header.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/common/auth_scaffold.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/login/login_form.dart';
@@ -38,10 +40,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
-  String _mapErrorToMessage(Object error) {
+  String _mapErrorToMessage(BuildContext context, Object error) {
     // Show the server's reason (e.g. "Email already registered") when we have it.
     if (error is ApiException && error.message.isNotEmpty) return error.message;
-    return 'Login failed. Please check your credentials and try again.';
+    return context.tr(LocaleKeys.auth_login_failed);
   }
 
   @override
@@ -57,7 +59,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           }
         },
         error: (error, stackTrace) {
-          AppSnackBar.show(_mapErrorToMessage(error), tone: SnackTone.error);
+          AppSnackBar.show(
+            _mapErrorToMessage(context, error),
+            tone: SnackTone.error,
+          );
         },
       );
     });
@@ -65,10 +70,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return AuthScaffold(
       children: [
         SizedBox(height: 24.h),
-        const AuthHeader(
-          eyebrow: 'WELCOME BACK',
-          title: 'Sign in to\nNomad',
-          description: 'Pick up where you left off and keep your runs going.',
+        AuthHeader(
+          eyebrow: context.tr(LocaleKeys.auth_login_eyebrow),
+          title: context.tr(LocaleKeys.auth_login_title),
+          description: context.tr(LocaleKeys.auth_login_description),
         ),
         SizedBox(height: 32.h),
         LoginForm(

@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,19 +25,19 @@ class RegisterTermsText extends StatelessWidget {
       TextSpan(
         style: TextStyle(fontSize: 12.sp, height: 1.5, color: c.textMuted),
         children: [
-          const TextSpan(text: 'By creating an account you agree to our '),
+          TextSpan(text: context.tr(LocaleKeys.auth_register_terms_before)),
           TextSpan(
-            text: 'Terms',
+            text: context.tr(LocaleKeys.auth_register_terms_termsLink),
             style: link,
             recognizer: TapGestureRecognizer()..onTap = onTermsTap,
           ),
-          const TextSpan(text: ' and '),
+          TextSpan(text: context.tr(LocaleKeys.auth_register_terms_between)),
           TextSpan(
-            text: 'Privacy Policy',
+            text: context.tr(LocaleKeys.auth_register_terms_privacyLink),
             style: link,
             recognizer: TapGestureRecognizer()..onTap = onPrivacyTap,
           ),
-          const TextSpan(text: '.'),
+          TextSpan(text: context.tr(LocaleKeys.auth_register_terms_after)),
         ],
       ),
       textAlign: TextAlign.center,

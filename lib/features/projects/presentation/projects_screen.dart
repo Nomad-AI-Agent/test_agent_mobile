@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:test_agent_mobile/features/projects/presentation/widgets/create_project_fab.dart';
@@ -54,7 +56,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                   ),
                   CollapsibleSearch(
                     isOpen: _searchOpen,
-                    hint: 'Search projects',
+                    hint: context.tr(LocaleKeys.projects_searchHint),
                     onChanged: _setQuery,
                   ),
                 ],

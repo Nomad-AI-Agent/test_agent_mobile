@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/features/auth/data/helpers/form_validation.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/common/auth_text_field.dart';
@@ -16,7 +18,7 @@ class LoginPasswordField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AuthTextField(
-      label: 'Password',
+      label: context.tr(LocaleKeys.auth_fields_password_label),
       hint: '••••••••',
       icon: Icons.lock_outline_rounded,
       controller: controller,

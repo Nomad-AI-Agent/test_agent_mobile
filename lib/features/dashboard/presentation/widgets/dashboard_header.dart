@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -7,34 +9,10 @@ import 'package:test_agent_mobile/features/notifications/presentation/widgets/no
 class DashboardHeader extends StatelessWidget {
   const DashboardHeader({super.key});
 
-  static const _weekdays = [
-    'MONDAY',
-    'TUESDAY',
-    'WEDNESDAY',
-    'THURSDAY',
-    'FRIDAY',
-    'SATURDAY',
-    'SUNDAY',
-  ];
-  static const _months = [
-    'JAN',
-    'FEB',
-    'MAR',
-    'APR',
-    'MAY',
-    'JUN',
-    'JUL',
-    'AUG',
-    'SEP',
-    'OCT',
-    'NOV',
-    'DEC',
-  ];
-
-  String _greeting(int hour) {
-    if (hour < 12) return 'Good morning';
-    if (hour < 18) return 'Good afternoon';
-    return 'Good evening';
+  String _greetingKey(int hour) {
+    if (hour < 12) return LocaleKeys.dashboard_greeting_morning;
+    if (hour < 18) return LocaleKeys.dashboard_greeting_afternoon;
+    return LocaleKeys.dashboard_greeting_evening;
   }
 
   @override
@@ -50,7 +28,10 @@ class DashboardHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '${_weekdays[now.weekday - 1]}, ${now.day} ${_months[now.month - 1]}',
+                DateFormat(
+                  'EEEE, d MMM',
+                  context.locale.toString(),
+                ).format(now).toUpperCase(),
                 style: TextStyle(
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w600,
@@ -60,7 +41,7 @@ class DashboardHeader extends StatelessWidget {
               ),
               SizedBox(height: 8.h),
               Text(
-                '${_greeting(now.hour)},\nTester.',
+                context.tr(_greetingKey(now.hour)),
                 style: TextStyle(
                   fontFamily: 'Newsreader',
                   fontSize: 30.sp,
@@ -72,7 +53,7 @@ class DashboardHeader extends StatelessWidget {
               ),
               SizedBox(height: 8.h),
               Text(
-                'Here is how your test runs are doing.',
+                context.tr(LocaleKeys.dashboard_subtitle),
                 style: TextStyle(fontSize: 14.sp, color: c.textSecondary),
               ),
             ],

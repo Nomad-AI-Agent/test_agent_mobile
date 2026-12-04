@@ -1,3 +1,5 @@
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -13,7 +15,7 @@ class AuthTopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return Padding(
-      padding: EdgeInsets.fromLTRB(16.w, 12.h, 24.w, 0),
+      padding: EdgeInsetsDirectional.fromSTEB(16.w, 12.h, 24.w, 0),
       child: SizedBox(
         height: 44.h,
         child: Row(
@@ -31,6 +33,7 @@ class AuthTopBar extends StatelessWidget {
                   ),
                   child: Icon(
                     Icons.arrow_back_rounded,
+                    semanticLabel: context.tr(LocaleKeys.common_back),
                     size: 18.sp,
                     color: c.textPrimary,
                   ),

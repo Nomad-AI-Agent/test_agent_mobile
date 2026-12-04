@@ -20,7 +20,7 @@ class SettingsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.only(left: 4.w, bottom: 8.h),
+          padding: EdgeInsetsDirectional.only(start: 4.w, bottom: 8.h),
           child: Text(
             title.toUpperCase(),
             style: TextStyle(

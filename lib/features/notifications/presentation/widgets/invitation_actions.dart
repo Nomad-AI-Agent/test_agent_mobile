@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,7 +52,11 @@ class _InvitationActionsState extends ConsumerState<InvitationActions> {
           ),
           SizedBox(width: 5.w),
           Text(
-            accepted ? 'Accepted' : 'Declined',
+            context.tr(
+              accepted
+                  ? LocaleKeys.notifications_invitation_accepted
+                  : LocaleKeys.notifications_invitation_declined,
+            ),
             style: TextStyle(
               fontSize: 12.sp,
               fontWeight: FontWeight.w600,
@@ -96,7 +102,7 @@ class _InvitationActionsState extends ConsumerState<InvitationActions> {
               child: accepting
                   ? spinner(c.surface)
                   : Text(
-                      'Accept',
+                      context.tr(LocaleKeys.notifications_invitation_accept),
                       style: TextStyle(
                         fontSize: (widget.compact ? 12 : 13).sp,
                         fontWeight: FontWeight.w600,
@@ -119,7 +125,7 @@ class _InvitationActionsState extends ConsumerState<InvitationActions> {
               child: declining
                   ? spinner(c.textSecondary)
                   : Text(
-                      'Decline',
+                      context.tr(LocaleKeys.notifications_invitation_decline),
                       style: TextStyle(
                         fontSize: (widget.compact ? 12 : 13).sp,
                         fontWeight: FontWeight.w600,

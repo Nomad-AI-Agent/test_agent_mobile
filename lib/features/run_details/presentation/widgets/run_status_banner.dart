@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:test_agent_mobile/shared/runs/domain/entity/run_status.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,125 +27,155 @@ class RunStatusBanner extends StatelessWidget {
     final status = run.effectiveStatus;
     final stepCount = session.rawSteps.length;
 
-    // (icon/dot color, background, title, subtitle, live?)
+    String tr(String key) => context.tr(key);
+    final finishedLine = _finishedLine(
+      context,
+      run.totalDurationMs,
+      run.passed,
+      run.failed,
+    );
+
+    // (icon/dot color, background, title, subtitle, live?, icon)
     final (
       Color color,
       Color bg,
       String title,
       String subtitle,
       bool live,
+      IconData icon,
     ) = session.pendingInput != null
         ? (
             c.warn,
             c.warnDim,
-            'Waiting for your input',
-            'The agent is paused until you answer below.',
+            tr(LocaleKeys.runDetails_banner_waitingInputTitle),
+            tr(LocaleKeys.runDetails_banner_waitingInputSubtitle),
             true,
+            Icons.error_outline_rounded,
           )
         : switch (session.live) {
             LiveStatus.connecting => (
               c.warn,
               c.warnDim,
-              'Connecting…',
-              'Opening the live feed',
+              tr(LocaleKeys.runDetails_banner_connectingTitle),
+              tr(LocaleKeys.runDetails_banner_connectingSubtitle),
               true,
+              Icons.error_outline_rounded,
             ),
             LiveStatus.offline => (
               c.warn,
               c.warnDim,
-              "You're offline",
-              "Your test keeps running on the server. We'll reconnect when "
-                  "you're back online.",
+              tr(LocaleKeys.runDetails_banner_offlineTitle),
+              tr(LocaleKeys.runDetails_banner_offlineSubtitle),
               false,
+              Icons.wifi_off_rounded,
             ),
             LiveStatus.reconnecting => (
               c.warn,
               c.warnDim,
-              'Reconnecting…',
-              'The live feed dropped. Trying again.',
+              tr(LocaleKeys.runDetails_banner_reconnectingTitle),
+              tr(LocaleKeys.runDetails_banner_reconnectingSubtitle),
               true,
+              Icons.error_outline_rounded,
             ),
             LiveStatus.running => (
               c.pass,
               c.passDim,
-              'LIVE',
-              '$stepCount step${stepCount == 1 ? '' : 's'} recorded',
+              tr(LocaleKeys.runDetails_banner_liveTitle),
+              context.plural(
+                LocaleKeys.runDetails_banner_stepsRecorded,
+                stepCount,
+              ),
               true,
+              Icons.error_outline_rounded,
             ),
             LiveStatus.pauseRequested => (
               c.warn,
               c.warnDim,
-              'Pausing…',
-              'Finishing the current step',
+              tr(LocaleKeys.runDetails_banner_pausingTitle),
+              tr(LocaleKeys.runDetails_banner_pausingSubtitle),
               true,
+              Icons.error_outline_rounded,
             ),
             LiveStatus.cancelRequested => (
               c.fail,
               c.failDim,
-              'Stopping…',
-              run.cancelReason ?? 'Cancel requested',
+              tr(LocaleKeys.runDetails_banner_stoppingTitle),
+              run.cancelReason ??
+                  tr(LocaleKeys.runDetails_banner_stoppingSubtitle),
               true,
+              Icons.error_outline_rounded,
             ),
             LiveStatus.paused => (
               c.warn,
               c.warnDim,
-              'Paused',
-              'Checkpoint saved',
+              tr(LocaleKeys.runDetails_banner_pausedTitle),
+              tr(LocaleKeys.runDetails_banner_pausedSubtitle),
               false,
+              Icons.pause_circle_rounded,
             ),
             LiveStatus.disconnected => (
               c.fail,
               c.failDim,
-              'Disconnected',
-              'The live feed dropped',
+              tr(LocaleKeys.runDetails_banner_disconnectedTitle),
+              tr(LocaleKeys.runDetails_banner_disconnectedSubtitle),
               false,
+              Icons.error_outline_rounded,
             ),
             LiveStatus.error => (
               c.fail,
               c.failDim,
-              'Live feed error',
-              session.streamError ?? 'Something went wrong',
+              tr(LocaleKeys.runDetails_banner_errorTitle),
+              session.streamError ??
+                  tr(LocaleKeys.runDetails_banner_errorSubtitle),
               false,
+              Icons.error_outline_rounded,
             ),
             null when status == RunStatus.canceled => (
               c.warn,
               c.warnDim,
-              'Canceled',
-              run.cancelReason ?? 'Stopped before finishing',
+              tr(LocaleKeys.runDetails_banner_canceledTitle),
+              run.cancelReason ??
+                  tr(LocaleKeys.runDetails_banner_canceledSubtitle),
               false,
+              Icons.block_rounded,
             ),
             null when status == RunStatus.paused => (
               c.warn,
               c.warnDim,
-              'Paused',
-              'Checkpoint saved — resume any time',
+              tr(LocaleKeys.runDetails_banner_pausedTitle),
+              tr(LocaleKeys.runDetails_banner_pausedResumeSubtitle),
               false,
+              Icons.pause_circle_rounded,
             ),
             null when status == RunStatus.pass => (
               c.pass,
               c.passDim,
-              'PASSED',
-              _finishedLine(run.totalDurationMs, run.passed, run.failed),
+              tr(LocaleKeys.runDetails_banner_passedTitle),
+              finishedLine,
               false,
+              Icons.check_circle_rounded,
             ),
             null when status == RunStatus.fail => (
               c.fail,
               c.failDim,
-              'FAILED',
-              _finishedLine(run.totalDurationMs, run.passed, run.failed),
+              tr(LocaleKeys.runDetails_banner_failedTitle),
+              finishedLine,
               false,
+              Icons.cancel_rounded,
             ),
             null => (
               c.textMuted,
               c.surfaceContainerHighest,
+              // Raw status from the server.
               run.overallStatus.toUpperCase(),
-              'Waiting for the agent',
+              tr(LocaleKeys.runDetails_banner_waitingAgent),
               false,
+              Icons.error_outline_rounded,
             ),
           };
 
     return Container(
-      padding: EdgeInsets.fromLTRB(12.w, 10.h, 8.w, 10.h),
+      padding: EdgeInsetsDirectional.fromSTEB(12.w, 10.h, 8.w, 10.h),
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(16.r),
@@ -155,7 +187,7 @@ class RunStatusBanner extends StatelessWidget {
           else
             Padding(
               padding: EdgeInsets.all(3.w),
-              child: Icon(_iconFor(title), size: 16.sp, color: color),
+              child: Icon(icon, size: 16.sp, color: color),
             ),
           SizedBox(width: 8.w),
           Expanded(
@@ -185,7 +217,7 @@ class RunStatusBanner extends StatelessWidget {
             TextButton(
               onPressed: onReconnect,
               child: Text(
-                'Reconnect',
+                context.tr(LocaleKeys.runDetails_banner_reconnect),
                 style: TextStyle(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w600,
@@ -198,21 +230,23 @@ class RunStatusBanner extends StatelessWidget {
     );
   }
 
-  static String _finishedLine(int? ms, int? passed, int? failed) {
+  static String _finishedLine(
+    BuildContext context,
+    int? ms,
+    int? passed,
+    int? failed,
+  ) {
     final parts = <String>[
       if (ms != null) RunFormatters.duration(ms / 1000),
-      '${passed ?? 0} passed',
-      '${failed ?? 0} failed',
+      context.tr(
+        LocaleKeys.runDetails_banner_passedCount,
+        namedArgs: {'count': '${passed ?? 0}'},
+      ),
+      context.tr(
+        LocaleKeys.runDetails_banner_failedCount,
+        namedArgs: {'count': '${failed ?? 0}'},
+      ),
     ];
     return parts.join(' · ');
   }
-
-  static IconData _iconFor(String title) => switch (title) {
-    'PASSED' => Icons.check_circle_rounded,
-    'FAILED' => Icons.cancel_rounded,
-    'Canceled' => Icons.block_rounded,
-    'Paused' => Icons.pause_circle_rounded,
-    "You're offline" => Icons.wifi_off_rounded,
-    _ => Icons.error_outline_rounded,
-  };
 }

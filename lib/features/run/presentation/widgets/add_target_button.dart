@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -23,7 +25,7 @@ class AddTargetButton extends StatelessWidget {
         ),
         icon: Icon(Icons.add_rounded, size: 18.sp, color: c.textPrimary),
         label: Text(
-          'Add target',
+          context.tr(LocaleKeys.run_target_add),
           style: TextStyle(
             fontSize: 13.sp,
             fontWeight: FontWeight.w600,

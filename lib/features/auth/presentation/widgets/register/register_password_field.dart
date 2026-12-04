@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/common/auth_text_field.dart';
@@ -35,8 +37,15 @@ class _RegisterPasswordFieldState extends State<RegisterPasswordField> {
   }
 
   String? _validate(String? value) {
-    if (value == null || value.isEmpty) return 'Password is required';
-    if (value.length < 8) return 'Password must be at least 8 characters';
+    if (value == null || value.isEmpty) {
+      return context.tr(LocaleKeys.auth_validation_passwordRequired);
+    }
+    if (value.length < 8) {
+      return context.tr(
+        LocaleKeys.auth_validation_passwordTooShort,
+        namedArgs: {'min': '8'},
+      );
+    }
     return null;
   }
 
@@ -46,8 +55,8 @@ class _RegisterPasswordFieldState extends State<RegisterPasswordField> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AuthTextField(
-          label: 'Password',
-          hint: 'Create a password',
+          label: context.tr(LocaleKeys.auth_fields_password_label),
+          hint: context.tr(LocaleKeys.auth_fields_password_createHint),
           icon: Icons.lock_outline_rounded,
           controller: widget.controller,
           validator: _validate,

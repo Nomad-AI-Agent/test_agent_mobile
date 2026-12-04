@@ -7,6 +7,8 @@ import 'package:test_agent_mobile/core/security/screen_security.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_input_request_card.dart';
 import 'package:test_agent_mobile/shared/runs/data/models/runs/run_input_request_model.dart';
 
+import '../../helpers/l10n.dart';
+
 void main() {
   late List<String> calls;
 
@@ -26,6 +28,7 @@ void main() {
             designSize: const Size(390, 844),
             builder: (_, _) => MaterialApp(
               theme: AppTheme.dark,
+              localizationsDelegates: testLocalizationsDelegates,
               home: Scaffold(
                 body: prompt == null
                     ? const SizedBox()

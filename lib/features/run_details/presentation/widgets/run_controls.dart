@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -81,21 +83,21 @@ class RunControls extends StatelessWidget {
     final buttons = <Widget>[
       if (canResume)
         button(
-          label: 'Resume',
+          label: context.tr(LocaleKeys.runDetails_controls_resume),
           icon: Icons.play_arrow_rounded,
           onTap: onResume,
           action: RunAction.resume,
         ),
       if (canPause)
         button(
-          label: 'Pause',
+          label: context.tr(LocaleKeys.runDetails_controls_pause),
           icon: Icons.pause_rounded,
           onTap: onPause,
           action: RunAction.pause,
         ),
       if (canCancel)
         button(
-          label: 'Stop',
+          label: context.tr(LocaleKeys.runDetails_controls_stop),
           icon: Icons.stop_rounded,
           onTap: onCancel,
           action: RunAction.cancel,

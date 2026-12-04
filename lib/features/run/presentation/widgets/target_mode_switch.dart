@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -68,8 +70,16 @@ class TargetModeSwitch extends StatelessWidget {
       ),
       child: Row(
         children: [
-          segment('Single URL', Icons.link_rounded, false),
-          segment('Multiple roles', Icons.group_outlined, true),
+          segment(
+            context.tr(LocaleKeys.run_mode_single),
+            Icons.link_rounded,
+            false,
+          ),
+          segment(
+            context.tr(LocaleKeys.run_mode_multiple),
+            Icons.group_outlined,
+            true,
+          ),
         ],
       ),
     );

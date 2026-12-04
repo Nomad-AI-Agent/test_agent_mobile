@@ -13,7 +13,7 @@ class LatestRunsNotifier extends AsyncNotifier<RunsResult> {
   @override
   Future<RunsResult> build() async {
     ref.watch(sessionEpochProvider); // reload for a new sign-in
-    ref.watch(runsRevisionProvider); // reload when a run is started
+    ref.watch(runsRevisionProvider); // reload when a run starts/ends
     refreshOnReconnect(ref, refresh);
     return _load();
   }

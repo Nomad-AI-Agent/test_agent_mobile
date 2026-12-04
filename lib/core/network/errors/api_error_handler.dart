@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
@@ -24,39 +26,36 @@ class ApiErrorHandler {
   static ApiErrorModel _handleDioException(DioException e) {
     switch (e.type) {
       case DioExceptionType.connectionError:
-        return const ApiErrorModel(
-          message:
-              "No internet connection. Please check your Wi-Fi or mobile data.",
+        return ApiErrorModel(
+          message: LocaleKeys.errors_messages_connectionError.tr(),
           type: ApiErrorType.connectionError,
           statusCode: LocalStatusCodes.connectionError,
         );
 
       case DioExceptionType.connectionTimeout:
-        return const ApiErrorModel(
-          message:
-              "The connection took too long. Try checking your internet or try again later.",
+        return ApiErrorModel(
+          message: LocaleKeys.errors_messages_connectionTimeout.tr(),
           type: ApiErrorType.connectionTimeout,
           statusCode: LocalStatusCodes.connectionTimeout,
         );
 
       case DioExceptionType.sendTimeout:
-        return const ApiErrorModel(
-          message: "Request timed out while sending data. Please try again.",
+        return ApiErrorModel(
+          message: LocaleKeys.errors_messages_sendTimeout.tr(),
           type: ApiErrorType.sendTimeout,
           statusCode: LocalStatusCodes.sendTimeout,
         );
 
       case DioExceptionType.receiveTimeout:
-        return const ApiErrorModel(
-          message: "Server took too long to respond. Please try again later.",
+        return ApiErrorModel(
+          message: LocaleKeys.errors_messages_receiveTimeout.tr(),
           type: ApiErrorType.receiveTimeout,
           statusCode: LocalStatusCodes.receiveTimeout,
         );
 
       case DioExceptionType.badCertificate:
-        return const ApiErrorModel(
-          message:
-              "Security issue detected with the server. Connection not secure.",
+        return ApiErrorModel(
+          message: LocaleKeys.errors_messages_badCertificate.tr(),
           type: ApiErrorType.badCertificate,
           statusCode: LocalStatusCodes.badCertificate,
         );
@@ -70,24 +69,22 @@ class ApiErrorHandler {
         );
 
       case DioExceptionType.cancel:
-        return const ApiErrorModel(
-          message: "The request was cancelled. Please try again.",
+        return ApiErrorModel(
+          message: LocaleKeys.errors_messages_cancel.tr(),
           type: ApiErrorType.cancel,
           statusCode: LocalStatusCodes.cancel,
         );
 
       case DioExceptionType.unknown:
-        return const ApiErrorModel(
-          message:
-              "Something went wrong. Please check your connection and try again.",
+        return ApiErrorModel(
+          message: LocaleKeys.errors_messages_unknown.tr(),
           type: ApiErrorType.unknown,
           statusCode: LocalStatusCodes.unknown,
         );
 
       case DioExceptionType.transformTimeout:
-        return const ApiErrorModel(
-          message:
-              "There was a problem processing the server response. Please try again.",
+        return ApiErrorModel(
+          message: LocaleKeys.errors_messages_transformTimeout.tr(),
           type: ApiErrorType.transformTimeout,
           statusCode: LocalStatusCodes.transformTimeout,
         );
@@ -119,7 +116,7 @@ class ApiErrorHandler {
       if (rawMsg != null) return rawMsg.toString();
     }
 
-    return 'Server returned an unexpected response';
+    return LocaleKeys.errors_messages_unexpectedResponse.tr();
   }
 
   /// FastAPI puts the reason in `detail`: either a string, or (for 422

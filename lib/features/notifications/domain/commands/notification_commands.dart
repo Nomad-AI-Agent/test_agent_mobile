@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:test_agent_mobile/core/data/command/app_command.dart';
 import 'package:test_agent_mobile/features/notifications/domain/entity/app_notification.dart';
 import 'package:test_agent_mobile/features/notifications/domain/repo/notifications_repo.dart';
@@ -22,15 +24,18 @@ class RespondToInvitationCommand extends AppCommand<void> {
   String get key => keyFor(invitation, accept: accept);
 
   @override
-  String get failureMessage =>
-      "Couldn't answer the invitation. Please try again.";
+  String get failureMessage => LocaleKeys.notifications_invitation_failed.tr();
 
   @override
   String get successMessage {
     final project = invitation.projectName;
     return accept
-        ? (project == null ? 'Invitation accepted' : 'You joined $project')
-        : 'Invitation declined';
+        ? (project == null
+              ? LocaleKeys.notifications_invitation_acceptedMessage.tr()
+              : LocaleKeys.notifications_invitation_joinedProject.tr(
+                  namedArgs: {'project': project},
+                ))
+        : LocaleKeys.notifications_invitation_declinedMessage.tr();
   }
 
   @override
@@ -55,16 +60,17 @@ class MarkAllReadCommand extends UndoableCommand<void> {
   String get key => keyValue;
 
   @override
-  String get failureMessage => "Couldn't mark notifications as read.";
+  String get failureMessage =>
+      LocaleKeys.notifications_markAllReadCommand_failed.tr();
 
   /// Read state is stored on the device.
   @override
   bool get requiresNetwork => false;
 
   @override
-  String get successMessage => _wasUnread.length == 1
-      ? 'Marked 1 notification as read'
-      : 'Marked ${_wasUnread.length} notifications as read';
+  String get successMessage => LocaleKeys
+      .notifications_markAllReadCommand_success
+      .plural(_wasUnread.length);
 
   @override
   Future<void> execute() async {

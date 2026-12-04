@@ -2,7 +2,9 @@
 enum OnboardingVisual { intro, url, explore, live, report }
 
 class OnboardingPageModel {
-  /// Small label above the title, e.g. "01 — NO SETUP".
+  /// Translation keys (LocaleKeys); translated where they are shown.
+  ///
+  /// [eyebrow] is the small label above the title, e.g. "01 — NO SETUP".
   final String eyebrow;
   final String title;
   final String description;

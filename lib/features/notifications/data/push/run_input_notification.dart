@@ -1,3 +1,5 @@
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
+import 'package:test_agent_mobile/features/notifications/data/notification_text.dart';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
@@ -27,17 +29,28 @@ class RunInputNotification {
   /// iOS: the actions live on a category registered at startup.
   static const iosCategory = 'run_input';
 
+  /// Built when the plugin is initialized, which happens before the app's
+  /// translations load: these labels fall back to English.
   static final darwinCategories = [
     DarwinNotificationCategory(
       iosCategory,
       actions: [
         DarwinNotificationAction.text(
           replyAction,
-          'Reply',
-          buttonTitle: 'Send',
-          placeholder: 'Your answer',
+          trOrEnglish(LocaleKeys.notifications_runInput_reply, 'Reply'),
+          buttonTitle: trOrEnglish(
+            LocaleKeys.notifications_runInput_send,
+            'Send',
+          ),
+          placeholder: trOrEnglish(
+            LocaleKeys.notifications_runInput_answerHint,
+            'Your answer',
+          ),
         ),
-        DarwinNotificationAction.plain(skipAction, 'Skip'),
+        DarwinNotificationAction.plain(
+          skipAction,
+          trOrEnglish(LocaleKeys.notifications_runInput_skip, 'Skip'),
+        ),
       ],
     ),
   ];
@@ -80,7 +93,10 @@ class RunInputNotification {
     final title =
         message.notification?.title ??
         message.data['title'] as String? ??
-        'Nomad needs your input';
+        trOrEnglish(
+          LocaleKeys.notifications_runInput_title,
+          'Nomad needs your input',
+        );
     final body = note ?? message.notification?.body ?? request.prompt;
     const channel = LocalNotificationService.runsChannel;
 
@@ -96,29 +112,40 @@ class RunInputNotification {
       category: AndroidNotificationCategory.message,
       styleInformation: BigTextStyleInformation(body),
       actions: secret
-          ? const [
+          ? [
               AndroidNotificationAction(
                 openAction,
-                'Answer in app',
+                trOrEnglish(
+                  LocaleKeys.notifications_runInput_answerInApp,
+                  'Answer in app',
+                ),
                 showsUserInterface: true,
               ),
             ]
           : [
               AndroidNotificationAction(
                 replyAction,
-                'Reply',
+                trOrEnglish(LocaleKeys.notifications_runInput_reply, 'Reply'),
                 inputs: [
                   AndroidNotificationActionInput(
-                    label: request.isEmail ? 'Email address' : 'Your answer',
+                    label: request.isEmail
+                        ? trOrEnglish(
+                            LocaleKeys.notifications_runInput_emailHint,
+                            'Email address',
+                          )
+                        : trOrEnglish(
+                            LocaleKeys.notifications_runInput_answerHint,
+                            'Your answer',
+                          ),
                   ),
                 ],
                 // Keep it until we've updated it with the outcome; Android
                 // shows a spinner on it meanwhile.
                 cancelNotification: false,
               ),
-              const AndroidNotificationAction(
+              AndroidNotificationAction(
                 skipAction,
-                'Skip',
+                trOrEnglish(LocaleKeys.notifications_runInput_skip, 'Skip'),
                 cancelNotification: false,
               ),
             ],
@@ -215,25 +242,49 @@ class RunInputNotification {
       // Keep the question (with Reply) so they can try again.
       await show(
         message,
-        note: "Couldn't send your answer. Check your connection and try again.",
+        note: trOrEnglish(
+          LocaleKeys.notifications_runInput_sendFailed,
+          "Couldn't send your answer. Check your connection and try again.",
+        ),
         silent: true,
       );
       return;
     }
     final (title, body) = switch (outcome) {
       InputReplyOutcome.sent => (
-        'Answer sent',
-        'Nomad is carrying on with your test.',
+        trOrEnglish(LocaleKeys.notifications_runInput_sentTitle, 'Answer sent'),
+        trOrEnglish(
+          LocaleKeys.notifications_runInput_sentBody,
+          'Nomad is carrying on with your test.',
+        ),
       ),
       InputReplyOutcome.skipped => (
-        'Skipped',
-        'Nomad is carrying on without it.',
+        trOrEnglish(LocaleKeys.notifications_runInput_skippedTitle, 'Skipped'),
+        trOrEnglish(
+          LocaleKeys.notifications_runInput_skippedBody,
+          'Nomad is carrying on without it.',
+        ),
       ),
       InputReplyOutcome.alreadyAnswered => (
-        'Already answered',
-        "This question doesn't need an answer anymore.",
+        trOrEnglish(
+          LocaleKeys.notifications_runInput_alreadyAnsweredTitle,
+          'Already answered',
+        ),
+        trOrEnglish(
+          LocaleKeys.notifications_runInput_alreadyAnsweredBody,
+          "This question doesn't need an answer anymore.",
+        ),
       ),
-      _ => ('Sign in to answer', 'Open Nomad and sign in to reply.'),
+      _ => (
+        trOrEnglish(
+          LocaleKeys.notifications_runInput_signInTitle,
+          'Sign in to answer',
+        ),
+        trOrEnglish(
+          LocaleKeys.notifications_runInput_signInBody,
+          'Open Nomad and sign in to reply.',
+        ),
+      ),
     };
     const channel = LocalNotificationService.runsChannel;
     await LocalNotificationService.flutterLocalNotificationsPlugin.show(

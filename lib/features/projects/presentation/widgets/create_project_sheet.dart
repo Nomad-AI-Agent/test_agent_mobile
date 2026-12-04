@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -72,12 +74,12 @@ class _CreateProjectSheetState extends ConsumerState<CreateProjectSheet> {
             children: [
               const SheetDragHandle(),
               SheetHeader(
-                title: "New project",
+                title: context.tr(LocaleKeys.projects_newProject),
                 onClose: () => Navigator.pop(context),
               ),
               SizedBox(height: 4.h),
               Text(
-                "Give your project a name and a short description.",
+                context.tr(LocaleKeys.projects_create_subtitle),
                 style: TextStyle(
                   fontSize: 13.sp,
                   color: context.colors.textMuted,
@@ -85,18 +87,18 @@ class _CreateProjectSheetState extends ConsumerState<CreateProjectSheet> {
               ),
               SizedBox(height: 20.h),
               LabeledFormField(
-                label: "Project name",
-                hint: "Website redesign",
+                label: context.tr(LocaleKeys.projects_create_nameLabel),
+                hint: context.tr(LocaleKeys.projects_create_nameHint),
                 controller: _nameController,
-                helperText: "Visible to everyone on the team.",
+                helperText: context.tr(LocaleKeys.projects_create_nameHelper),
                 validator: (value) => (value == null || value.trim().isEmpty)
-                    ? "Project name is required"
+                    ? context.tr(LocaleKeys.projects_create_nameRequired)
                     : null,
               ),
               SizedBox(height: 18.h),
               LabeledFormField(
-                label: "Description",
-                hint: "What's this project about?",
+                label: context.tr(LocaleKeys.projects_create_descriptionLabel),
+                hint: context.tr(LocaleKeys.projects_create_descriptionHint),
                 controller: _descriptionController,
                 maxLines: 3,
               ),
@@ -105,7 +107,7 @@ class _CreateProjectSheetState extends ConsumerState<CreateProjectSheet> {
                 isLoading: isLoading,
                 onCancel: () => Navigator.pop(context),
                 onSubmit: _handleCreate,
-                submitLabel: "Create project",
+                submitLabel: context.tr(LocaleKeys.projects_createProject),
               ),
             ],
           ),

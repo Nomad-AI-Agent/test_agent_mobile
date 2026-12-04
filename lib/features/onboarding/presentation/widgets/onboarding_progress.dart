@@ -29,7 +29,7 @@ class OnboardingProgress extends StatelessWidget {
             child: AnimatedFractionallySizedBox(
               duration: const Duration(milliseconds: 350),
               curve: Curves.easeOutCubic,
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               widthFactor: i <= currentIndex ? 1 : 0,
               child: Container(
                 decoration: BoxDecoration(

@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -35,7 +37,7 @@ class UrlIllustration extends StatelessWidget {
                     ],
                     const Spacer(),
                     Text(
-                      'New run',
+                      context.tr(LocaleKeys.onboarding_illustration_newRun),
                       style: TextStyle(fontSize: 11.sp, color: c.textMuted),
                     ),
                   ],
@@ -48,7 +50,7 @@ class UrlIllustration extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'TARGET URL',
+                      context.tr(LocaleKeys.onboarding_illustration_targetUrl),
                       style: TextStyle(
                         fontSize: 10.sp,
                         letterSpacing: 1.2,
@@ -96,7 +98,9 @@ class UrlIllustration extends StatelessWidget {
                         ),
                         SizedBox(width: 6.w),
                         Text(
-                          'No selectors needed',
+                          context.tr(
+                            LocaleKeys.onboarding_illustration_noSelectors,
+                          ),
                           style: TextStyle(
                             fontSize: 11.sp,
                             color: c.textSecondary,
@@ -121,7 +125,9 @@ class UrlIllustration extends StatelessWidget {
                               ),
                               SizedBox(width: 4.w),
                               Text(
-                                'Run',
+                                context.tr(
+                                  LocaleKeys.onboarding_illustration_run,
+                                ),
                                 style: TextStyle(
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.w600,

@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -9,21 +11,6 @@ class ProjectDetailsHeader extends StatelessWidget {
   final ProjectModel project;
 
   const ProjectDetailsHeader({super.key, required this.project});
-
-  static const _months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +24,7 @@ class ProjectDetailsHeader extends StatelessWidget {
         ProjectMonogram(name: project.name, size: 56),
         SizedBox(height: 16.h),
         Text(
-          'PROJECT',
+          context.tr(LocaleKeys.projectDetails_eyebrow),
           style: TextStyle(
             fontSize: 11.sp,
             fontWeight: FontWeight.w600,
@@ -78,7 +65,15 @@ class ProjectDetailsHeader extends StatelessWidget {
             ),
             SizedBox(width: 6.w),
             Text(
-              'Created ${created.day} ${_months[created.month - 1]} ${created.year}',
+              context.tr(
+                LocaleKeys.projectDetails_createdOn,
+                namedArgs: {
+                  'date': DateFormat(
+                    'd MMM y',
+                    context.locale.toString(),
+                  ).format(created),
+                },
+              ),
               style: TextStyle(fontSize: 12.sp, color: c.textMuted),
             ),
           ],

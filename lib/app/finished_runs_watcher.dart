@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'dart:async';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -16,6 +18,8 @@ import 'package:test_agent_mobile/shared/runs/data/watched_runs_store.dart';
 import 'package:test_agent_mobile/shared/runs/domain/entity/run_status.dart';
 import 'package:test_agent_mobile/shared/runs/domain/finished_runs_checker.dart';
 import 'package:test_agent_mobile/shared/runs/presentation/run_provider.dart';
+import 'package:test_agent_mobile/shared/runs/presentation/runs_revision_provider.dart';
+import 'package:test_agent_mobile/features/notifications/data/push/push_notification_service.dart';
 
 /// "Your run finished while you were offline": checks the user's watched
 /// runs when the app starts, when the connection comes back, and when the
@@ -28,7 +32,10 @@ void watchFinishedRuns(ProviderContainer container) {
     repo: container.read(runRepoProvider),
     watched: container.read(watchedRunsStoreProvider),
     isOnline: () => container.read(connectivityServiceProvider).isConnected,
-    onFinished: (run) => _notifyFinished(container, run),
+    onFinished: (run) {
+      container.read(runsRevisionProvider.notifier).runFinished(run.id);
+      return _notifyFinished(container, run);
+    },
     onNeedsInput: (run) => _notifyNeedsInput(container, run),
   );
 
@@ -36,6 +43,12 @@ void watchFinishedRuns(ProviderContainer container) {
     if (!await TokenStore.instance.hasToken()) return; // signed out
     await checker.check();
   }
+
+  // The backend's push says a run finished: refresh the run screens now
+  // rather than at the next check.
+  PushNotificationService.runFinished.listen(
+    (runId) => container.read(runsRevisionProvider.notifier).runFinished(runId),
+  );
 
   container.listen(connectivityStreamProvider, (previous, next) {
     if (previous?.value == false && next.value == true) check();
@@ -111,10 +124,10 @@ Future<void> _notifyFinished(
   if (_isOnRunScreen(run.id)) return;
 
   final title = switch (run.effectiveStatus) {
-    RunStatus.pass => 'Run passed',
-    RunStatus.fail => 'Run failed',
-    RunStatus.canceled => 'Run canceled',
-    _ => 'Run finished',
+    RunStatus.pass => LocaleKeys.app_runFinished_passed.tr(),
+    RunStatus.fail => LocaleKeys.app_runFinished_failed.tr(),
+    RunStatus.canceled => LocaleKeys.app_runFinished_canceled.tr(),
+    _ => LocaleKeys.app_runFinished_finished.tr(),
   };
   final story = run.story.trim();
   // Same shape (and id) as the backend's run_finished push, so the two

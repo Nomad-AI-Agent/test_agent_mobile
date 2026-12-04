@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -75,8 +77,11 @@ class ProjectCard extends StatelessWidget {
                           ),
                           child: Text(
                             hasRuns
-                                ? '${p.runsCount} run${p.runsCount == 1 ? '' : 's'}'
-                                : 'No runs yet',
+                                ? context.plural(
+                                    LocaleKeys.projects_runsCount,
+                                    p.runsCount,
+                                  )
+                                : context.tr(LocaleKeys.projects_noRunsYet),
                             style: TextStyle(
                               fontSize: 11.sp,
                               fontWeight: FontWeight.w600,
@@ -94,7 +99,12 @@ class ProjectCard extends StatelessWidget {
                           SizedBox(width: 4.w),
                           Flexible(
                             child: Text(
-                              'Created ${RunFormatters.timeAgo(p.createdAt)}',
+                              context.tr(
+                                LocaleKeys.projects_createdAgo,
+                                namedArgs: {
+                                  'time': RunFormatters.timeAgo(p.createdAt),
+                                },
+                              ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -110,7 +120,7 @@ class ProjectCard extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: 6.w, top: 12.h),
+                padding: EdgeInsetsDirectional.only(start: 6.w, top: 12.h),
                 child: Icon(
                   Icons.chevron_right_rounded,
                   size: 20.sp,

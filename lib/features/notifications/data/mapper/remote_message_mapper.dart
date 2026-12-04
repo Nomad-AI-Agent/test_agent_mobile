@@ -1,3 +1,5 @@
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
+import 'package:test_agent_mobile/features/notifications/data/notification_text.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:test_agent_mobile/features/notifications/domain/entity/app_notification.dart';
 
@@ -47,10 +49,16 @@ extension RemoteMessageToNotification on RemoteMessage {
           notification?.title ??
           data['title'] as String? ??
           (type == NotificationType.runInput
-              ? 'Nomad needs your input'
+              ? trOrEnglish(
+                  LocaleKeys.notifications_runInput_title,
+                  'Nomad needs your input',
+                )
               : null) ??
           (type == NotificationType.invitation
-              ? 'Project invitation'
+              ? trOrEnglish(
+                  LocaleKeys.notifications_invitation_title,
+                  'Project invitation',
+                )
               : 'Nomad'),
       body:
           notification?.body ??
@@ -59,7 +67,19 @@ extension RemoteMessageToNotification on RemoteMessage {
               ? data['prompt'] as String?
               : null) ??
           (type == NotificationType.invitation && projectName != null
-              ? '${inviterName ?? 'Someone'} invited you to $projectName'
+              ? trOrEnglish(
+                  LocaleKeys.notifications_invitation_body,
+                  '{inviter} invited you to {project}',
+                  namedArgs: {
+                    'inviter':
+                        inviterName ??
+                        trOrEnglish(
+                          LocaleKeys.notifications_invitation_someone,
+                          'Someone',
+                        ),
+                    'project': projectName,
+                  },
+                )
               : ''),
       createdAt: sentTime ?? DateTime.now(),
       runId: data['run_id'] as String?,

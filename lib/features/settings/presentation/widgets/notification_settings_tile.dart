@@ -1,3 +1,5 @@
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,10 +18,21 @@ class NotificationSettingsTile extends ConsumerWidget {
     final notifier = ref.read(notificationPermissionProvider.notifier);
 
     final (String label, Color fg, Color bg) = switch (status) {
-      NotificationPermissionStatus.on => ('On', c.pass, c.passDim),
-      NotificationPermissionStatus.off => ('Off', c.fail, c.failDim),
-      NotificationPermissionStatus.notAsked ||
-      null => ('Not set up', c.textMuted, c.surfaceContainerHighest),
+      NotificationPermissionStatus.on => (
+        context.tr(LocaleKeys.settings_push_on),
+        c.pass,
+        c.passDim,
+      ),
+      NotificationPermissionStatus.off => (
+        context.tr(LocaleKeys.settings_push_off),
+        c.fail,
+        c.failDim,
+      ),
+      NotificationPermissionStatus.notAsked || null => (
+        context.tr(LocaleKeys.settings_push_notSetUp),
+        c.textMuted,
+        c.surfaceContainerHighest,
+      ),
     };
     final (
       String hint,
@@ -27,21 +40,18 @@ class NotificationSettingsTile extends ConsumerWidget {
       VoidCallback onAction,
     ) = switch (status) {
       NotificationPermissionStatus.on => (
-        'Choose which ones you get (Run results, Invitations, Other) in '
-            "your phone's settings.",
-        'Choose notification types',
+        context.tr(LocaleKeys.settings_push_hintOn),
+        context.tr(LocaleKeys.settings_push_actionOn),
         notifier.openSystemSettings,
       ),
       NotificationPermissionStatus.off => (
-        "Notifications are turned off for Nomad. Turn them on in your phone's "
-            'settings to hear when your runs finish.',
-        'Open phone settings',
+        context.tr(LocaleKeys.settings_push_hintOff),
+        context.tr(LocaleKeys.settings_push_actionOff),
         notifier.openSystemSettings,
       ),
       _ => (
-        'Get a notification when a test run finishes or someone invites you '
-            'to a project.',
-        'Turn on notifications',
+        context.tr(LocaleKeys.settings_push_hintNotAsked),
+        context.tr(LocaleKeys.settings_push_actionNotAsked),
         notifier.turnOn,
       ),
     };
@@ -53,7 +63,7 @@ class NotificationSettingsTile extends ConsumerWidget {
           children: [
             Expanded(
               child: Text(
-                'Push notifications',
+                context.tr(LocaleKeys.settings_push_title),
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w600,

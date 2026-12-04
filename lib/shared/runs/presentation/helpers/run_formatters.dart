@@ -1,37 +1,64 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
+
 /// Small display helpers for run data.
 class RunFormatters {
   RunFormatters._();
 
-  /// "just now", "5m ago", "3h ago", "2d ago", or "12 Nov".
+  /// "just now", "5m ago", "3h ago", "2d ago", or "12 Nov" (in the app's
+  /// current language).
   static String timeAgo(DateTime time, {DateTime? now}) {
     final diff = (now ?? DateTime.now()).difference(time);
-    if (diff.inMinutes < 1) return 'just now';
-    if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
-    if (diff.inHours < 24) return '${diff.inHours}h ago';
-    if (diff.inDays < 7) return '${diff.inDays}d ago';
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    return '${time.day} ${months[time.month - 1]}';
+    if (diff.inMinutes < 1) return LocaleKeys.shared_time_justNow.tr();
+    if (diff.inMinutes < 60) {
+      return LocaleKeys.shared_time_minutesAgo.plural(diff.inMinutes);
+    }
+    if (diff.inHours < 24) {
+      return LocaleKeys.shared_time_hoursAgo.plural(diff.inHours);
+    }
+    if (diff.inDays < 7) {
+      return LocaleKeys.shared_time_daysAgo.plural(diff.inDays);
+    }
+    return LocaleKeys.shared_time_dayMonth.tr(
+      namedArgs: {'day': '${time.day}', 'month': _months[time.month - 1].tr()},
+    );
   }
 
-  /// "42s", "1m 12s", "1h 03m".
+  static const _months = [
+    LocaleKeys.shared_months_jan,
+    LocaleKeys.shared_months_feb,
+    LocaleKeys.shared_months_mar,
+    LocaleKeys.shared_months_apr,
+    LocaleKeys.shared_months_may,
+    LocaleKeys.shared_months_jun,
+    LocaleKeys.shared_months_jul,
+    LocaleKeys.shared_months_aug,
+    LocaleKeys.shared_months_sep,
+    LocaleKeys.shared_months_oct,
+    LocaleKeys.shared_months_nov,
+    LocaleKeys.shared_months_dec,
+  ];
+
+  /// "42s", "1m 12s", "1h 03m" (in the app's current language).
   static String duration(double seconds) {
     final s = seconds.round();
-    if (s < 60) return '${s}s';
-    if (s < 3600) return '${s ~/ 60}m ${(s % 60).toString().padLeft(2, '0')}s';
-    return '${s ~/ 3600}h ${((s % 3600) ~/ 60).toString().padLeft(2, '0')}m';
+    if (s < 60) {
+      return LocaleKeys.shared_duration_seconds.tr(namedArgs: {'s': '$s'});
+    }
+    if (s < 3600) {
+      return LocaleKeys.shared_duration_minutesSeconds.tr(
+        namedArgs: {
+          'm': '${s ~/ 60}',
+          's': (s % 60).toString().padLeft(2, '0'),
+        },
+      );
+    }
+    return LocaleKeys.shared_duration_hoursMinutes.tr(
+      namedArgs: {
+        'h': '${s ~/ 3600}',
+        'm': ((s % 3600) ~/ 60).toString().padLeft(2, '0'),
+      },
+    );
   }
 
   /// "https://www.example.com/path" -> "example.com/path".

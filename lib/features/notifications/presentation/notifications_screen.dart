@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -54,7 +56,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.fromLTRB(4.w, 16.h, 0, 6.h),
+            padding: EdgeInsetsDirectional.fromSTEB(4.w, 16.h, 0, 6.h),
             child: Text(
               title.toUpperCase(),
               style: TextStyle(
@@ -101,13 +103,21 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             if (items.isEmpty)
               NotificationsEmpty(
                 message: switch (_filter) {
-                  NotificationsFilter.all => "You're all caught up.",
-                  NotificationsFilter.unread => 'No unread notifications.',
-                  NotificationsFilter.invitations => 'No invitations yet.',
+                  NotificationsFilter.all => context.tr(
+                    LocaleKeys.notifications_empty_allCaughtUp,
+                  ),
+                  NotificationsFilter.unread => context.tr(
+                    LocaleKeys.notifications_empty_noUnread,
+                  ),
+                  NotificationsFilter.invitations => context.tr(
+                    LocaleKeys.notifications_empty_noInvitations,
+                  ),
                 },
               ),
-            if (today.isNotEmpty) group('Today', today),
-            if (earlier.isNotEmpty) group('Earlier', earlier),
+            if (today.isNotEmpty)
+              group(context.tr(LocaleKeys.notifications_today), today),
+            if (earlier.isNotEmpty)
+              group(context.tr(LocaleKeys.notifications_earlier), earlier),
           ],
         ),
       );
@@ -119,7 +129,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         child: Column(
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(16.w, 12.h, 12.w, 8.h),
+              padding: EdgeInsetsDirectional.fromSTEB(16.w, 12.h, 12.w, 8.h),
               child: Row(
                 children: [
                   SizedBox(
@@ -134,6 +144,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                       ),
                       child: Icon(
                         Icons.arrow_back_rounded,
+                        semanticLabel: context.tr(LocaleKeys.common_back),
                         size: 18.sp,
                         color: c.textPrimary,
                       ),
@@ -142,7 +153,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                   SizedBox(width: 12.w),
                   Expanded(
                     child: Text(
-                      'Notifications',
+                      context.tr(LocaleKeys.notifications_title),
                       style: TextStyle(
                         fontFamily: 'Newsreader',
                         fontSize: 22.sp,
@@ -160,7 +171,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                         showCommandResult(ref, result);
                       },
                       child: Text(
-                        'Mark all read',
+                        context.tr(LocaleKeys.notifications_markAllRead),
                         style: TextStyle(
                           fontSize: 13.sp,
                           color: c.textSecondary,

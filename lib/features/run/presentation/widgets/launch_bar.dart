@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -33,13 +35,15 @@ class LaunchBar extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              isSubmitting
-                  ? 'Starting your run…'
-                  : isOffline
-                  ? "You're offline. Connect to start a run."
-                  : canSubmit
-                  ? 'Ready when you are.'
-                  : 'Add a user story to launch.',
+              context.tr(
+                isSubmitting
+                    ? LocaleKeys.run_launch_starting
+                    : isOffline
+                    ? LocaleKeys.run_launch_offline
+                    : canSubmit
+                    ? LocaleKeys.run_launch_ready
+                    : LocaleKeys.run_launch_needStory,
+              ),
               style: TextStyle(
                 fontSize: 12.sp,
                 color: isOffline ? c.warn : c.textMuted,
@@ -76,7 +80,7 @@ class LaunchBar extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            'Launch run',
+                            context.tr(LocaleKeys.run_launch_button),
                             style: TextStyle(
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w600,

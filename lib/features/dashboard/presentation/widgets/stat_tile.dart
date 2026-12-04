@@ -19,7 +19,7 @@ class StatTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return Container(
-      padding: EdgeInsets.fromLTRB(14.w, 14.h, 12.w, 14.h),
+      padding: EdgeInsetsDirectional.fromSTEB(14.w, 14.h, 12.w, 14.h),
       decoration: BoxDecoration(
         color: c.surfaceContainerLow,
         borderRadius: BorderRadius.circular(18.r),
@@ -39,7 +39,7 @@ class StatTile extends StatelessWidget {
           SizedBox(height: 12.h),
           FittedBox(
             fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: Text(
               value,
               style: TextStyle(

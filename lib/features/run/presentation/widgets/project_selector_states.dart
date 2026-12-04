@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -29,7 +31,7 @@ class ProjectSelectorLoading extends StatelessWidget {
           ),
           SizedBox(width: 10.w),
           Text(
-            'Loading projects…',
+            context.tr(LocaleKeys.run_project_loading),
             style: TextStyle(fontSize: 13.sp, color: c.textMuted),
           ),
         ],
@@ -48,7 +50,7 @@ class ProjectSelectorError extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return Container(
-      padding: EdgeInsets.fromLTRB(14.w, 4.h, 4.w, 4.h),
+      padding: EdgeInsetsDirectional.fromSTEB(14.w, 4.h, 4.w, 4.h),
       decoration: BoxDecoration(
         color: c.failDim,
         borderRadius: BorderRadius.circular(14.r),
@@ -60,14 +62,14 @@ class ProjectSelectorError extends StatelessWidget {
           SizedBox(width: 8.w),
           Expanded(
             child: Text(
-              "Couldn't load projects",
+              context.tr(LocaleKeys.run_project_loadError),
               style: TextStyle(fontSize: 13.sp, color: c.fail),
             ),
           ),
           TextButton(
             onPressed: onRetry,
             child: Text(
-              'Retry',
+              context.tr(LocaleKeys.common_retry),
               style: TextStyle(
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w600,

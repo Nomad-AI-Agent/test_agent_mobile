@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -51,14 +53,14 @@ class LoginForm extends ConsumerWidget {
             ),
             SizedBox(height: 32.h),
             AuthPrimaryButton(
-              label: 'Sign in',
+              label: context.tr(LocaleKeys.auth_login_submit),
               isLoading: loginState.isLoading,
               onPressed: () => _onLoginPressed(context, ref),
             ),
             SizedBox(height: 20.h),
             AuthFooterPrompt(
-              text: "Don't have an account?",
-              actionLabel: 'Sign up',
+              text: context.tr(LocaleKeys.auth_login_noAccount),
+              actionLabel: context.tr(LocaleKeys.auth_login_signUp),
               onAction: () => context.push(Routes.registerScreen),
             ),
           ],

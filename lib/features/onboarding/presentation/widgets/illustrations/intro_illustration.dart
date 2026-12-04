@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -42,28 +44,28 @@ class IntroIllustration extends StatelessWidget {
           alignment: Alignment.center,
           child: Image.asset(context.logoAsset, width: 58.w, height: 58.w),
         ),
-        Positioned(
+        PositionedDirectional(
           top: 18.h,
-          left: 6.w,
-          child: const CapabilityChip(
+          start: 6.w,
+          child: CapabilityChip(
             icon: Icons.explore_outlined,
-            label: 'Explore',
+            label: context.tr(LocaleKeys.onboarding_illustration_explore),
           ),
         ),
-        Positioned(
+        PositionedDirectional(
           top: 50.h,
-          right: 0,
-          child: const CapabilityChip(
+          end: 0,
+          child: CapabilityChip(
             icon: Icons.task_alt_rounded,
-            label: 'Validate',
+            label: context.tr(LocaleKeys.onboarding_illustration_validate),
           ),
         ),
-        Positioned(
+        PositionedDirectional(
           bottom: 22.h,
-          left: 30.w,
-          child: const CapabilityChip(
+          start: 30.w,
+          child: CapabilityChip(
             icon: Icons.insights_rounded,
-            label: 'Report',
+            label: context.tr(LocaleKeys.onboarding_illustration_report),
           ),
         ),
       ],
