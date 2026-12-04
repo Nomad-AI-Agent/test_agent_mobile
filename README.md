@@ -170,10 +170,34 @@ flutter run --dart-define=API_BASE_URL=https://your-server.example.com/api
 
 ```bash
 flutter run --profile                 # real-speed build for checking animations
-flutter build apk --release           # Android release build
+flutter build appbundle --release --obfuscate --split-debug-info=build/symbols  # Play Store build
 dart run flutter_launcher_icons       # regenerate app icons from assets/icon/
 python3 docs/showcase/make_showcase.py  # regenerate the README banner
 ```
+
+## Release signing (Android)
+
+Release builds are signed with the key described in `android/key.properties`
+(never committed). Create the key once and keep it and its passwords somewhere safe:
+losing it means you can't update the app on Google Play.
+
+```bash
+keytool -genkey -v -keystore ~/nomad-upload-keystore.jks -keyalg RSA \
+  -keysize 2048 -validity 10000 -alias upload
+```
+
+`android/key.properties`:
+
+```properties
+storeFile=/home/you/nomad-upload-keystore.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+Without this file, release builds fall back to the debug key (fine locally, rejected by
+Google Play). Keep `build/symbols` from each release: it's needed to read crash stack
+traces from obfuscated builds.
 
 ## Related repositories
 

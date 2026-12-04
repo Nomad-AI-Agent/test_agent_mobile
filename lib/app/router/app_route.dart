@@ -1,4 +1,5 @@
 import 'package:test_agent_mobile/features/notifications/presentation/notifications_screen.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:test_agent_mobile/app/router/initial_route.dart';
@@ -37,7 +38,8 @@ class AppRoute {
 
   static final GoRouter router = GoRouter(
     initialLocation: Routes.splashScreen,
-    debugLogDiagnostics: true,
+    // Route logs only in debug builds (they include run / project ids).
+    debugLogDiagnostics: kDebugMode,
     routes: [
       GoRoute(
         path: Routes.splashScreen,

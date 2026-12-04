@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyD3mrONrTMTIBLBwYeYUOeitiwuMlQfY3A',
-    appId: '1:124350162868:android:5828bce5a95d881ada34e1',
+    appId: '1:124350162868:android:f2372b2445f99afdda34e1',
     messagingSenderId: '124350162868',
     projectId: 'nomad-4b0ac',
     storageBucket: 'nomad-4b0ac.firebasestorage.app',
@@ -65,4 +65,5 @@ class DefaultFirebaseOptions {
     storageBucket: 'nomad-4b0ac.firebasestorage.app',
     iosBundleId: 'com.example.testAgentMobile',
   );
+
 }

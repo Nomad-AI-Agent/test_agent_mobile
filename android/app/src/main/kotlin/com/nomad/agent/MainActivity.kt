@@ -1,4 +1,4 @@
-package com.example.test_agent_mobile
+package com.nomad.agent
 
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
