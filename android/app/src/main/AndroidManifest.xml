@@ -36,6 +36,11 @@
             android:name="flutterEmbedding"
             android:value="2" />
         <!-- Background push notifications use the Nomad channel and sound. -->
+        <!-- Required by FirebaseMessaging.register() / onRegistered
+             (installation-ID registration instead of getToken()). -->
+        <meta-data
+            android:name="firebase_messaging_installation_id_enabled"
+            android:value="true" />
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="nomad_runs" />
