@@ -36,7 +36,6 @@ class _CreateProjectSheetState extends ConsumerState<CreateProjectSheet> {
     if (!_formKey.currentState!.validate()) return;
 
     final result = await runCommand(
-      context,
       ref,
       CreateProjectCommand(
         ref.read(createProjectUsecase),

@@ -65,5 +65,4 @@ class DefaultFirebaseOptions {
     storageBucket: 'nomad-4b0ac.firebasestorage.app',
     iosBundleId: 'com.example.testAgentMobile',
   );
-
 }

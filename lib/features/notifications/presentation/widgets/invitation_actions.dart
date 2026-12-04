@@ -27,11 +27,10 @@ class InvitationActions extends ConsumerStatefulWidget {
 
 class _InvitationActionsState extends ConsumerState<InvitationActions> {
   Future<void> _respond(bool accept) async {
-    final messenger = ScaffoldMessenger.of(context);
     final result = await ref
         .read(notificationsProvider.notifier)
         .respond(widget.invitation, accept: accept);
-    showCommandResult(messenger, ref, result);
+    showCommandResult(ref, result);
   }
 
   @override

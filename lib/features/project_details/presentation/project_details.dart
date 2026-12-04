@@ -54,7 +54,6 @@ class _ProjectDetailsState extends ConsumerState<ProjectDetails> {
     if (!await confirmDeleteProject(context, name) || !mounted) return;
     setState(() => _deleting = true);
     final result = await runCommand(
-      context,
       ref,
       DeleteProjectCommand(ref.read(deleteProjectUseCaseProvider), _id, name),
     );

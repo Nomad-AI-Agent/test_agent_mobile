@@ -34,9 +34,18 @@ class AppTheme {
         selectionHandleColor: c.primary,
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: c.primary),
+      // Fallback for a raw SnackBar; prefer `AppSnackBar.show` (top banner).
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: c.primaryContainer,
-        contentTextStyle: TextStyle(color: c.surface),
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: c.surfaceContainerLow,
+        contentTextStyle: TextStyle(color: c.textPrimary, fontSize: 14),
+        actionTextColor: c.textPrimary,
+        elevation: 4,
+        insetPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: c.outlineVariant.withValues(alpha: 0.6)),
+        ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: c.surfaceContainerLow,

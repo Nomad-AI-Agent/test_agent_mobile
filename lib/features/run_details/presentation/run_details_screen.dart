@@ -82,8 +82,7 @@ class _RunBody extends ConsumerWidget {
     WidgetRef ref,
     Future<CommandResult<void>> Function() action,
   ) async {
-    final messenger = ScaffoldMessenger.of(context);
-    showCommandResult(messenger, ref, await action());
+    showCommandResult(ref, await action());
   }
 
   Future<void> _confirmStop(BuildContext context, VoidCallback onStop) async {

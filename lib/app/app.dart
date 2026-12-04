@@ -8,10 +8,7 @@ import 'package:test_agent_mobile/core/auth/session_provider.dart';
 import 'package:test_agent_mobile/core/auth/user_data_cache.dart';
 import 'package:test_agent_mobile/core/design/theme/app_theme.dart';
 import 'package:test_agent_mobile/core/design/theme/theme_mode_provider.dart';
-
-/// App-wide messenger, so snackbars can be shown from outside a screen
-/// (e.g. "session expired").
-final rootMessengerKey = GlobalKey<ScaffoldMessengerState>();
+import 'package:test_agent_mobile/core/design/widgets/app_snack_bar.dart';
 
 class NomadApp extends ConsumerWidget {
   const NomadApp({super.key});
@@ -25,13 +22,10 @@ class NomadApp extends ConsumerWidget {
       await clearUserData(ref.read(userDataCachesProvider));
       AppRoute.router.goNamed(Routes.loginScreen);
       if (next.ended == SessionEnd.expired) {
-        rootMessengerKey.currentState
-          ?..hideCurrentSnackBar()
-          ..showSnackBar(
-            const SnackBar(
-              content: Text('Your session expired. Please sign in again.'),
-            ),
-          );
+        AppSnackBar.show(
+          'Your session expired. Please sign in again.',
+          tone: SnackTone.warning,
+        );
       }
     });
 
@@ -41,7 +35,6 @@ class NomadApp extends ConsumerWidget {
       splitScreenMode: true,
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
-        scaffoldMessengerKey: rootMessengerKey,
         routerConfig: AppRoute.router,
         themeMode: ref.watch(themeModeProvider),
         theme: AppTheme.light,
@@ -57,7 +50,7 @@ class NomadApp extends ConsumerWidget {
               data: MediaQuery.of(
                 context,
               ).copyWith(textScaler: const TextScaler.linear(1.0)),
-              child: child!,
+              child: AppSnackHost(child: child!),
             ),
           );
         },
