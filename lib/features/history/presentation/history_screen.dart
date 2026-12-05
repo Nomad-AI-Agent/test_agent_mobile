@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -85,7 +87,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   ),
                   CollapsibleSearch(
                     isOpen: _searchOpen,
-                    hint: 'Search runs by title or URL',
+                    hint: context.tr(LocaleKeys.history_searchHint),
                     onChanged: _setQuery,
                   ),
                 ],

@@ -1,0 +1,616 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "retry": "Retry",
+    "undo": "Undo",
+    "clear": "Clear",
+    "close": "Close",
+    "delete": "Delete",
+    "back": "Back",
+    "search": "Search",
+    "closeSearch": "Close search"
+  },
+  "settings": {
+    "eyebrow": "SETTINGS",
+    "title": "Make Nomad\nyour own.",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "themeSubtitle": "Choose how Nomad looks on this device.",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "language": "Language",
+    "languageSubtitle": "Choose the language Nomad uses on this device.",
+    "notifications": "Notifications",
+    "moreComing": "More settings are on the way.",
+    "push": {
+      "title": "Push notifications",
+      "on": "On",
+      "off": "Off",
+      "notSetUp": "Not set up",
+      "hintOn": "Choose which ones you get (Run results, Invitations, Other) in your phone's settings.",
+      "actionOn": "Choose notification types",
+      "hintOff": "Notifications are turned off for Nomad. Turn them on in your phone's settings to hear when your runs finish.",
+      "actionOff": "Open phone settings",
+      "hintNotAsked": "Get a notification when a test run finishes or someone invites you to a project.",
+      "actionNotAsked": "Turn on notifications"
+    }
+  },
+  "auth": {
+    "login": {
+      "eyebrow": "WELCOME BACK",
+      "title": "Sign in to\nNomad",
+      "description": "Pick up where you left off and keep your runs going.",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign up",
+      "forgotPassword": "Forgot password?",
+      "failed": "Login failed. Please check your credentials and try again."
+    },
+    "register": {
+      "eyebrow": "GET STARTED",
+      "title": "Create your\naccount",
+      "description": "Start testing your product like a real user, in minutes.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "failed": "Registration failed. Please try again.",
+      "terms": {
+        "before": "By creating an account you agree to our ",
+        "termsLink": "Terms",
+        "between": " and ",
+        "privacyLink": "Privacy Policy",
+        "after": "."
+      }
+    },
+    "fields": {
+      "email": {
+        "label": "Email address"
+      },
+      "password": {
+        "label": "Password",
+        "createHint": "Create a password"
+      },
+      "fullName": {
+        "label": "Full name",
+        "hint": "Jane Doe"
+      },
+      "username": {
+        "label": "Username",
+        "hint": "janedoe"
+      }
+    },
+    "validation": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email",
+      "passwordRequired": "Password is required",
+      "passwordTooShort": "Password must be at least {min} characters",
+      "fullNameRequired": "Full name is required",
+      "fullNameTooShort": "Full name is too short",
+      "usernameRequired": "Username is required",
+      "usernameTooShort": "Username is too short"
+    },
+    "strength": {
+      "hint": "At least {min} characters",
+      "weak": "Weak password",
+      "medium": "Medium — add numbers or symbols",
+      "strong": "Strong password"
+    }
+  },
+  "splash": {
+    "tagline": "QUIET INTELLIGENCE"
+  },
+  "onboarding": {
+    "skip": "Skip",
+    "takeTour": "Take the tour",
+    "next": "Next",
+    "getStarted": "Get started",
+    "pages": {
+      "intro": {
+        "eyebrow": "WELCOME TO NOMAD",
+        "title": "Your AI tester\nthat never sleeps",
+        "description": "Nomad is an AI agent that tests your web app the way a real person would, and tells you exactly what broke."
+      },
+      "url": {
+        "eyebrow": "01 — NO SETUP",
+        "title": "Just paste a URL",
+        "description": "No config files, no brittle selectors. Give Nomad a link and it takes it from there."
+      },
+      "explore": {
+        "eyebrow": "02 — REAL USER BEHAVIOUR",
+        "title": "Explores like a human",
+        "description": "Nomad reads the interface, walks through your user journeys and validates every step with the patience of a careful tester."
+      },
+      "live": {
+        "eyebrow": "03 — LIVE RUNS",
+        "title": "Watch every run live",
+        "description": "Follow each step as it happens and see pass or fail status the moment it is known."
+      },
+      "report": {
+        "eyebrow": "04 — CLEAR VERDICTS",
+        "title": "Reports your team\ncan act on",
+        "description": "Screenshots, logs and a clear verdict for every run, so you can triage faster without drowning in noise."
+      }
+    },
+    "illustration": {
+      "explore": "Explore",
+      "validate": "Validate",
+      "report": "Report",
+      "newRun": "New run",
+      "targetUrl": "TARGET URL",
+      "noSelectors": "No selectors needed",
+      "run": "Run",
+      "openHome": "Open home page",
+      "fillSignUp": "Fill sign-up form",
+      "addToCart": "Add item to cart",
+      "checkout": "Checkout",
+      "checkoutFlow": "Checkout flow",
+      "loginSignUp": "Login & sign-up",
+      "searchResults": "Search results",
+      "stepOf": "Step {current} of {total}",
+      "stepCount": {
+        "one": "{} step",
+        "other": "{} steps"
+      },
+      "failedAtStep": "Failed at step {step}",
+      "runReport": "Run report",
+      "passed": "Passed",
+      "failed": "Failed",
+      "shots": "Shots",
+      "screenshotSaved": "screenshot saved",
+      "statusPass": "PASS",
+      "statusFail": "FAIL",
+      "statusLive": "LIVE"
+    }
+  },
+  "app": {
+    "sessionExpired": "Your session expired. Please sign in again.",
+    "pageNotFound": "Page not found: {uri}",
+    "runFinished": {
+      "passed": "Run passed",
+      "failed": "Run failed",
+      "canceled": "Run canceled",
+      "finished": "Run finished"
+    }
+  },
+  "errors": {
+    "titles": {
+      "generic": "Something went wrong",
+      "noConnection": "No connection",
+      "slow": "Taking longer than expected",
+      "notSecure": "Connection not secure",
+      "badResponse": "Couldn't load this",
+      "cancelled": "Request cancelled"
+    },
+    "tryAgainShortly": "Please try again in a moment.",
+    "messages": {
+      "connectionError": "No internet connection. Please check your Wi-Fi or mobile data.",
+      "connectionTimeout": "The connection took too long. Try checking your internet or try again later.",
+      "sendTimeout": "Request timed out while sending data. Please try again.",
+      "receiveTimeout": "Server took too long to respond. Please try again later.",
+      "badCertificate": "Security issue detected with the server. Connection not secure.",
+      "cancel": "The request was cancelled. Please try again.",
+      "unknown": "Something went wrong. Please check your connection and try again.",
+      "transformTimeout": "There was a problem processing the server response. Please try again.",
+      "unexpectedResponse": "Server returned an unexpected response",
+      "generic": "Something went wrong",
+      "parsing": "Unexpected response format from server."
+    },
+    "offline": "You're offline. Connect to the internet and try again.",
+    "noInternet": "No internet connection."
+  },
+  "core": {
+    "unavailable": {
+      "message": "It may have been deleted, or it belongs to another account.",
+      "backToApp": "Back to the app"
+    },
+    "undoFailed": "Couldn't undo that."
+  },
+  "shared": {
+    "runs": {
+      "startFailed": "Couldn't start the run.",
+      "pauseFailed": "Couldn't pause the run.",
+      "resumeFailed": "Couldn't resume the run.",
+      "stopFailed": "Couldn't stop the run.",
+      "inputFailed": "Couldn't send your answer. Please try again.",
+      "emptyTitle": "No runs yet",
+      "emptyMessage": "Start your first test from the Run tab.",
+      "stepCounts": "{passed} passed · {failed} failed"
+    },
+    "status": {
+      "pass": "PASS",
+      "fail": "FAIL",
+      "running": "RUNNING",
+      "canceled": "CANCELED"
+    },
+    "time": {
+      "justNow": "just now",
+      "minutesAgo": {
+        "one": "{}m ago",
+        "other": "{}m ago"
+      },
+      "hoursAgo": {
+        "one": "{}h ago",
+        "other": "{}h ago"
+      },
+      "daysAgo": {
+        "one": "{}d ago",
+        "other": "{}d ago"
+      },
+      "dayMonth": "{day} {month}"
+    },
+    "months": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Aug",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dec"
+    },
+    "duration": {
+      "seconds": "{s}s",
+      "minutesSeconds": "{m}m {s}s",
+      "hoursMinutes": "{h}h {m}m"
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "run": "Run",
+    "projects": "Projects",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Good morning,\nTester.",
+      "afternoon": "Good afternoon,\nTester.",
+      "evening": "Good evening,\nTester."
+    },
+    "subtitle": "Here is how your test runs are doing.",
+    "successRate": "SUCCESS RATE",
+    "acrossRuns": {
+      "one": "Across {} test execution",
+      "other": "Across {} test executions"
+    },
+    "verdict": {
+      "noRuns": "No runs yet",
+      "healthy": "Looking healthy",
+      "mostlyPassing": "Mostly passing",
+      "needsAttention": "Needs attention",
+      "manyFailures": "Many failures"
+    },
+    "stats": {
+      "totalRuns": "Total runs",
+      "last24h": "Last 24h",
+      "avgDuration": "Avg duration"
+    },
+    "recentRuns": "Recent runs",
+    "seeAll": "See all"
+  },
+  "history": {
+    "eyebrow": "RUN HISTORY",
+    "title": "Every test,\nevery verdict.",
+    "searchHint": "Search runs by title or URL",
+    "filters": {
+      "all": "All",
+      "pass": "Pass",
+      "fail": "Fail",
+      "canceled": "Canceled"
+    },
+    "noMatches": {
+      "title": "No matching runs",
+      "message": "Try another search or status filter.",
+      "clearFilters": "Clear filters"
+    },
+    "loadMore": {
+      "failed": "Couldn't load more · Retry",
+      "idle": "Load older runs"
+    },
+    "day": {
+      "today": "Today",
+      "yesterday": "Yesterday"
+    }
+  },
+  "projects": {
+    "eyebrow": "PROJECTS",
+    "title": "Organize your\ntest runs.",
+    "searchHint": "Search projects",
+    "newProject": "New project",
+    "createProject": "Create project",
+    "projectsCount": {
+      "one": "{} project",
+      "other": "{} projects"
+    },
+    "runsCount": {
+      "one": "{} run",
+      "other": "{} runs"
+    },
+    "noRunsYet": "No runs yet",
+    "createdAgo": "Created {time}",
+    "create": {
+      "subtitle": "Give your project a name and a short description.",
+      "nameLabel": "Project name",
+      "nameHint": "Website redesign",
+      "nameHelper": "Visible to everyone on the team.",
+      "nameRequired": "Project name is required",
+      "descriptionLabel": "Description",
+      "descriptionHint": "What's this project about?"
+    },
+    "empty": {
+      "title": "No projects yet",
+      "message": "Group related test runs into a project to keep them tidy."
+    },
+    "noMatches": {
+      "title": "No matching projects",
+      "message": "Try a different name.",
+      "clearSearch": "Clear search"
+    },
+    "commands": {
+      "createFailed": "Couldn't create the project. Please try again.",
+      "createSuccess": "Project \"{name}\" created",
+      "deleteFailed": "Couldn't delete the project. Please try again.",
+      "deleteSuccess": "Deleted \"{name}\""
+    }
+  },
+  "projectDetails": {
+    "unavailable": "This project isn't available",
+    "eyebrow": "PROJECT",
+    "createdOn": "Created {date}",
+    "passRate": "PASS RATE",
+    "passRateCaption": "Of finished runs in this project",
+    "verdict": {
+      "noRuns": "No runs yet",
+      "waiting": "Waiting for results",
+      "healthy": "Looking healthy",
+      "mostlyPassing": "Mostly passing",
+      "needsAttention": "Needs attention",
+      "manyFailures": "Many failures"
+    },
+    "stats": {
+      "total": "Total",
+      "passed": "Passed",
+      "failed": "Failed",
+      "running": "Running"
+    },
+    "newRun": "New run in this project",
+    "runs": "Runs",
+    "runsEmpty": {
+      "title": "No runs in this project yet",
+      "message": "Start one with the button above."
+    },
+    "more": "More",
+    "deleteProject": "Delete project",
+    "deleteDialog": {
+      "title": "Delete \"{name}\"?",
+      "message": "This project will be removed. This can't be undone."
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all read",
+    "today": "Today",
+    "earlier": "Earlier",
+    "empty": {
+      "allCaughtUp": "You're all caught up.",
+      "noUnread": "No unread notifications.",
+      "noInvitations": "No invitations yet."
+    },
+    "filter": {
+      "all": "All",
+      "unread": "Unread",
+      "invitations": "Invitations"
+    },
+    "bell": {
+      "unread": {
+        "one": "{} unread notification",
+        "other": "{} unread notifications"
+      }
+    },
+    "popover": {
+      "close": "Close notifications",
+      "seeAll": "See all notifications",
+      "seeAllCount": "See all {count} notifications"
+    },
+    "invitation": {
+      "title": "Project invitation",
+      "body": "{inviter} invited you to {project}",
+      "someone": "Someone",
+      "accept": "Accept",
+      "decline": "Decline",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "acceptedMessage": "Invitation accepted",
+      "joinedProject": "You joined {project}",
+      "declinedMessage": "Invitation declined",
+      "failed": "Couldn't answer the invitation. Please try again."
+    },
+    "markAllReadCommand": {
+      "success": {
+        "one": "Marked {} notification as read",
+        "other": "Marked {} notifications as read"
+      },
+      "failed": "Couldn't mark notifications as read."
+    },
+    "prompt": {
+      "title": "Get notified when it finishes?",
+      "body": "Nomad can tell you when a test run is done, even if you've left the app. You can change this anytime in Settings.",
+      "notNow": "Not now",
+      "notifyMe": "Notify me"
+    },
+    "welcome": {
+      "title": "Welcome to Nomad",
+      "body": "Describe a user journey in plain words and Nomad's AI agent will test it for you. Start your first run from the Run tab."
+    },
+    "runInput": {
+      "title": "Nomad needs your input",
+      "reply": "Reply",
+      "send": "Send",
+      "skip": "Skip",
+      "answerHint": "Your answer",
+      "emailHint": "Email address",
+      "answerInApp": "Answer in app",
+      "sendFailed": "Couldn't send your answer. Check your connection and try again.",
+      "sentTitle": "Answer sent",
+      "sentBody": "Nomad is carrying on with your test.",
+      "skippedTitle": "Skipped",
+      "skippedBody": "Nomad is carrying on without it.",
+      "alreadyAnsweredTitle": "Already answered",
+      "alreadyAnsweredBody": "This question doesn't need an answer anymore.",
+      "signInTitle": "Sign in to answer",
+      "signInBody": "Open Nomad and sign in to reply."
+    }
+  },
+  "run": {
+    "header": {
+      "eyebrow": "NEW RUN",
+      "title": "Launch a\ntest run.",
+      "subtitle": "Tell Nomad where to start and what to check. It explores the rest."
+    },
+    "scope": {
+      "title": "Where should Nomad test?",
+      "subtitle": "Pick a starting point. Group the run under a project if you like.",
+      "project": "Project",
+      "optional": "optional",
+      "targetUrl": "Target URL",
+      "targets": "Targets",
+      "targetsHint": "one per role, run in order",
+      "recentlyTested": "RECENTLY TESTED"
+    },
+    "project": {
+      "none": "No project",
+      "loading": "Loading projects…",
+      "loadError": "Couldn't load projects"
+    },
+    "mode": {
+      "single": "Single URL",
+      "multiple": "Multiple roles"
+    },
+    "target": {
+      "label": "TARGET {number}",
+      "remove": "Remove target",
+      "roleHint": "Role, e.g. customer or admin",
+      "add": "Add target"
+    },
+    "story": {
+      "title": "What should it test?",
+      "subtitle": "Describe the journey in plain language, like you would to a teammate.",
+      "label": "User story",
+      "chars": {
+        "one": "{} char",
+        "other": "{} chars"
+      },
+      "hint": "e.g. User logs in, opens the dashboard and checks that their profile details are shown correctly…",
+      "inspiration": "NEED INSPIRATION?",
+      "examples": {
+        "login": {
+          "label": "Login",
+          "story": "User logs in with valid credentials, lands on the dashboard and sees their name in the header. Then logs out and is returned to the login page."
+        },
+        "signUp": {
+          "label": "Sign up",
+          "story": "New user opens the sign-up page, fills in name, email and password, submits the form and is taken to a welcome screen. An invalid email shows a clear error message."
+        },
+        "checkout": {
+          "label": "Checkout",
+          "story": "Shopper searches for a product, adds it to the cart, opens the cart, checks that the total is correct and proceeds to checkout."
+        }
+      }
+    },
+    "launch": {
+      "button": "Launch run",
+      "starting": "Starting your run…",
+      "offline": "You're offline. Connect to start a run.",
+      "ready": "Ready when you are.",
+      "needStory": "Add a user story to launch."
+    },
+    "errors": {
+      "urlMissing": "Add the URL Nomad should start from.",
+      "urlInvalid": "That doesn't look like a web address. Try something like https://your-app.com",
+      "targetUrlInvalid": "Target {number}: that doesn't look like a web address. Try something like https://your-app.com"
+    }
+  },
+  "runDetails": {
+    "titleLive": "Live run",
+    "titleReport": "Run report",
+    "runNumber": "Run #{id}",
+    "unavailable": "This run isn't available",
+    "stopDialog": {
+      "title": "Stop this run?",
+      "body": "The agent will stop after its current step. You can’t resume a stopped run.",
+      "keepRunning": "Keep running",
+      "confirm": "Stop run"
+    },
+    "controls": {
+      "resume": "Resume",
+      "pause": "Pause",
+      "stop": "Stop"
+    },
+    "steps": {
+      "title": "Steps",
+      "starting": "The agent is getting started…",
+      "none": "No steps were recorded for this run.",
+      "caption": "Step {number}",
+      "target": "target",
+      "value": "value"
+    },
+    "storyLabel": "USER STORY",
+    "screenshot": {
+      "waiting": "Waiting for the first screenshot…",
+      "none": "No screenshots for this run",
+      "unavailable": "Screenshot unavailable"
+    },
+    "recording": {
+      "watch": "Watch the recording",
+      "unavailable": "Recording not available",
+      "unavailableHint": "It may still be processing, or this run wasn't recorded."
+    },
+    "summaryTitle": "Tester analysis",
+    "input": {
+      "eyebrow": "NOMAD NEEDS YOUR INPUT",
+      "codeHint": "Enter the code",
+      "answerHint": "Type your answer",
+      "skip": "Skip",
+      "send": "Send",
+      "secretNote": "Sent only to this run so the agent can continue."
+    },
+    "banner": {
+      "waitingInputTitle": "Waiting for your input",
+      "waitingInputSubtitle": "The agent is paused until you answer below.",
+      "connectingTitle": "Connecting…",
+      "connectingSubtitle": "Opening the live feed",
+      "offlineTitle": "You're offline",
+      "offlineSubtitle": "Your test keeps running on the server. We'll reconnect when you're back online.",
+      "reconnectingTitle": "Reconnecting…",
+      "reconnectingSubtitle": "The live feed dropped. Trying again.",
+      "liveTitle": "LIVE",
+      "stepsRecorded": {
+        "one": "{} step recorded",
+        "other": "{} steps recorded"
+      },
+      "pausingTitle": "Pausing…",
+      "pausingSubtitle": "Finishing the current step",
+      "stoppingTitle": "Stopping…",
+      "stoppingSubtitle": "Cancel requested",
+      "pausedTitle": "Paused",
+      "pausedSubtitle": "Checkpoint saved",
+      "pausedResumeSubtitle": "Checkpoint saved — resume any time",
+      "disconnectedTitle": "Disconnected",
+      "disconnectedSubtitle": "The live feed dropped",
+      "errorTitle": "Live feed error",
+      "errorSubtitle": "Something went wrong",
+      "connectionFailed": "The live connection failed.",
+      "canceledTitle": "Canceled",
+      "canceledSubtitle": "Stopped before finishing",
+      "passedTitle": "PASSED",
+      "failedTitle": "FAILED",
+      "waitingAgent": "Waiting for the agent",
+      "passedCount": "{count} passed",
+      "failedCount": "{count} failed",
+      "reconnect": "Reconnect"
+    }
+  }
+}

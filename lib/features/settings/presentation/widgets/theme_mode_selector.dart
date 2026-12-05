@@ -1,3 +1,5 @@
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -64,8 +66,16 @@ class ThemeModeSelector extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          segment('Light', Icons.light_mode_rounded, ThemeMode.light),
-          segment('Dark', Icons.dark_mode_rounded, ThemeMode.dark),
+          segment(
+            context.tr(LocaleKeys.settings_themeLight),
+            Icons.light_mode_rounded,
+            ThemeMode.light,
+          ),
+          segment(
+            context.tr(LocaleKeys.settings_themeDark),
+            Icons.dark_mode_rounded,
+            ThemeMode.dark,
+          ),
         ],
       ),
     );

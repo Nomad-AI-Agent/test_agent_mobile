@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -23,7 +25,7 @@ class HistoryNoMatches extends StatelessWidget {
           Icon(Icons.search_off_rounded, size: 32.sp, color: c.textMuted),
           SizedBox(height: 12.h),
           Text(
-            'No matching runs',
+            context.tr(LocaleKeys.history_noMatches_title),
             style: TextStyle(
               fontSize: 15.sp,
               fontWeight: FontWeight.w600,
@@ -32,14 +34,14 @@ class HistoryNoMatches extends StatelessWidget {
           ),
           SizedBox(height: 4.h),
           Text(
-            'Try another search or status filter.',
+            context.tr(LocaleKeys.history_noMatches_message),
             style: TextStyle(fontSize: 13.sp, color: c.textMuted),
           ),
           SizedBox(height: 12.h),
           TextButton(
             onPressed: onClearFilters,
             child: Text(
-              'Clear filters',
+              context.tr(LocaleKeys.history_noMatches_clearFilters),
               style: TextStyle(
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w600,

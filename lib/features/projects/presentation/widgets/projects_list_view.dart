@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -41,9 +43,9 @@ class ProjectsListView extends ConsumerWidget {
       children.add(
         ProjectsEmptyState(
           icon: Icons.create_new_folder_outlined,
-          title: 'No projects yet',
-          message: 'Group related test runs into a project to keep them tidy.',
-          actionLabel: 'Create project',
+          title: context.tr(LocaleKeys.projects_empty_title),
+          message: context.tr(LocaleKeys.projects_empty_message),
+          actionLabel: context.tr(LocaleKeys.projects_createProject),
           onAction: () => showCreateProjectSheet(context),
         ),
       );
@@ -51,9 +53,9 @@ class ProjectsListView extends ConsumerWidget {
       children.add(
         ProjectsEmptyState(
           icon: Icons.search_off_rounded,
-          title: 'No matching projects',
-          message: 'Try a different name.',
-          actionLabel: 'Clear search',
+          title: context.tr(LocaleKeys.projects_noMatches_title),
+          message: context.tr(LocaleKeys.projects_noMatches_message),
+          actionLabel: context.tr(LocaleKeys.projects_noMatches_clearSearch),
           onAction: onClearSearch,
         ),
       );

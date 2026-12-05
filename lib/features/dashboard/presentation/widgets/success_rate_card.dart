@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -36,7 +38,7 @@ class SuccessRateCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'SUCCESS RATE',
+                  context.tr(LocaleKeys.dashboard_successRate),
                   style: TextStyle(
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w600,
@@ -46,7 +48,7 @@ class SuccessRateCard extends StatelessWidget {
                 ),
                 SizedBox(height: 6.h),
                 Text(
-                  _headline(fraction),
+                  context.tr(_headlineKey(fraction)),
                   style: TextStyle(
                     fontFamily: 'Newsreader',
                     fontSize: 20.sp,
@@ -56,7 +58,7 @@ class SuccessRateCard extends StatelessWidget {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  'Across $totalRuns test execution${totalRuns == 1 ? '' : 's'}',
+                  context.plural(LocaleKeys.dashboard_acrossRuns, totalRuns),
                   style: TextStyle(fontSize: 13.sp, color: c.textSecondary),
                 ),
               ],
@@ -67,11 +69,11 @@ class SuccessRateCard extends StatelessWidget {
     );
   }
 
-  String _headline(double f) {
-    if (totalRuns == 0) return 'No runs yet';
-    if (f >= 0.9) return 'Looking healthy';
-    if (f >= 0.7) return 'Mostly passing';
-    if (f >= 0.5) return 'Needs attention';
-    return 'Many failures';
+  String _headlineKey(double f) {
+    if (totalRuns == 0) return LocaleKeys.dashboard_verdict_noRuns;
+    if (f >= 0.9) return LocaleKeys.dashboard_verdict_healthy;
+    if (f >= 0.7) return LocaleKeys.dashboard_verdict_mostlyPassing;
+    if (f >= 0.5) return LocaleKeys.dashboard_verdict_needsAttention;
+    return LocaleKeys.dashboard_verdict_manyFailures;
   }
 }

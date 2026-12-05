@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -17,16 +19,18 @@ class StorySection extends StatelessWidget {
     final c = context.colors;
     return RunStepCard(
       step: 2,
-      title: 'What should it test?',
-      subtitle:
-          'Describe the journey in plain language, like you would to a teammate.',
+      title: context.tr(LocaleKeys.run_story_title),
+      subtitle: context.tr(LocaleKeys.run_story_subtitle),
       children: [
         RunFieldLabel(
-          'User story',
+          context.tr(LocaleKeys.run_story_label),
           trailing: ValueListenableBuilder<TextEditingValue>(
             valueListenable: controller,
             builder: (context, value, _) => Text(
-              '${value.text.trim().length} chars',
+              context.plural(
+                LocaleKeys.run_story_chars,
+                value.text.trim().length,
+              ),
               style: TextStyle(fontSize: 11.sp, color: c.textMuted),
             ),
           ),
@@ -39,9 +43,7 @@ class StorySection extends StatelessWidget {
           style: TextStyle(fontSize: 14.sp, height: 1.5, color: c.textPrimary),
           decoration: runInputDecoration(
             context,
-            hint:
-                'e.g. User logs in, opens the dashboard and checks that their '
-                'profile details are shown correctly…',
+            hint: context.tr(LocaleKeys.run_story_hint),
           ),
         ),
         SizedBox(height: 14.h),

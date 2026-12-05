@@ -1,12 +1,15 @@
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 import 'package:test_agent_mobile/features/settings/presentation/widgets/notification_settings_tile.dart';
 import 'package:test_agent_mobile/features/settings/presentation/widgets/settings_header.dart';
 import 'package:test_agent_mobile/features/settings/presentation/widgets/settings_section.dart';
+import 'package:test_agent_mobile/features/settings/presentation/widgets/language_selector.dart';
 import 'package:test_agent_mobile/features/settings/presentation/widgets/theme_mode_selector.dart';
 
-/// Settings tab. Starts with appearance; more sections will be added here.
+/// Settings tab: appearance, language and notifications.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -23,10 +26,10 @@ class SettingsScreen extends StatelessWidget {
             const SettingsHeader(),
             SizedBox(height: 28.h),
             SettingsSection(
-              title: 'Appearance',
+              title: context.tr(LocaleKeys.settings_appearance),
               children: [
                 Text(
-                  'Theme',
+                  context.tr(LocaleKeys.settings_theme),
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
@@ -35,22 +38,38 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  'Choose how Nomad looks on this device.',
+                  context.tr(LocaleKeys.settings_themeSubtitle),
                   style: TextStyle(fontSize: 12.sp, color: c.textMuted),
                 ),
                 SizedBox(height: 14.h),
                 const ThemeModeSelector(),
+                SizedBox(height: 22.h),
+                Text(
+                  context.tr(LocaleKeys.settings_language),
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: c.textPrimary,
+                  ),
+                ),
+                SizedBox(height: 4.h),
+                Text(
+                  context.tr(LocaleKeys.settings_languageSubtitle),
+                  style: TextStyle(fontSize: 12.sp, color: c.textMuted),
+                ),
+                SizedBox(height: 14.h),
+                const LanguageSelector(),
               ],
             ),
             SizedBox(height: 20.h),
-            const SettingsSection(
-              title: 'Notifications',
-              children: [NotificationSettingsTile()],
+            SettingsSection(
+              title: context.tr(LocaleKeys.settings_notifications),
+              children: const [NotificationSettingsTile()],
             ),
             SizedBox(height: 20.h),
             Center(
               child: Text(
-                'More settings are on the way.',
+                context.tr(LocaleKeys.settings_moreComing),
                 style: TextStyle(fontSize: 12.sp, color: c.textMuted),
               ),
             ),

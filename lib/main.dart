@@ -1,12 +1,14 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:test_agent_mobile/app/app.dart';
 import 'package:test_agent_mobile/app/app_overrides.dart';
+import 'package:test_agent_mobile/app/app_locales.dart';
 import 'package:test_agent_mobile/app/finished_runs_watcher.dart';
 import 'package:test_agent_mobile/app/notification_taps.dart';
 import 'package:test_agent_mobile/app/push_session_sync.dart';
@@ -17,6 +19,7 @@ import 'package:test_agent_mobile/firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
   final sharedPreferences = await SharedPreferences.getInstance();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
@@ -45,6 +48,17 @@ Future<void> main() async {
   );
 
   runApp(
-    UncontrolledProviderScope(container: container, child: const NomadApp()),
+    EasyLocalization(
+      supportedLocales: AppLocales.supported,
+      fallbackLocale: AppLocales.english,
+      path: AppLocales.path,
+      useOnlyLangCode: true,
+      // Real plural rules: Arabic needs its few/many forms (3–10, 11–99).
+      ignorePluralRules: false,
+      child: UncontrolledProviderScope(
+        container: container,
+        child: const NomadApp(),
+      ),
+    ),
   );
 }

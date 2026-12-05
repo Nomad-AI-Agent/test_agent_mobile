@@ -22,6 +22,8 @@ class TargetUrlInput extends StatelessWidget {
       onChanged: onChanged,
       keyboardType: TextInputType.url,
       autocorrect: false,
+      // URLs read left to right, even in RTL layouts.
+      textDirection: TextDirection.ltr,
       style: TextStyle(fontSize: 14.sp, color: context.colors.textPrimary),
       decoration: runInputDecoration(
         context,

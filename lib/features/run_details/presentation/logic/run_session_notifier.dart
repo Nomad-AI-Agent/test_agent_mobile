@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,6 +16,7 @@ import 'package:test_agent_mobile/shared/runs/domain/commands/run_commands.dart'
 import 'package:test_agent_mobile/shared/runs/data/models/runs/latest_run_model.dart';
 import 'package:test_agent_mobile/shared/runs/domain/entity/run_status.dart';
 import 'package:test_agent_mobile/shared/runs/presentation/run_provider.dart';
+import 'package:test_agent_mobile/shared/runs/presentation/runs_revision_provider.dart';
 import 'package:test_agent_mobile/features/run_details/domain/run_session_state.dart';
 
 /// Loads one run and, while it's active, follows its live event stream.
@@ -49,6 +52,10 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
   Timer? _unknownEventReload;
 
   RunSessionState get _s => state.requireValue;
+
+  /// Seen running here, so its finish is news to the other screens (an
+  /// already-finished run opened from history isn't).
+  bool _wasActive = false;
 
   /// The question the user last answered (ignored if the stream replays it).
   RunInputRequestModel? _answered;
@@ -276,7 +283,8 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
         state = AsyncData(
           _s.copyWith(
             streamError: () =>
-                data['message']?.toString() ?? 'The live connection failed.',
+                data['message']?.toString() ??
+                LocaleKeys.runDetails_banner_connectionFailed.tr(),
           ),
         );
         _closeStream(LiveStatus.error);
@@ -347,7 +355,12 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
     // The user is looking at the result: no "finished" notification needed.
     if (run.effectiveStatus.isFinished) {
       ref.read(watchedRunsStoreProvider).unwatch(runId);
+      // Dashboard, history and projects pick up the result.
+      if (_wasActive) {
+        ref.read(runsRevisionProvider.notifier).runFinished(runId);
+      }
     }
+    if (run.isActive) _wasActive = true;
     if (run.shouldStream && _sub == null) _openStream();
 
     final paused = run.effectiveStatus == RunStatus.paused;

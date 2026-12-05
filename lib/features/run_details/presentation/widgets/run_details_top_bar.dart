@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -20,7 +22,7 @@ class RunDetailsTopBar extends StatelessWidget {
     final c = context.colors;
     final shortId = runId.length > 8 ? runId.substring(0, 8) : runId;
     return Padding(
-      padding: EdgeInsets.fromLTRB(16.w, 12.h, 20.w, 4.h),
+      padding: EdgeInsetsDirectional.fromSTEB(16.w, 12.h, 20.w, 4.h),
       child: Row(
         children: [
           SizedBox(
@@ -35,6 +37,7 @@ class RunDetailsTopBar extends StatelessWidget {
               ),
               child: Icon(
                 Icons.arrow_back_rounded,
+                semanticLabel: context.tr(LocaleKeys.common_back),
                 size: 18.sp,
                 color: c.textPrimary,
               ),
@@ -55,7 +58,10 @@ class RunDetailsTopBar extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'Run #$shortId',
+                  context.tr(
+                    LocaleKeys.runDetails_runNumber,
+                    namedArgs: {'id': shortId},
+                  ),
                   style: TextStyle(
                     fontSize: 11.sp,
                     letterSpacing: 0.4,

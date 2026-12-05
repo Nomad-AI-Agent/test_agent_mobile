@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -24,11 +25,12 @@ class NavBarItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final label = context.tr(data.labelKey);
 
     return Semantics(
       button: true,
       selected: isActive,
-      label: data.label,
+      label: label,
       child: GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
@@ -57,7 +59,11 @@ class NavBarItem extends StatelessWidget {
                     ),
                   ),
                   if (data.showLiveDot && !isActive)
-                    Positioned(top: -6.h, right: -7.w, child: const LiveDot()),
+                    PositionedDirectional(
+                      top: -6.h,
+                      end: -7.w,
+                      child: const LiveDot(),
+                    ),
                 ],
               ),
               // Label slides open on the active tab.
@@ -66,9 +72,9 @@ class NavBarItem extends StatelessWidget {
                 curve: _curve,
                 child: isActive
                     ? Padding(
-                        padding: EdgeInsets.only(left: 8.w),
+                        padding: EdgeInsetsDirectional.only(start: 8.w),
                         child: Text(
-                          data.label,
+                          label,
                           maxLines: 1,
                           style: TextStyle(
                             fontSize: 13.sp,

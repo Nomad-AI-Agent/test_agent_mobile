@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:test_agent_mobile/core/data/command/app_command.dart';
 import 'package:test_agent_mobile/shared/runs/domain/repo/run_repo.dart';
 
@@ -21,7 +23,7 @@ class StartRunCommand extends AppCommand<String> {
   String get key => 'start_run';
 
   @override
-  String get failureMessage => "Couldn't start the run.";
+  String get failureMessage => LocaleKeys.shared_runs_startFailed.tr();
 
   @override
   Future<String> execute() => _repo.createRun(
@@ -42,7 +44,7 @@ class PauseRunCommand extends AppCommand<void> {
   String get key => 'pause_run:$runId';
 
   @override
-  String get failureMessage => "Couldn't pause the run.";
+  String get failureMessage => LocaleKeys.shared_runs_pauseFailed.tr();
 
   @override
   Future<void> execute() => _repo.pauseRun(runId);
@@ -58,7 +60,7 @@ class ResumeRunCommand extends AppCommand<void> {
   String get key => 'resume_run:$runId';
 
   @override
-  String get failureMessage => "Couldn't resume the run.";
+  String get failureMessage => LocaleKeys.shared_runs_resumeFailed.tr();
 
   @override
   Future<void> execute() => _repo.resumeRun(runId);
@@ -74,7 +76,7 @@ class CancelRunCommand extends AppCommand<void> {
   String get key => 'cancel_run:$runId';
 
   @override
-  String get failureMessage => "Couldn't stop the run.";
+  String get failureMessage => LocaleKeys.shared_runs_stopFailed.tr();
 
   @override
   Future<void> execute() => _repo.cancelRun(runId);
@@ -95,7 +97,7 @@ class SubmitRunInputCommand extends AppCommand<void> {
   String get key => 'run_input:$runId';
 
   @override
-  String get failureMessage => "Couldn't send your answer. Please try again.";
+  String get failureMessage => LocaleKeys.shared_runs_inputFailed.tr();
 
   @override
   Future<void> execute() => _repo.submitRunInput(runId, value);

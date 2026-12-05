@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -71,9 +73,11 @@ class DashboardScreen extends ConsumerWidget {
                   ),
                   SizedBox(height: 28.h),
                   SectionTitle(
-                    title: 'Recent runs',
+                    title: context.tr(LocaleKeys.dashboard_recentRuns),
                     count: runs.length,
-                    actionLabel: runs.isEmpty ? null : 'See all',
+                    actionLabel: runs.isEmpty
+                        ? null
+                        : context.tr(LocaleKeys.dashboard_seeAll),
                     onAction: () => context.push(Routes.history),
                   ),
                   SizedBox(height: 12.h),

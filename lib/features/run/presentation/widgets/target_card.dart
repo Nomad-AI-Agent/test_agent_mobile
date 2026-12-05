@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -58,7 +60,10 @@ class _TargetCardState extends State<TargetCard> {
           Row(
             children: [
               Text(
-                'TARGET ${index + 1}',
+                context.tr(
+                  LocaleKeys.run_target_label,
+                  namedArgs: {'number': '${index + 1}'},
+                ),
                 style: TextStyle(
                   fontSize: 10.sp,
                   fontWeight: FontWeight.w700,
@@ -71,7 +76,7 @@ class _TargetCardState extends State<TargetCard> {
                 IconButton(
                   onPressed: onRemove,
                   visualDensity: VisualDensity.compact,
-                  tooltip: 'Remove target',
+                  tooltip: context.tr(LocaleKeys.run_target_remove),
                   icon: Icon(
                     Icons.close_rounded,
                     size: 18.sp,
@@ -90,7 +95,7 @@ class _TargetCardState extends State<TargetCard> {
             style: TextStyle(fontSize: 14.sp, color: c.textPrimary),
             decoration: runInputDecoration(
               context,
-              hint: 'Role, e.g. customer or admin',
+              hint: context.tr(LocaleKeys.run_target_roleHint),
               icon: Icons.badge_outlined,
             ),
           ),

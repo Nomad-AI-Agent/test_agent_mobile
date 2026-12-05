@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -6,11 +8,24 @@ import 'package:test_agent_mobile/features/onboarding/presentation/widgets/illus
 class ExploreIllustration extends StatelessWidget {
   const ExploreIllustration({super.key});
 
+  /// (icon, label translation key, done)
   static const _steps = [
-    (Icons.home_outlined, 'Open home page', true),
-    (Icons.person_add_alt_1_outlined, 'Fill sign-up form', true),
-    (Icons.shopping_cart_outlined, 'Add item to cart', true),
-    (Icons.credit_card_outlined, 'Checkout', false),
+    (Icons.home_outlined, LocaleKeys.onboarding_illustration_openHome, true),
+    (
+      Icons.person_add_alt_1_outlined,
+      LocaleKeys.onboarding_illustration_fillSignUp,
+      true,
+    ),
+    (
+      Icons.shopping_cart_outlined,
+      LocaleKeys.onboarding_illustration_addToCart,
+      true,
+    ),
+    (
+      Icons.credit_card_outlined,
+      LocaleKeys.onboarding_illustration_checkout,
+      false,
+    ),
   ];
 
   @override
@@ -77,7 +92,7 @@ class ExploreIllustration extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: Text(
-                                  _steps[i].$2,
+                                  context.tr(_steps[i].$2),
                                   style: TextStyle(
                                     fontSize: 13.sp,
                                     fontWeight: FontWeight.w500,

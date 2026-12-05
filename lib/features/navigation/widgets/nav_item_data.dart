@@ -1,9 +1,12 @@
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:material_ui/material_ui.dart';
 
 class NavItemData {
   final IconData icon;
   final IconData activeIcon;
-  final String label;
+
+  /// Translation key of the tab's label.
+  final String labelKey;
 
   /// Shows the pulsing "agent ready" dot when this tab isn't selected.
   final bool showLiveDot;
@@ -11,7 +14,7 @@ class NavItemData {
   const NavItemData({
     required this.icon,
     required this.activeIcon,
-    required this.label,
+    required this.labelKey,
     this.showLiveDot = false,
   });
 }
@@ -21,22 +24,22 @@ const List<NavItemData> navItems = [
   NavItemData(
     icon: Icons.space_dashboard_outlined,
     activeIcon: Icons.space_dashboard_rounded,
-    label: 'Dashboard',
+    labelKey: LocaleKeys.nav_dashboard,
   ),
   NavItemData(
     icon: Icons.play_circle_outline_rounded,
     activeIcon: Icons.play_circle_rounded,
-    label: 'Run',
+    labelKey: LocaleKeys.nav_run,
     showLiveDot: true,
   ),
   NavItemData(
     icon: Icons.folder_outlined,
     activeIcon: Icons.folder_rounded,
-    label: 'Projects',
+    labelKey: LocaleKeys.nav_projects,
   ),
   NavItemData(
     icon: Icons.settings_outlined,
     activeIcon: Icons.settings_rounded,
-    label: 'Settings',
+    labelKey: LocaleKeys.nav_settings,
   ),
 ];

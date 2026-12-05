@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/features/dashboard/presentation/widgets/stat_tile.dart';
@@ -23,7 +25,7 @@ class StatsRow extends StatelessWidget {
           child: StatTile(
             icon: Icons.bolt_rounded,
             value: '$totalRuns',
-            label: 'Total runs',
+            label: context.tr(LocaleKeys.dashboard_stats_totalRuns),
           ),
         ),
         SizedBox(width: 10.w),
@@ -31,7 +33,7 @@ class StatsRow extends StatelessWidget {
           child: StatTile(
             icon: Icons.schedule_rounded,
             value: '$runsLast24h',
-            label: 'Last 24h',
+            label: context.tr(LocaleKeys.dashboard_stats_last24h),
           ),
         ),
         SizedBox(width: 10.w),
@@ -39,7 +41,7 @@ class StatsRow extends StatelessWidget {
           child: StatTile(
             icon: Icons.timer_outlined,
             value: avgDuration,
-            label: 'Avg duration',
+            label: context.tr(LocaleKeys.dashboard_stats_avgDuration),
           ),
         ),
       ],

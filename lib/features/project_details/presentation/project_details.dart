@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -77,7 +79,9 @@ class _ProjectDetailsState extends ConsumerState<ProjectDetails> {
 
     final Widget body;
     if (project == null && UnavailableView.matches(projectAsync.error)) {
-      body = const UnavailableView(title: "This project isn't available");
+      body = UnavailableView(
+        title: context.tr(LocaleKeys.projectDetails_unavailable),
+      );
     } else if (project == null && projectAsync.hasError) {
       body = ErrorStateView(
         error: projectAsync.error!,

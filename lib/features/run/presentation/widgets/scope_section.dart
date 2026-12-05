@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -54,11 +56,13 @@ class ScopeSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return RunStepCard(
       step: 1,
-      title: 'Where should Nomad test?',
-      subtitle:
-          'Pick a starting point. Group the run under a project if you like.',
+      title: context.tr(LocaleKeys.run_scope_title),
+      subtitle: context.tr(LocaleKeys.run_scope_subtitle),
       children: [
-        const RunFieldLabel('Project', suffix: 'optional'),
+        RunFieldLabel(
+          context.tr(LocaleKeys.run_scope_project),
+          suffix: context.tr(LocaleKeys.run_scope_optional),
+        ),
         projectsAsync.when(
           data: (result) => ProjectSelector(
             // Rebuild when the project is set from outside (e.g. project details).
@@ -92,7 +96,7 @@ class ScopeSection extends StatelessWidget {
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const RunFieldLabel('Target URL'),
+                    RunFieldLabel(context.tr(LocaleKeys.run_scope_targetUrl)),
                     TargetUrlInput(controller: urlController),
                     SizedBox(height: 14.h),
                     RecentUrls(

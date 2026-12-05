@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/common/auth_header.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/common/auth_scaffold.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/register/register_form.dart';
@@ -42,10 +44,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     super.dispose();
   }
 
-  String _mapErrorToMessage(Object error) {
+  String _mapErrorToMessage(BuildContext context, Object error) {
     // Show the server's reason (e.g. "Email already registered") when we have it.
     if (error is ApiException && error.message.isNotEmpty) return error.message;
-    return 'Registration failed. Please try again.';
+    return context.tr(LocaleKeys.auth_register_failed);
   }
 
   @override
@@ -56,7 +58,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           context.pop();
         },
         error: (error, stackTrace) {
-          AppSnackBar.show(_mapErrorToMessage(error), tone: SnackTone.error);
+          AppSnackBar.show(
+            _mapErrorToMessage(context, error),
+            tone: SnackTone.error,
+          );
         },
       );
     });
@@ -65,11 +70,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       onBack: () => context.pop(),
       children: [
         SizedBox(height: 16.h),
-        const AuthHeader(
-          eyebrow: 'GET STARTED',
-          title: 'Create your\naccount',
-          description:
-              'Start testing your product like a real user, in minutes.',
+        AuthHeader(
+          eyebrow: context.tr(LocaleKeys.auth_register_eyebrow),
+          title: context.tr(LocaleKeys.auth_register_title),
+          description: context.tr(LocaleKeys.auth_register_description),
         ),
         SizedBox(height: 28.h),
         RegisterForm(

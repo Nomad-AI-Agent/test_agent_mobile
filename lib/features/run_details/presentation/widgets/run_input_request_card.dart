@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -85,7 +87,7 @@ class _RunInputRequestCardState extends ConsumerState<RunInputRequestCard> {
                 Icon(Icons.keyboard_alt_outlined, size: 18.sp, color: c.warn),
                 SizedBox(width: 8.w),
                 Text(
-                  'NOMAD NEEDS YOUR INPUT',
+                  context.tr(LocaleKeys.runDetails_input_eyebrow),
                   style: TextStyle(
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w700,
@@ -144,8 +146,8 @@ class _RunInputRequestCardState extends ConsumerState<RunInputRequestCard> {
                 hintText: request.isSecret
                     ? '••••••••'
                     : request.isOneTimeCode
-                    ? 'Enter the code'
-                    : 'Type your answer',
+                    ? context.tr(LocaleKeys.runDetails_input_codeHint)
+                    : context.tr(LocaleKeys.runDetails_input_answerHint),
                 hintStyle: TextStyle(fontSize: 15.sp, color: c.textMuted),
                 filled: true,
                 fillColor: c.surface,
@@ -176,7 +178,7 @@ class _RunInputRequestCardState extends ConsumerState<RunInputRequestCard> {
                 TextButton(
                   onPressed: busy ? null : () => widget.onSubmit(''),
                   child: Text(
-                    'Skip',
+                    context.tr(LocaleKeys.runDetails_input_skip),
                     style: TextStyle(fontSize: 13.sp, color: c.textSecondary),
                   ),
                 ),
@@ -208,7 +210,7 @@ class _RunInputRequestCardState extends ConsumerState<RunInputRequestCard> {
                             )
                           : Icon(Icons.send_rounded, size: 16.sp),
                       label: Text(
-                        'Send',
+                        context.tr(LocaleKeys.runDetails_input_send),
                         style: TextStyle(
                           fontSize: 14.sp,
                           fontWeight: FontWeight.w600,
@@ -222,7 +224,7 @@ class _RunInputRequestCardState extends ConsumerState<RunInputRequestCard> {
             if (request.isSecret) ...[
               SizedBox(height: 6.h),
               Text(
-                'Sent only to this run so the agent can continue.',
+                context.tr(LocaleKeys.runDetails_input_secretNote),
                 style: TextStyle(fontSize: 11.sp, color: c.textMuted),
               ),
             ],

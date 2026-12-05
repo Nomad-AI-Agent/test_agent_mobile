@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/network/errors/api_error_model.dart';
 import 'package:test_agent_mobile/core/network/errors/api_exception.dart';
@@ -60,12 +62,12 @@ class _ErrorStateViewState extends State<ErrorStateView>
     if (widget.error is ApiException) {
       final apiError = (widget.error as ApiException).error;
       icon = apiError.type.icon;
-      title = _titleFor(apiError.type);
+      title = context.tr(_titleFor(apiError.type));
       message = apiError.message;
     } else {
       icon = Icons.error_outline_rounded;
-      title = 'Something went wrong';
-      message = 'Please try again in a moment.';
+      title = context.tr(LocaleKeys.errors_titles_generic);
+      message = context.tr(LocaleKeys.errors_tryAgainShortly);
     }
 
     return Center(
@@ -126,7 +128,7 @@ class _ErrorStateViewState extends State<ErrorStateView>
                           vertical: 14,
                         ),
                         child: Text(
-                          'Retry',
+                          context.tr(LocaleKeys.common_retry),
                           style: TextStyle(
                             color: AppColors.onSurface(brightness),
                             fontWeight: FontWeight.w600,
@@ -145,25 +147,26 @@ class _ErrorStateViewState extends State<ErrorStateView>
     );
   }
 
+  /// The translation key of the title for [type].
   String _titleFor(ApiErrorType type) {
     switch (type) {
       case ApiErrorType.connectionError:
       case ApiErrorType.connectionTimeout:
-        return 'No connection';
+        return LocaleKeys.errors_titles_noConnection;
       case ApiErrorType.sendTimeout:
       case ApiErrorType.receiveTimeout:
       case ApiErrorType.transformTimeout:
-        return 'Taking longer than expected';
+        return LocaleKeys.errors_titles_slow;
       case ApiErrorType.badCertificate:
-        return 'Connection not secure';
+        return LocaleKeys.errors_titles_notSecure;
       case ApiErrorType.badResponse:
-        return 'Couldn\'t load this';
+        return LocaleKeys.errors_titles_badResponse;
       case ApiErrorType.cancel:
-        return 'Request cancelled';
+        return LocaleKeys.errors_titles_cancelled;
       case ApiErrorType.parsingError:
       case ApiErrorType.unknown:
       case ApiErrorType.defaultError:
-        return 'Something went wrong';
+        return LocaleKeys.errors_titles_generic;
     }
   }
 }

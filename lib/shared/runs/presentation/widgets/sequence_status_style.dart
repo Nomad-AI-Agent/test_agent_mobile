@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 import 'package:test_agent_mobile/shared/runs/domain/entity/sequence_item.dart';
@@ -23,25 +25,25 @@ class SequenceStatusStyle {
         c.pass,
         c.passDim,
         Icons.check_rounded,
-        'PASS',
+        context.tr(LocaleKeys.shared_status_pass),
       ),
       SequenceStatus.fail => SequenceStatusStyle._(
         c.fail,
         c.failDim,
         Icons.close_rounded,
-        'FAIL',
+        context.tr(LocaleKeys.shared_status_fail),
       ),
       SequenceStatus.running => SequenceStatusStyle._(
         c.warn,
         c.warnDim,
         Icons.autorenew_rounded,
-        'RUNNING',
+        context.tr(LocaleKeys.shared_status_running),
       ),
       SequenceStatus.canceled => SequenceStatusStyle._(
         c.warn,
         c.warnDim,
         Icons.block_rounded,
-        'CANCELED',
+        context.tr(LocaleKeys.shared_status_canceled),
       ),
     };
   }

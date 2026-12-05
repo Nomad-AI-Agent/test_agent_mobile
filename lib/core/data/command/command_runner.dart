@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'dart:developer';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,8 +46,7 @@ class CommandRunner extends Notifier<Set<String>> {
   Future<CommandResult<void>> undo(UndoableCommand<Object?> command) =>
       run(_UndoCommand(command));
 
-  static const offlineMessage =
-      "You're offline. Connect to the internet and try again.";
+  static String get offlineMessage => LocaleKeys.errors_offline.tr();
 
   /// The server's reason when there is one, else [fallback].
   static String messageFor(Object error, String fallback) =>
@@ -64,7 +65,7 @@ class _UndoCommand extends AppCommand<void> {
   String get key => 'undo:${original.key}';
 
   @override
-  String get failureMessage => "Couldn't undo that.";
+  String get failureMessage => LocaleKeys.core_undoFailed.tr();
 
   @override
   bool get requiresNetwork => original.requiresNetwork;

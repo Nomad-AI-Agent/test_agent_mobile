@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'dart:async';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -175,9 +177,9 @@ class _AppSearchFieldState extends State<AppSearchField>
             child: hasText
                 ? Padding(
                     key: const ValueKey('clear'),
-                    padding: EdgeInsets.only(right: 8.w),
+                    padding: EdgeInsetsDirectional.only(end: 8.w),
                     child: Tooltip(
-                      message: 'Clear',
+                      message: context.tr(LocaleKeys.common_clear),
                       child: Material(
                         color: c.surfaceContainerHighest,
                         shape: const CircleBorder(),

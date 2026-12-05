@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -28,7 +30,7 @@ class ReportIllustration extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'Run report',
+                    context.tr(LocaleKeys.onboarding_illustration_runReport),
                     style: TextStyle(
                       fontFamily: 'Newsreader',
                       fontSize: 17.sp,
@@ -43,11 +45,27 @@ class ReportIllustration extends StatelessWidget {
               SizedBox(height: 12.h),
               Row(
                 children: [
-                  ReportStat(value: '18', label: 'Passed', color: c.pass),
+                  ReportStat(
+                    value: '18',
+                    label: context.tr(
+                      LocaleKeys.onboarding_illustration_passed,
+                    ),
+                    color: c.pass,
+                  ),
                   SizedBox(width: 8.w),
-                  ReportStat(value: '2', label: 'Failed', color: c.fail),
+                  ReportStat(
+                    value: '2',
+                    label: context.tr(
+                      LocaleKeys.onboarding_illustration_failed,
+                    ),
+                    color: c.fail,
+                  ),
                   SizedBox(width: 8.w),
-                  ReportStat(value: '24', label: 'Shots', color: c.textPrimary),
+                  ReportStat(
+                    value: '24',
+                    label: context.tr(LocaleKeys.onboarding_illustration_shots),
+                    color: c.textPrimary,
+                  ),
                 ],
               ),
               SizedBox(height: 12.h),
@@ -68,7 +86,10 @@ class ReportIllustration extends StatelessWidget {
                       '✗ assert    total = \$42.00',
                       style: mono.copyWith(color: c.fail),
                     ),
-                    Text('  screenshot saved · 0:31', style: mono),
+                    Text(
+                      '  ${context.tr(LocaleKeys.onboarding_illustration_screenshotSaved)} · 0:31',
+                      style: mono,
+                    ),
                   ],
                 ),
               ),

@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -33,10 +35,13 @@ class ProjectsSummary extends StatelessWidget {
         children: [
           item(
             Icons.folder_outlined,
-            '$projects project${projects == 1 ? '' : 's'}',
+            context.plural(LocaleKeys.projects_projectsCount, projects),
           ),
           SizedBox(width: 16.w),
-          item(Icons.bolt_rounded, '$runs run${runs == 1 ? '' : 's'}'),
+          item(
+            Icons.bolt_rounded,
+            context.plural(LocaleKeys.projects_runsCount, runs),
+          ),
         ],
       ),
     );

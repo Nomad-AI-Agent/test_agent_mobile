@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,7 +18,9 @@ class NotificationBell extends ConsumerWidget {
     final unread = ref.watch(unreadNotificationsCountProvider);
 
     return Tooltip(
-      message: unread == 0 ? 'Notifications' : '$unread unread notifications',
+      message: unread == 0
+          ? context.tr(LocaleKeys.notifications_title)
+          : context.plural(LocaleKeys.notifications_bell_unread, unread),
       child: InkWell(
         borderRadius: BorderRadius.circular(6.r),
         onTap: () {
@@ -41,9 +45,9 @@ class NotificationBell extends ConsumerWidget {
                 color: c.textSecondary,
               ),
             ),
-            Positioned(
+            PositionedDirectional(
               top: -7.h,
-              right: -7.w,
+              end: -7.w,
               child: NotificationBadge(count: unread),
             ),
           ],

@@ -1,3 +1,5 @@
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
+import 'package:test_agent_mobile/features/notifications/data/notification_text.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:test_agent_mobile/features/notifications/data/mapper/remote_message_mapper.dart';
@@ -22,10 +24,13 @@ class WelcomeNotification {
   /// in isn't a first sign-in.
   static const _prefix = 'welcomed_v1:';
 
-  static const title = 'Welcome to Nomad';
-  static const body =
-      "Describe a user journey in plain words and Nomad's AI agent will test "
-      'it for you. Start your first run from the Run tab.';
+  static String get title =>
+      trOrEnglish(LocaleKeys.notifications_welcome_title, 'Welcome to Nomad');
+  static String get body => trOrEnglish(
+    LocaleKeys.notifications_welcome_body,
+    "Describe a user journey in plain words and Nomad's AI agent will test "
+    'it for you. Start your first run from the Run tab.',
+  );
 
   /// The account is stored as a hash, not the email itself.
   static String _keyFor(String account) =>
@@ -42,7 +47,7 @@ class WelcomeNotification {
 
     final message = RemoteMessage(
       data: {'type': 'welcome', 'notification_id': key},
-      notification: const RemoteNotification(title: title, body: body),
+      notification: RemoteNotification(title: title, body: body),
       sentTime: DateTime.now(),
     );
     await repo.add(message.toAppNotification());

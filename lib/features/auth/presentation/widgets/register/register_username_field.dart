@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/features/auth/presentation/widgets/common/auth_text_field.dart';
 
@@ -6,20 +8,24 @@ class RegisterUsernameField extends StatelessWidget {
 
   const RegisterUsernameField({super.key, required this.controller});
 
-  String? _validate(String? value) {
-    if (value == null || value.trim().isEmpty) return 'Username is required';
-    if (value.trim().length < 3) return 'Username is too short';
+  String? _validate(BuildContext context, String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return context.tr(LocaleKeys.auth_validation_usernameRequired);
+    }
+    if (value.trim().length < 3) {
+      return context.tr(LocaleKeys.auth_validation_usernameTooShort);
+    }
     return null;
   }
 
   @override
   Widget build(BuildContext context) {
     return AuthTextField(
-      label: 'Username',
-      hint: 'janedoe',
+      label: context.tr(LocaleKeys.auth_fields_username_label),
+      hint: context.tr(LocaleKeys.auth_fields_username_hint),
       icon: Icons.alternate_email_rounded,
       controller: controller,
-      validator: _validate,
+      validator: (value) => _validate(context, value),
       autofillHints: const [AutofillHints.newUsername],
     );
   }

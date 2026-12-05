@@ -1,4 +1,6 @@
 // lib/features/run/presentation/providers/run_form_notifier.dart
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:test_agent_mobile/shared/runs/data/watched_runs_store.dart';
@@ -73,23 +75,21 @@ class RunFormNotifier extends Notifier<RunFormState> {
         : <({String url, String? role})>[];
 
     if (state.multiRoleEnabled ? targets.isEmpty : url.isEmpty) {
-      throw const RunFormException('Add the URL Nomad should start from.');
+      throw RunFormException(LocaleKeys.run_errors_urlMissing.tr());
     }
     // Catch typos here, with a clear message, instead of a vague server error.
     if (state.multiRoleEnabled) {
       for (var i = 0; i < targets.length; i++) {
         if (!isValidWebUrl(targets[i].url)) {
           throw RunFormException(
-            'Target ${i + 1}: that doesn\'t look like a web address. '
-            'Try something like https://your-app.com',
+            LocaleKeys.run_errors_targetUrlInvalid.tr(
+              namedArgs: {'number': '${i + 1}'},
+            ),
           );
         }
       }
     } else if (!isValidWebUrl(url)) {
-      throw const RunFormException(
-        "That doesn't look like a web address. "
-        'Try something like https://your-app.com',
-      );
+      throw RunFormException(LocaleKeys.run_errors_urlInvalid.tr());
     }
 
     state = state.copyWith(isSubmitting: true);

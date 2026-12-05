@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/features/run/data/models/target_row.dart';
@@ -25,7 +27,10 @@ class MultiTargetSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const RunFieldLabel('Targets', suffix: 'one per role, run in order'),
+        RunFieldLabel(
+          context.tr(LocaleKeys.run_scope_targets),
+          suffix: context.tr(LocaleKeys.run_scope_targetsHint),
+        ),
         for (var i = 0; i < targets.length; i++)
           Padding(
             padding: EdgeInsets.only(bottom: 10.h),

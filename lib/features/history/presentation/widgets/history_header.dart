@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -33,6 +35,7 @@ class HistoryHeader extends StatelessWidget {
             ),
             child: Icon(
               Icons.arrow_back_rounded,
+              semanticLabel: context.tr(LocaleKeys.common_back),
               size: 18.sp,
               color: c.textPrimary,
             ),
@@ -44,7 +47,7 @@ class HistoryHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'RUN HISTORY',
+                context.tr(LocaleKeys.history_eyebrow),
                 style: TextStyle(
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w600,
@@ -54,7 +57,7 @@ class HistoryHeader extends StatelessWidget {
               ),
               SizedBox(height: 8.h),
               Text(
-                'Every test,\nevery verdict.',
+                context.tr(LocaleKeys.history_title),
                 style: TextStyle(
                   fontFamily: 'Newsreader',
                   fontSize: 30.sp,

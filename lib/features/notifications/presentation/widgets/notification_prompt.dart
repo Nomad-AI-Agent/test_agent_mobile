@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,7 +40,7 @@ Future<void> maybeAskForNotifications(
         color: c.primary,
       ),
       title: Text(
-        'Get notified when it finishes?',
+        context.tr(LocaleKeys.notifications_prompt_title),
         textAlign: TextAlign.center,
         style: TextStyle(
           fontFamily: 'Newsreader',
@@ -48,8 +50,7 @@ Future<void> maybeAskForNotifications(
         ),
       ),
       content: Text(
-        "Nomad can tell you when a test run is done, even if you've left the "
-        'app. You can change this anytime in Settings.',
+        context.tr(LocaleKeys.notifications_prompt_body),
         textAlign: TextAlign.center,
         style: TextStyle(fontSize: 14.sp, height: 1.4, color: c.textSecondary),
       ),
@@ -57,7 +58,10 @@ Future<void> maybeAskForNotifications(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: Text('Not now', style: TextStyle(color: c.textSecondary)),
+          child: Text(
+            context.tr(LocaleKeys.notifications_prompt_notNow),
+            style: TextStyle(color: c.textSecondary),
+          ),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(context, true),
@@ -67,7 +71,7 @@ Future<void> maybeAskForNotifications(
             elevation: 0,
             shape: const StadiumBorder(),
           ),
-          child: const Text('Notify me'),
+          child: Text(context.tr(LocaleKeys.notifications_prompt_notifyMe)),
         ),
       ],
     ),

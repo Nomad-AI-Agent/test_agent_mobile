@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,10 +19,22 @@ class HistoryFilterChips extends ConsumerWidget {
     final counts = ref.watch(historyStatusCountsProvider);
 
     (String, Color?) style(HistoryStatusFilter f) => switch (f) {
-      HistoryStatusFilter.all => ('All', null),
-      HistoryStatusFilter.pass => ('Pass', c.pass),
-      HistoryStatusFilter.fail => ('Fail', c.fail),
-      HistoryStatusFilter.canceled => ('Canceled', c.warn),
+      HistoryStatusFilter.all => (
+        context.tr(LocaleKeys.history_filters_all),
+        null,
+      ),
+      HistoryStatusFilter.pass => (
+        context.tr(LocaleKeys.history_filters_pass),
+        c.pass,
+      ),
+      HistoryStatusFilter.fail => (
+        context.tr(LocaleKeys.history_filters_fail),
+        c.fail,
+      ),
+      HistoryStatusFilter.canceled => (
+        context.tr(LocaleKeys.history_filters_canceled),
+        c.warn,
+      ),
     };
 
     return SingleChildScrollView(

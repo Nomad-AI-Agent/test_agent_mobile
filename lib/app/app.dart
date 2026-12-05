@@ -1,3 +1,5 @@
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -23,7 +25,7 @@ class NomadApp extends ConsumerWidget {
       AppRoute.router.goNamed(Routes.loginScreen);
       if (next.ended == SessionEnd.expired) {
         AppSnackBar.show(
-          'Your session expired. Please sign in again.',
+          LocaleKeys.app_sessionExpired.tr(),
           tone: SnackTone.warning,
         );
       }
@@ -36,6 +38,9 @@ class NomadApp extends ConsumerWidget {
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
         routerConfig: AppRoute.router,
+        localizationsDelegates: context.localizationDelegates,
+        supportedLocales: context.supportedLocales,
+        locale: context.locale,
         themeMode: ref.watch(themeModeProvider),
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,

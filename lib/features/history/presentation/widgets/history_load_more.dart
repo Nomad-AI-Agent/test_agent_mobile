@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -54,9 +56,11 @@ class _HistoryLoadMoreState extends State<HistoryLoadMore> {
                   color: c.textSecondary,
                 ),
                 label: Text(
-                  widget.failed
-                      ? "Couldn't load more · Retry"
-                      : 'Load older runs',
+                  context.tr(
+                    widget.failed
+                        ? LocaleKeys.history_loadMore_failed
+                        : LocaleKeys.history_loadMore_idle,
+                  ),
                   style: TextStyle(fontSize: 13.sp, color: c.textSecondary),
                 ),
               ),

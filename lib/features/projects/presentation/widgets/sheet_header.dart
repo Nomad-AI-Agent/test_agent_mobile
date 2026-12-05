@@ -1,3 +1,5 @@
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -49,6 +51,7 @@ class SheetHeader extends StatelessWidget {
             alignment: Alignment.center,
             child: Icon(
               Icons.close,
+              semanticLabel: context.tr(LocaleKeys.common_close),
               size: 18.sp,
               color: context.colors.textMuted,
             ),

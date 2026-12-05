@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -13,10 +15,26 @@ class PasswordStrengthIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final (filled, color, label) = switch (strength) {
-      PasswordStrength.empty => (0, c.outlineVariant, 'At least 8 characters'),
-      PasswordStrength.weak => (1, c.fail, 'Weak password'),
-      PasswordStrength.medium => (2, c.warn, 'Medium — add numbers or symbols'),
-      PasswordStrength.strong => (3, c.pass, 'Strong password'),
+      PasswordStrength.empty => (
+        0,
+        c.outlineVariant,
+        context.tr(LocaleKeys.auth_strength_hint, namedArgs: {'min': '8'}),
+      ),
+      PasswordStrength.weak => (
+        1,
+        c.fail,
+        context.tr(LocaleKeys.auth_strength_weak),
+      ),
+      PasswordStrength.medium => (
+        2,
+        c.warn,
+        context.tr(LocaleKeys.auth_strength_medium),
+      ),
+      PasswordStrength.strong => (
+        3,
+        c.pass,
+        context.tr(LocaleKeys.auth_strength_strong),
+      ),
     };
 
     return Column(
@@ -27,7 +45,7 @@ class PasswordStrengthIndicator extends StatelessWidget {
             return Expanded(
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 250),
-                margin: EdgeInsets.only(right: i != 2 ? 6.w : 0),
+                margin: EdgeInsetsDirectional.only(end: i != 2 ? 6.w : 0),
                 height: 4.h,
                 decoration: BoxDecoration(
                   color: i < filled

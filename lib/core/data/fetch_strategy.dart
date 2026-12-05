@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:test_agent_mobile/core/network/errors/api_error_model.dart';
 import 'package:test_agent_mobile/core/network/errors/api_exception.dart';
@@ -62,10 +64,10 @@ class NetworkFirstStrategy extends FetchStrategy {
     if (!await connectivity.isConnected) {
       final cached = await source.usableCache();
       if (cached != null) return CachedData(cached, fromCache: true);
-      throw const ApiException(
+      throw ApiException(
         ApiErrorModel(
           type: ApiErrorType.connectionError,
-          message: 'No internet connection.',
+          message: LocaleKeys.errors_noInternet.tr(),
           statusCode: LocalStatusCodes.connectionError,
         ),
       );

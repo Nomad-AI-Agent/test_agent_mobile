@@ -5,8 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/widgets/search/app_search_field.dart';
 
 /// Opens an [AppSearchField] under a screen header: the space eases open
-/// while the bar grows leftward out of the header's search button (which
-/// sits at the right edge). Closing plays it in reverse.
+/// while the bar grows out of the header's search button (which sits at
+/// the end edge: right, or left in RTL). Closing plays it in reverse.
 ///
 /// The field is built only while open, so reopening starts empty.
 class CollapsibleSearch extends StatefulWidget {
@@ -84,7 +84,11 @@ class _CollapsibleSearchState extends State<CollapsibleSearch>
           child: AnimatedBuilder(
             animation: _reveal,
             builder: (context, child) => ClipPath(
-              clipper: _RevealFromRight(_reveal.value, minWidth: 40.w),
+              clipper: _RevealFromEnd(
+                _reveal.value,
+                minWidth: 40.w,
+                rtl: Directionality.of(context) == TextDirection.rtl,
+              ),
               child: child,
             ),
             child: AppSearchField(
@@ -99,13 +103,18 @@ class _CollapsibleSearchState extends State<CollapsibleSearch>
   }
 }
 
-/// A pill anchored to the right edge, [progress] of the way from
+/// A pill anchored to the end edge (right, or left when [rtl]), [progress] of the way from
 /// [minWidth] wide to full width; no clipping once fully open.
-class _RevealFromRight extends CustomClipper<Path> {
+class _RevealFromEnd extends CustomClipper<Path> {
   final double progress;
   final double minWidth;
+  final bool rtl;
 
-  const _RevealFromRight(this.progress, {required this.minWidth});
+  const _RevealFromEnd(
+    this.progress, {
+    required this.minWidth,
+    required this.rtl,
+  });
 
   @override
   Path getClip(Size size) {
@@ -113,12 +122,14 @@ class _RevealFromRight extends CustomClipper<Path> {
       return Path()..addRect((Offset.zero & size).inflate(8));
     }
     final width = lerpDouble(minWidth, size.width, progress)!;
-    final rect = Rect.fromLTRB(size.width - width, 0, size.width, size.height);
+    final rect = rtl
+        ? Rect.fromLTRB(0, 0, width, size.height)
+        : Rect.fromLTRB(size.width - width, 0, size.width, size.height);
     return Path()
       ..addRRect(RRect.fromRectAndRadius(rect, Radius.circular(size.height)));
   }
 
   @override
-  bool shouldReclip(_RevealFromRight old) =>
-      old.progress != progress || old.minWidth != minWidth;
+  bool shouldReclip(_RevealFromEnd old) =>
+      old.progress != progress || old.minWidth != minWidth || old.rtl != rtl;
 }

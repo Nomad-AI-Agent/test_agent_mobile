@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -31,10 +33,11 @@ class ProjectDetailsTopBar extends StatelessWidget {
           circle(
             child: IconButton(
               onPressed: onBack,
-              tooltip: 'Back',
+              tooltip: context.tr(LocaleKeys.common_back),
               padding: EdgeInsets.zero,
               icon: Icon(
                 Icons.arrow_back_rounded,
+                semanticLabel: context.tr(LocaleKeys.common_back),
                 size: 18.sp,
                 color: c.textPrimary,
               ),
@@ -44,7 +47,7 @@ class ProjectDetailsTopBar extends StatelessWidget {
           if (onDelete != null)
             circle(
               child: PopupMenuButton<String>(
-                tooltip: 'More',
+                tooltip: context.tr(LocaleKeys.projectDetails_more),
                 padding: EdgeInsets.zero,
                 color: c.surfaceContainerLow,
                 shape: RoundedRectangleBorder(
@@ -69,7 +72,7 @@ class ProjectDetailsTopBar extends StatelessWidget {
                         ),
                         SizedBox(width: 10.w),
                         Text(
-                          'Delete project',
+                          context.tr(LocaleKeys.projectDetails_deleteProject),
                           style: TextStyle(fontSize: 14.sp, color: c.fail),
                         ),
                       ],

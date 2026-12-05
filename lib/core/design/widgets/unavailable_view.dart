@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,14 +12,11 @@ import 'package:test_agent_mobile/shared/routes.dart';
 /// link from another account.
 class UnavailableView extends StatelessWidget {
   final String title;
-  final String message;
 
-  const UnavailableView({
-    super.key,
-    required this.title,
-    this.message =
-        'It may have been deleted, or it belongs to another account.',
-  });
+  /// Defaults to a generic "deleted or another account's" explanation.
+  final String? message;
+
+  const UnavailableView({super.key, required this.title, this.message});
 
   /// True for "not found" / "not yours" answers (404, 403), as opposed to
   /// network or server problems that are worth retrying.
@@ -61,7 +60,7 @@ class UnavailableView extends StatelessWidget {
             ),
             SizedBox(height: 8.h),
             Text(
-              message,
+              message ?? context.tr(LocaleKeys.core_unavailable_message),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14.sp,
@@ -84,7 +83,7 @@ class UnavailableView extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 22.w),
                 ),
                 child: Text(
-                  'Back to the app',
+                  context.tr(LocaleKeys.core_unavailable_backToApp),
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,

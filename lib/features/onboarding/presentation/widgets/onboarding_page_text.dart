@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -16,7 +17,7 @@ class OnboardingPageText extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          data.eyebrow,
+          context.tr(data.eyebrow),
           style: TextStyle(
             fontSize: 11.sp,
             fontWeight: FontWeight.w600,
@@ -26,7 +27,7 @@ class OnboardingPageText extends StatelessWidget {
         ),
         SizedBox(height: 10.h),
         Text(
-          data.title,
+          context.tr(data.title),
           style: TextStyle(
             fontFamily: 'Newsreader',
             fontSize: 32.sp,
@@ -38,7 +39,7 @@ class OnboardingPageText extends StatelessWidget {
         ),
         SizedBox(height: 12.h),
         Text(
-          data.description,
+          context.tr(data.description),
           style: TextStyle(
             fontSize: 15.sp,
             height: 1.5,

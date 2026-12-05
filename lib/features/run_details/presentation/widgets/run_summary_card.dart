@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -27,7 +29,7 @@ class RunSummaryCard extends StatelessWidget {
               Icon(Icons.auto_awesome_outlined, size: 16.sp, color: c.primary),
               SizedBox(width: 6.w),
               Text(
-                'Tester analysis',
+                context.tr(LocaleKeys.runDetails_summaryTitle),
                 style: TextStyle(
                   fontFamily: 'Newsreader',
                   fontSize: 18.sp,

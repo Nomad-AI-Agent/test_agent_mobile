@@ -29,7 +29,7 @@ class HistoryList extends ConsumerWidget {
     if (data.hasMatches) {
       String? lastDay;
       for (final run in data.items) {
-        final day = dayLabel(run.timestamp);
+        final day = dayLabel(context, run.timestamp);
         if (day != lastDay) {
           rows.add(day);
           lastDay = day;

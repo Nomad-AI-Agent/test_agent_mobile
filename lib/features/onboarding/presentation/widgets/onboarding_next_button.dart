@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -15,11 +17,11 @@ class OnboardingNextButton extends StatelessWidget {
     required this.onPressed,
   });
 
-  String get _label => isFirstPage
-      ? 'Take the tour'
+  String get _labelKey => isFirstPage
+      ? LocaleKeys.onboarding_takeTour
       : isLastPage
-      ? 'Get started'
-      : 'Next';
+      ? LocaleKeys.onboarding_getStarted
+      : LocaleKeys.onboarding_next;
 
   @override
   Widget build(BuildContext context) {
@@ -39,11 +41,11 @@ class OnboardingNextButton extends StatelessWidget {
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
           child: Row(
-            key: ValueKey(_label),
+            key: ValueKey(_labelKey),
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                _label,
+                context.tr(_labelKey),
                 style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
               ),
               SizedBox(width: 8.w),

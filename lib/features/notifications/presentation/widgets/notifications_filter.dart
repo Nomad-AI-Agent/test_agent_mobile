@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -19,9 +21,15 @@ class NotificationsFilterBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     String label(NotificationsFilter f) => switch (f) {
-      NotificationsFilter.all => 'All',
-      NotificationsFilter.unread => 'Unread',
-      NotificationsFilter.invitations => 'Invitations',
+      NotificationsFilter.all => context.tr(
+        LocaleKeys.notifications_filter_all,
+      ),
+      NotificationsFilter.unread => context.tr(
+        LocaleKeys.notifications_filter_unread,
+      ),
+      NotificationsFilter.invitations => context.tr(
+        LocaleKeys.notifications_filter_invitations,
+      ),
     };
     return Row(
       children: [

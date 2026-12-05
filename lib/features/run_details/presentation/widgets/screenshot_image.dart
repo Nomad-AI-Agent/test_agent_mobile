@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -47,7 +49,7 @@ class ScreenshotImage extends StatelessWidget {
             Icon(Icons.broken_image_outlined, size: 28.sp, color: c.textMuted),
             SizedBox(height: 6.h),
             Text(
-              'Screenshot unavailable',
+              context.tr(LocaleKeys.runDetails_screenshot_unavailable),
               style: TextStyle(fontSize: 12.sp, color: c.textMuted),
             ),
           ],

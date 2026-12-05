@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart';
@@ -91,12 +93,12 @@ class _RunVideoPageState extends State<RunVideoPage> {
           Icon(Icons.videocam_off_outlined, size: 36.sp, color: Colors.white54),
           SizedBox(height: 10.h),
           Text(
-            'Recording not available',
+            context.tr(LocaleKeys.runDetails_recording_unavailable),
             style: TextStyle(fontSize: 15.sp, color: Colors.white),
           ),
           SizedBox(height: 4.h),
           Text(
-            "It may still be processing, or this run wasn't recorded.",
+            context.tr(LocaleKeys.runDetails_recording_unavailableHint),
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 12.sp, color: Colors.white60),
           ),
@@ -109,7 +111,7 @@ class _RunVideoPageState extends State<RunVideoPage> {
             ),
             icon: Icon(Icons.refresh_rounded, size: 18.sp, color: Colors.white),
             label: Text(
-              'Try again',
+              context.tr(LocaleKeys.common_retry),
               style: TextStyle(fontSize: 13.sp, color: Colors.white),
             ),
           ),
@@ -133,11 +135,12 @@ class _RunVideoPageState extends State<RunVideoPage> {
         child: Column(
           children: [
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: IconButton(
                 onPressed: () => Navigator.pop(context),
                 icon: Icon(
                   Icons.close_rounded,
+                  semanticLabel: context.tr(LocaleKeys.common_close),
                   size: 24.sp,
                   color: Colors.white,
                 ),
@@ -145,39 +148,47 @@ class _RunVideoPageState extends State<RunVideoPage> {
             ),
             Expanded(child: Center(child: body)),
             if (v.isInitialized && !_failed)
-              Padding(
-                padding: EdgeInsets.fromLTRB(8.w, 0, 16.w, 16.h),
-                child: Row(
-                  children: [
-                    IconButton(
-                      onPressed: () => v.isPlaying
-                          ? _controller.pause()
-                          : _controller.play(),
-                      icon: Icon(
-                        v.isPlaying
-                            ? Icons.pause_rounded
-                            : Icons.play_arrow_rounded,
-                        size: 28.sp,
-                        color: Colors.white,
-                      ),
-                    ),
-                    Expanded(
-                      child: VideoProgressIndicator(
-                        _controller,
-                        allowScrubbing: true,
-                        colors: const VideoProgressColors(
-                          playedColor: Colors.white,
-                          bufferedColor: Colors.white24,
-                          backgroundColor: Colors.white12,
+              // Playback controls stay left to right (the scrubber maps
+              // touches from the left edge), even in RTL layouts.
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(8.w, 0, 16.w, 16.h),
+                  child: Row(
+                    children: [
+                      IconButton(
+                        onPressed: () => v.isPlaying
+                            ? _controller.pause()
+                            : _controller.play(),
+                        icon: Icon(
+                          v.isPlaying
+                              ? Icons.pause_rounded
+                              : Icons.play_arrow_rounded,
+                          size: 28.sp,
+                          color: Colors.white,
                         ),
                       ),
-                    ),
-                    SizedBox(width: 10.w),
-                    Text(
-                      '${_fmt(v.position)} / ${_fmt(v.duration)}',
-                      style: TextStyle(fontSize: 12.sp, color: Colors.white70),
-                    ),
-                  ],
+                      Expanded(
+                        child: VideoProgressIndicator(
+                          _controller,
+                          allowScrubbing: true,
+                          colors: const VideoProgressColors(
+                            playedColor: Colors.white,
+                            bufferedColor: Colors.white24,
+                            backgroundColor: Colors.white12,
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 10.w),
+                      Text(
+                        '${_fmt(v.position)} / ${_fmt(v.duration)}',
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          color: Colors.white70,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
           ],
