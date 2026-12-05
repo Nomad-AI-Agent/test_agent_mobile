@@ -3,6 +3,8 @@ import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:test_agent_mobile/core/design/widgets/skeleton/shimmer.dart';
+import 'package:test_agent_mobile/core/design/widgets/skeleton/skeletons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/shared/routes.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -34,7 +36,15 @@ class ProjectsListView extends ConsumerWidget {
         onRetry: () => ref.read(projectsListProvider.notifier).refresh(),
       );
     }
-    if (all == null) return const Center(child: CircularProgressIndicator());
+    if (all == null) {
+      return Shimmer(
+        child: SingleChildScrollView(
+          physics: const NeverScrollableScrollPhysics(),
+          padding: EdgeInsets.only(top: 8.h),
+          child: const SkeletonList(item: ProjectCardSkeleton(), count: 6),
+        ),
+      );
+    }
 
     final pageData = ref.watch(projectsPageDataProvider);
     final children = <Widget>[];

@@ -8,7 +8,8 @@
     "delete": "حذف",
     "back": "رجوع",
     "search": "بحث",
-    "closeSearch": "إغلاق البحث"
+    "closeSearch": "إغلاق البحث",
+    "loading": "جارٍ التحميل…"
   },
   "settings": {
     "eyebrow": "الإعدادات",
@@ -598,7 +599,8 @@
     "screenshot": {
       "waiting": "في انتظار أول لقطة شاشة…",
       "none": "لا توجد لقطات شاشة لهذا التشغيل",
-      "unavailable": "لقطة الشاشة غير متاحة"
+      "unavailable": "لقطة الشاشة غير متاحة",
+      "retry": "اضغط لإعادة المحاولة"
     },
     "recording": {
       "watch": "شاهد التسجيل",
@@ -652,6 +654,7 @@
       "passedCount": "ناجحة: {count}",
       "failedCount": "فاشلة: {count}",
       "reconnect": "إعادة الاتصال"
-    }
+    },
+    "refreshFailed": "تعذّر التحديث. تحقّق من اتصالك وحاول مرة أخرى."
   }
 }

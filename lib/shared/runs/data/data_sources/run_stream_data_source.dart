@@ -2,8 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:test_agent_mobile/core/network/api_const.dart';
-import 'package:test_agent_mobile/core/auth/token_store.dart';
+import 'package:test_agent_mobile/core/network/api_urls.dart';
 
 /// Listens to a run's live events: GET /runs/{id}/stream (Server-Sent Events).
 ///
@@ -11,18 +10,11 @@ import 'package:test_agent_mobile/core/auth/token_store.dart';
 /// (`step`, `paused`, `resumed`, `cancel_requested`, `pause_requested`,
 /// `finished`, `error`, `done`).
 class RunStreamDataSource {
-  RunStreamDataSource({required this.tokenStore});
+  /// [dio] is the app's streaming client (`streamDioProvider`): it adds the
+  /// token and ends the session on a 401, like every other request.
+  RunStreamDataSource({required Dio dio}) : _dio = dio;
 
-  final TokenStore tokenStore;
-
-  // Separate client: no receive timeout, since the stream stays open for the
-  // whole run, and no body logging.
-  final Dio _dio = Dio(
-    BaseOptions(
-      connectTimeout: const Duration(seconds: 15),
-      responseType: ResponseType.stream,
-    ),
-  );
+  final Dio _dio;
 
   /// Live events of [runId]. Cancel the subscription to disconnect.
   Stream<Map<String, dynamic>> events(String runId) {
@@ -49,17 +41,11 @@ class RunStreamDataSource {
     String runId,
     CancelToken cancelToken,
   ) async* {
-    final token = await tokenStore.read();
     final response = await _dio.get<ResponseBody>(
-      ApiConst.runStreamUrl(runId),
+      ApiUrls.runStream(runId),
       cancelToken: cancelToken,
       options: Options(
-        headers: {
-          'Accept': 'text/event-stream',
-          'Cache-Control': 'no-cache',
-          if (token != null && token.isNotEmpty)
-            'Authorization': 'Bearer $token',
-        },
+        headers: {'Accept': 'text/event-stream', 'Cache-Control': 'no-cache'},
       ),
     );
 

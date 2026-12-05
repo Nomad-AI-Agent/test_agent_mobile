@@ -3,6 +3,7 @@ import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:test_agent_mobile/features/project_details/presentation/widgets/project_details_skeleton.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/widgets/command_feedback.dart';
 import 'package:test_agent_mobile/features/projects/domain/commands/project_commands.dart';
@@ -88,7 +89,7 @@ class _ProjectDetailsState extends ConsumerState<ProjectDetails> {
         onRetry: () => ref.invalidate(projectDetailProvider(_id)),
       );
     } else if (project == null) {
-      body = const Center(child: CircularProgressIndicator());
+      body = const ProjectDetailsSkeleton();
     } else {
       body = RefreshIndicator(
         color: context.colors.primary,

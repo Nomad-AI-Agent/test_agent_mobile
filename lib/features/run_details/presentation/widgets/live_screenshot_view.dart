@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:test_agent_mobile/core/design/widgets/skeleton/shimmer.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 import 'package:test_agent_mobile/features/run_details/presentation/widgets/screenshot_image.dart';
@@ -104,26 +105,18 @@ class _Placeholder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Center(
+    final label = Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (isLive)
-            SizedBox(
-              width: 22.w,
-              height: 22.w,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: c.textMuted,
-              ),
-            )
-          else
+          if (!isLive) ...[
             Icon(
               Icons.image_not_supported_outlined,
               size: 28.sp,
               color: c.textMuted,
             ),
-          SizedBox(height: 10.h),
+            SizedBox(height: 10.h),
+          ],
           Text(
             context.tr(
               isLive
@@ -134,6 +127,17 @@ class _Placeholder extends StatelessWidget {
           ),
         ],
       ),
+    );
+    if (!isLive) return label;
+    // Waiting for the first screenshot: the frame shimmers under the text.
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        const Shimmer(
+          child: ShimmerArea(child: Bone(height: double.infinity, radius: 0)),
+        ),
+        label,
+      ],
     );
   }
 }

@@ -3,9 +3,11 @@ import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:test_agent_mobile/features/run_details/presentation/widgets/run_details_skeleton.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:test_agent_mobile/core/network/api_const.dart';
+import 'package:test_agent_mobile/core/network/api_urls.dart';
 import 'package:test_agent_mobile/core/data/command/command_result.dart';
+import 'package:test_agent_mobile/core/design/widgets/app_snack_bar.dart';
 import 'package:test_agent_mobile/core/design/widgets/command_feedback.dart';
 import 'package:test_agent_mobile/shared/runs/data/models/runs/run_step_model.dart';
 import 'package:test_agent_mobile/shared/runs/domain/entity/run_status.dart';
@@ -49,12 +51,17 @@ class RunDetailsScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(runSessionProvider(runId)),
       );
     } else if (session == null) {
-      body = const Center(child: CircularProgressIndicator());
+      body = const RunDetailsSkeleton();
     } else {
       body = _RunBody(runId: runId, session: session);
     }
 
-    final isLive = session != null && (session.isLive || session.run.isActive);
+    final isLive =
+        session != null &&
+        (session.isLive ||
+            session.run.isActive ||
+            // A status this app doesn't know yet: not assumed to be over.
+            session.run.effectiveStatus == RunStatus.unknown);
 
     return Scaffold(
       backgroundColor: context.colors.surface,
@@ -144,12 +151,15 @@ class _RunBody extends ConsumerWidget {
     final status = run.effectiveStatus;
     final active = run.isActive;
     final paused = status == RunStatus.paused;
-    final isLive = session.isLive || active;
+    // A status this app doesn't know yet: shown as in progress (and
+    // re-checked) rather than as a finished report.
+    final unknown = status == RunStatus.unknown;
+    final isLive = session.isLive || active || unknown;
 
     // Screenshots in step order, for the live frame and the gallery.
     final shots = <({int stepIndex, GalleryShot shot})>[];
     for (var i = 0; i < steps.length; i++) {
-      final url = ApiConst.screenshotUrl(runId, steps[i].screenshot);
+      final url = ApiUrls.screenshot(runId, steps[i].screenshot);
       if (url != null) {
         shots.add((
           stepIndex: i,
@@ -168,13 +178,18 @@ class _RunBody extends ConsumerWidget {
     }
 
     final showControls = run.canceled != true && (active || paused);
-    final finished = !active && !paused && !session.isLive;
+    final finished = !active && !paused && !unknown && !session.isLive;
     final summary = run.summary?.trim() ?? '';
 
     return RefreshIndicator(
       color: context.colors.primary,
       backgroundColor: context.colors.surfaceContainerLow,
-      onRefresh: notifier.refresh,
+      onRefresh: () async {
+        final failed = context.tr(LocaleKeys.runDetails_refreshFailed);
+        if (!await notifier.refresh()) {
+          AppSnackBar.show(failed, tone: SnackTone.error);
+        }
+      },
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
@@ -189,7 +204,11 @@ class _RunBody extends ConsumerWidget {
                 if (showControls) ...[
                   SizedBox(height: 10.h),
                   RunControls(
-                    canPause: active && status != RunStatus.pauseRequested,
+                    // Not before it has started: nothing to pause yet.
+                    canPause:
+                        active &&
+                        status != RunStatus.pauseRequested &&
+                        status != RunStatus.pending,
                     canResume: paused,
                     canCancel: active || paused,
                     busy: session.busy,
@@ -212,12 +231,16 @@ class _RunBody extends ConsumerWidget {
                 ],
                 SizedBox(height: 16.h),
                 if (finished) ...[
-                  RecordingCard(
-                    posterUrl: gallery.isEmpty ? null : gallery.first.url,
-                    onPlay: () =>
-                        RunVideoPage.open(context, ApiConst.videoUrl(runId)),
-                  ),
-                  SizedBox(height: 14.h),
+                  // No step ran (stopped or failed before starting): there's
+                  // no recording to play.
+                  if (steps.isNotEmpty) ...[
+                    RecordingCard(
+                      posterUrl: gallery.isEmpty ? null : gallery.first.url,
+                      onPlay: () =>
+                          RunVideoPage.open(context, ApiUrls.video(runId)),
+                    ),
+                    SizedBox(height: 14.h),
+                  ],
                   if (summary.isNotEmpty) ...[
                     RunSummaryCard(summary: summary),
                     SizedBox(height: 14.h),
@@ -274,7 +297,7 @@ class _RunBody extends ConsumerWidget {
                       role: roleOf(steps[i]),
                       isLive: isLive,
                       isLast: i == steps.length - 1,
-                      screenshotUrl: ApiConst.screenshotUrl(
+                      screenshotUrl: ApiUrls.screenshot(
                         runId,
                         steps[i].screenshot,
                       ),

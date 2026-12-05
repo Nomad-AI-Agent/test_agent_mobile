@@ -6,7 +6,6 @@ import 'package:test_agent_mobile/shared/runs/data/data_sources/run_local_data_s
 import 'package:test_agent_mobile/shared/runs/data/data_sources/run_remote_data_source.dart';
 import 'package:test_agent_mobile/shared/runs/domain/use_cases/get_runs_use_case.dart';
 import 'package:test_agent_mobile/shared/runs/domain/use_cases/get_project_runs_use_case.dart';
-import 'package:test_agent_mobile/core/auth/token_store.dart';
 import 'package:test_agent_mobile/core/storage/database_provider.dart';
 import 'package:test_agent_mobile/core/network/network_providers.dart';
 import 'package:test_agent_mobile/shared/runs/data/data_sources/runs_api.dart';
@@ -49,5 +48,5 @@ final runControlDataSourceProvider = Provider<RunControlDataSource>((ref) {
 });
 
 final runStreamDataSourceProvider = Provider<RunStreamDataSource>((ref) {
-  return RunStreamDataSource(tokenStore: ref.watch(tokenStoreProvider));
+  return RunStreamDataSource(dio: ref.watch(streamDioProvider));
 });

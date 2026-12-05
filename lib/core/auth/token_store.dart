@@ -24,6 +24,10 @@ class TokenStore {
     return _cached;
   }
 
+  /// The token as last read (null before the first read, or signed out).
+  /// For code that can't wait, like headers on an image request.
+  String? get current => _cached;
+
   Future<bool> hasToken() async => (await read())?.isNotEmpty ?? false;
 
   Future<void> save(String token) async {

@@ -3,6 +3,8 @@ import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:test_agent_mobile/core/design/widgets/skeleton/shimmer.dart';
+import 'package:test_agent_mobile/core/design/widgets/skeleton/skeletons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 import 'package:test_agent_mobile/core/design/widgets/error_state_view.dart';
@@ -65,7 +67,13 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         onRetry: () => ref.read(historyRunsProvider.notifier).refresh(),
       );
     } else if (runsState.value == null) {
-      content = const Center(child: CircularProgressIndicator());
+      content = Shimmer(
+        child: SingleChildScrollView(
+          physics: const NeverScrollableScrollPhysics(),
+          padding: EdgeInsets.only(top: 16.h),
+          child: const SkeletonList(item: RunCardSkeleton(), count: 6),
+        ),
+      );
     } else {
       content = HistoryList(onClearFilters: _clearFilters);
     }

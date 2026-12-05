@@ -12,6 +12,7 @@ abstract class LocaleKeys {
   static const common_back = 'common.back';
   static const common_search = 'common.search';
   static const common_closeSearch = 'common.closeSearch';
+  static const common_loading = 'common.loading';
   static const common = 'common';
   static const settings_eyebrow = 'settings.eyebrow';
   static const settings_title = 'settings.title';
@@ -561,6 +562,7 @@ abstract class LocaleKeys {
   static const runDetails_screenshot_none = 'runDetails.screenshot.none';
   static const runDetails_screenshot_unavailable =
       'runDetails.screenshot.unavailable';
+  static const runDetails_screenshot_retry = 'runDetails.screenshot.retry';
   static const runDetails_screenshot = 'runDetails.screenshot';
   static const runDetails_recording_watch = 'runDetails.recording.watch';
   static const runDetails_recording_unavailable =
@@ -629,5 +631,6 @@ abstract class LocaleKeys {
   static const runDetails_banner_failedCount = 'runDetails.banner.failedCount';
   static const runDetails_banner_reconnect = 'runDetails.banner.reconnect';
   static const runDetails_banner = 'runDetails.banner';
+  static const runDetails_refreshFailed = 'runDetails.refreshFailed';
   static const runDetails = 'runDetails';
 }

@@ -156,7 +156,17 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
       return;
     }
     _retryTimer?.cancel();
-    _retryTimer = Timer(_retryDelays[_retries++], _refetch);
+    _retryTimer = Timer(_retryDelays[_retries++], _recover);
+  }
+
+  /// Asks the server where the run is (which reopens the live feed if it's
+  /// still going). If that fails too, counts as another lost attempt: the
+  /// retries go on, and end on "disconnected" with a Reconnect button,
+  /// rather than staying on "reconnecting" forever.
+  Future<void> _recover() async {
+    if (!await _refetch() && state.hasValue && _sub == null) {
+      await _onStreamLost();
+    }
   }
 
   void _onBackOnline() {
@@ -166,7 +176,7 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
       ref.invalidateSelf(); // first load failed while offline: try again
       return;
     }
-    _refetch();
+    _recover();
   }
 
   /// Back in the foreground: reload, and restart the live feed if the run is
@@ -176,8 +186,9 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
       ref.invalidateSelf();
       return;
     }
+    _retries = 0;
     if (_sub != null) _closeStream(LiveStatus.reconnecting);
-    _refetch(); // reopens the feed if still active
+    _recover(); // reopens the feed if still active
   }
 
   /// Restarts the silence countdown (on every event, and when the feed opens).
@@ -186,7 +197,7 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
     _watchdog = Timer(silenceLimit, () {
       if (_sub == null || !state.hasValue) return;
       _closeStream(LiveStatus.reconnecting);
-      _refetch(); // reopens the feed if the run is still going
+      _recover(); // reopens the feed if the run is still going
     });
   }
 
@@ -197,7 +208,22 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
     _unknownEventReload = Timer(const Duration(seconds: 1), _refetch);
   }
 
+  /// Applies one live event. An event whose fields aren't what the app
+  /// expects (wrong type, missing piece) is not dropped: the run is
+  /// reloaded from the server instead, so the screen stays right.
   void _onEvent(Map<String, dynamic> data) {
+    try {
+      _applyEvent(data);
+    } on Object catch (e) {
+      assert(() {
+        debugPrint('Run $runId: unreadable live event (${data['type']}): $e');
+        return true;
+      }());
+      _onUnknownEvent();
+    }
+  }
+
+  void _applyEvent(Map<String, dynamic> data) {
     if (!state.hasValue) return;
     _retries = 0; // the feed works again
     _kickWatchdog();
@@ -205,11 +231,21 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
     switch (data['type']) {
       case 'step':
         _answered = null; // the agent moved on
+        // The agent finishes the step it's on before pausing / stopping: a
+        // step arriving then mustn't make a pending pause or stop look undone.
+        final pausing = run.effectiveStatus == RunStatus.pauseRequested;
+        final live = _s.live;
         state = AsyncData(
           _s.copyWith(
             rawSteps: _mergeStep(_s.rawSteps, data),
-            live: () => LiveStatus.running,
-            run: run.copyWith(overallStatus: RunStatus.running.wire),
+            live: () =>
+                live == LiveStatus.pauseRequested ||
+                    live == LiveStatus.cancelRequested
+                ? live
+                : LiveStatus.running,
+            run: pausing
+                ? run
+                : run.copyWith(overallStatus: RunStatus.running.wire),
             pendingInput: () => null,
           ),
         );
@@ -325,10 +361,12 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
 
   // ── Refetch, polling and lifecycle ────────────────────────────────────
 
-  Future<void> _refetch() async {
+  /// Reloads the run from the server. False when that failed (the screen
+  /// keeps what it has).
+  Future<bool> _refetch() async {
     try {
       final fresh = await ref.read(runRepoProvider).getRun(runId);
-      if (!state.hasValue) return;
+      if (!state.hasValue) return true; // nothing on screen to update
       final serverSteps = _stepsOf(fresh);
       state = AsyncData(
         _s.copyWith(
@@ -339,8 +377,9 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
         ),
       );
       _afterUpdate();
+      return true;
     } catch (_) {
-      // Keep what we have; pull-to-refresh can retry.
+      return false; // keep what we have
     }
   }
 
@@ -361,9 +400,17 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
       }
     }
     if (run.isActive) _wasActive = true;
+    // No longer running and no feed open: a "reconnecting" / "offline"
+    // banner is out of date, and would hide the finished report.
+    if (!run.shouldStream && _sub == null && _s.live != null) {
+      state = AsyncData(_s.copyWith(live: () => null));
+    }
     if (run.shouldStream && _sub == null) _openStream();
 
-    final paused = run.effectiveStatus == RunStatus.paused;
+    // Paused (may be resumed elsewhere) or a status this app doesn't know
+    // yet (don't assume it's over): check with the server now and then.
+    final status = run.effectiveStatus;
+    final paused = status == RunStatus.paused || status == RunStatus.unknown;
     if (paused && _pausedTimer == null) {
       _pausedTimer = Timer.periodic(pausedCheckEvery, (_) => _refetch());
     } else if (!paused) {
@@ -383,12 +430,14 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
     }
   }
 
-  Future<void> refresh() => _refetch();
+  /// Pull-to-refresh. False when the server couldn't be reached.
+  Future<bool> refresh() => _refetch();
 
   /// Reload the run and reopen the live feed if it's still running.
+  /// A failed attempt goes through the usual retries again.
   Future<void> reconnect() {
     _retries = 0;
-    return _refetch();
+    return _recover();
   }
 
   void _dispose() {
@@ -428,7 +477,12 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
     required LatestRunModel Function(LatestRunModel) optimistic,
     required AppCommand<void> command,
   }) async {
-    if (!state.hasValue || _s.busy != null) return CommandSkipped(command);
+    if (!state.hasValue ||
+        _s.busy != null ||
+        !_applies(action, _s.run.effectiveStatus)) {
+      // E.g. Stop confirmed after the run already finished: nothing to do.
+      return CommandSkipped(command);
+    }
     final before = _s.run;
     state = AsyncData(_s.copyWith(busy: () => action, run: optimistic(before)));
 
@@ -444,6 +498,18 @@ class RunSessionNotifier extends AsyncNotifier<RunSessionState> {
     }
     return result;
   }
+
+  /// Whether [action] still makes sense for a run in [status] (the run may
+  /// have moved on while a dialog was open).
+  static bool _applies(RunAction action, RunStatus status) => switch (action) {
+    // A run that hasn't started yet has nothing to pause.
+    RunAction.pause =>
+      status.isActive &&
+          status != RunStatus.pending &&
+          status != RunStatus.pauseRequested,
+    RunAction.resume => status == RunStatus.paused,
+    RunAction.cancel => status.isActive || status == RunStatus.paused,
+  };
 }
 
 final runSessionProvider = AsyncNotifierProvider.autoDispose

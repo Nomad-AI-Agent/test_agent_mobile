@@ -3,6 +3,7 @@ import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:test_agent_mobile/features/dashboard/presentation/widgets/dashboard_skeleton.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/shared/routes.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -45,7 +46,7 @@ class DashboardScreen extends ConsumerWidget {
         onRetry: () => ref.read(latestRunsProvider.notifier).refresh(),
       );
     } else if (status == null || runs == null) {
-      body = const Center(child: CircularProgressIndicator());
+      body = const DashboardSkeleton();
     } else {
       final horizontal = EdgeInsets.symmetric(horizontal: 20.w);
       body = RefreshIndicator(

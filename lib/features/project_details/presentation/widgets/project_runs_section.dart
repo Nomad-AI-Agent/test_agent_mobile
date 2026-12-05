@@ -2,6 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:test_agent_mobile/core/design/widgets/skeleton/shimmer.dart';
+import 'package:test_agent_mobile/features/project_details/presentation/widgets/project_details_skeleton.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/widgets/error_state_view.dart';
 import 'package:test_agent_mobile/shared/runs/data/mapper/run_to_sequence_mapper.dart';
@@ -28,10 +30,7 @@ class ProjectRunsSection extends ConsumerWidget {
         onRetry: () => ref.invalidate(projectRunsProvider(projectId)),
       );
     } else if (runs == null) {
-      body = Padding(
-        padding: EdgeInsets.symmetric(vertical: 24.h),
-        child: const Center(child: CircularProgressIndicator()),
-      );
+      body = const Shimmer(child: ProjectRunsSkeleton());
     } else if (runs.isEmpty) {
       body = const ProjectRunsEmpty();
     } else {

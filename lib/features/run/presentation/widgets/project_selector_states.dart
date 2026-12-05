@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:test_agent_mobile/core/design/widgets/skeleton/shimmer.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 
@@ -21,18 +22,21 @@ class ProjectSelectorLoading extends StatelessWidget {
       ),
       child: Row(
         children: [
-          SizedBox(
-            width: 14.w,
-            height: 14.w,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              color: c.textMuted,
+          Expanded(
+            child: Semantics(
+              label: context.tr(LocaleKeys.run_project_loading),
+              child: Shimmer(
+                child: ShimmerArea(
+                  child: Row(
+                    children: [
+                      Bone(width: 18.w, height: 18.w, radius: 6.r),
+                      SizedBox(width: 10.w),
+                      Bone.line(fontSize: 13.sp, width: 140.w),
+                    ],
+                  ),
+                ),
+              ),
             ),
-          ),
-          SizedBox(width: 10.w),
-          Text(
-            context.tr(LocaleKeys.run_project_loading),
-            style: TextStyle(fontSize: 13.sp, color: c.textMuted),
           ),
         ],
       ),

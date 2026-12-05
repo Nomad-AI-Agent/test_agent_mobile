@@ -68,7 +68,12 @@ class _ScreenshotGalleryPageState extends State<ScreenshotGalleryPage> {
               onPageChanged: (i) => setState(() => _index = i),
               itemBuilder: (context, i) => InteractiveViewer(
                 maxScale: 5,
-                child: Center(child: ScreenshotImage(url: widget.shots[i].url)),
+                child: Center(
+                  child: ScreenshotImage(
+                    url: widget.shots[i].url,
+                    framed: true,
+                  ),
+                ),
               ),
             ),
             PositionedDirectional(

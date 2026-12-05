@@ -8,7 +8,8 @@
     "delete": "Delete",
     "back": "Back",
     "search": "Search",
-    "closeSearch": "Close search"
+    "closeSearch": "Close search",
+    "loading": "Loading…"
   },
   "settings": {
     "eyebrow": "SETTINGS",
@@ -562,7 +563,8 @@
     "screenshot": {
       "waiting": "Waiting for the first screenshot…",
       "none": "No screenshots for this run",
-      "unavailable": "Screenshot unavailable"
+      "unavailable": "Screenshot unavailable",
+      "retry": "Tap to retry"
     },
     "recording": {
       "watch": "Watch the recording",
@@ -612,6 +614,7 @@
       "passedCount": "{count} passed",
       "failedCount": "{count} failed",
       "reconnect": "Reconnect"
-    }
+    },
+    "refreshFailed": "Couldn't refresh. Check your connection and try again."
   }
 }

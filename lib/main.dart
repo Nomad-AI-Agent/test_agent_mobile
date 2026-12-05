@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:test_agent_mobile/app/app.dart';
 import 'package:test_agent_mobile/app/app_overrides.dart';
 import 'package:test_agent_mobile/app/app_locales.dart';
+import 'package:test_agent_mobile/core/network/api_urls.dart';
 import 'package:test_agent_mobile/app/finished_runs_watcher.dart';
 import 'package:test_agent_mobile/app/notification_taps.dart';
 import 'package:test_agent_mobile/app/push_session_sync.dart';
@@ -19,6 +20,7 @@ import 'package:test_agent_mobile/firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  ApiUrls.checkReleaseConfig();
   await EasyLocalization.ensureInitialized();
   final sharedPreferences = await SharedPreferences.getInstance();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);

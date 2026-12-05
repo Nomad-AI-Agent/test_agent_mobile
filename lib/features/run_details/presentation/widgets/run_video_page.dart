@@ -1,3 +1,4 @@
+import 'package:test_agent_mobile/core/network/media_auth.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -35,8 +36,10 @@ class _RunVideoPageState extends State<RunVideoPage> {
   /// Creates a fresh player for the URL. Also used by "Try again": right
   /// after a run finishes the server may still be preparing the video.
   void _load() {
-    _controller = VideoPlayerController.networkUrl(Uri.parse(widget.url))
-      ..addListener(_onUpdate);
+    _controller = VideoPlayerController.networkUrl(
+      Uri.parse(widget.url),
+      httpHeaders: mediaHeaders(widget.url),
+    )..addListener(_onUpdate);
     final controller = _controller;
     controller
         .initialize()

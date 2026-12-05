@@ -3,6 +3,8 @@ import 'package:test_agent_mobile/core/l10n/locale_keys.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:test_agent_mobile/core/design/widgets/skeleton/shimmer.dart';
+import 'package:test_agent_mobile/core/design/widgets/skeleton/skeletons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test_agent_mobile/core/design/widgets/command_feedback.dart';
 import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
@@ -43,7 +45,13 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     if (state.value == null && state.hasError) {
       body = ErrorStateView(error: state.error!, onRetry: notifier.reload);
     } else if (state.value == null) {
-      body = const Center(child: CircularProgressIndicator());
+      body = Shimmer(
+        child: SingleChildScrollView(
+          physics: const NeverScrollableScrollPhysics(),
+          padding: EdgeInsets.only(top: 8.h),
+          child: const SkeletonList(item: NotificationSkeleton(), count: 7),
+        ),
+      );
     } else {
       final items = state.value!.where(_matches).toList();
       final now = DateTime.now();
