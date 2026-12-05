@@ -15,6 +15,9 @@ class TargetCard extends StatefulWidget {
   final ValueChanged<String> onUrlChanged;
   final ValueChanged<String> onRoleChanged;
 
+  /// What's wrong with this target's URL, as a translation key.
+  final String? urlError;
+
   const TargetCard({
     super.key,
     required this.index,
@@ -22,6 +25,7 @@ class TargetCard extends StatefulWidget {
     this.onRemove,
     required this.onUrlChanged,
     required this.onRoleChanged,
+    this.urlError,
   });
 
   @override
@@ -87,7 +91,13 @@ class _TargetCardState extends State<TargetCard> {
                 SizedBox(height: 40.h),
             ],
           ),
-          TargetUrlInput(controller: _url, onChanged: widget.onUrlChanged),
+          TargetUrlInput(
+            controller: _url,
+            onChanged: widget.onUrlChanged,
+            errorText: widget.urlError == null
+                ? null
+                : context.tr(widget.urlError!),
+          ),
           SizedBox(height: 8.h),
           TextField(
             controller: _role,

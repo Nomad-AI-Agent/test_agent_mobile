@@ -14,12 +14,16 @@ class MultiTargetSection extends StatelessWidget {
   final ValueChanged<String> onRemoveTarget;
   final void Function(String id, {String? url, String? role}) onTargetChanged;
 
+  /// Target id → what's wrong with its URL (translation key).
+  final Map<String, String> targetErrors;
+
   const MultiTargetSection({
     super.key,
     required this.targets,
     required this.onAddTarget,
     required this.onRemoveTarget,
     required this.onTargetChanged,
+    this.targetErrors = const {},
   });
 
   @override
@@ -38,6 +42,7 @@ class MultiTargetSection extends StatelessWidget {
               key: ValueKey(targets[i].id),
               index: i,
               target: targets[i],
+              urlError: targetErrors[targets[i].id],
               onUrlChanged: (v) => onTargetChanged(targets[i].id, url: v),
               onRoleChanged: (v) => onTargetChanged(targets[i].id, role: v),
               onRemove: targets.length > 1

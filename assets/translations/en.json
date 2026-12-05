@@ -499,10 +499,6 @@
       "title": "What should it test?",
       "subtitle": "Describe the journey in plain language, like you would to a teammate.",
       "label": "User story",
-      "chars": {
-        "one": "{} char",
-        "other": "{} chars"
-      },
       "hint": "e.g. User logs in, opens the dashboard and checks that their profile details are shown correctly…",
       "inspiration": "NEED INSPIRATION?",
       "examples": {
@@ -518,19 +514,24 @@
           "label": "Checkout",
           "story": "Shopper searches for a product, adds it to the cart, opens the cart, checks that the total is correct and proceeds to checkout."
         }
-      }
+      },
+      "replaced": "Your story was replaced with the example.",
+      "charsOfMax": "{count} / {max}"
     },
     "launch": {
       "button": "Launch run",
       "starting": "Starting your run…",
       "offline": "You're offline. Connect to start a run.",
       "ready": "Ready when you are.",
-      "needStory": "Add a user story to launch."
+      "needStory": "Add a user story to launch.",
+      "needUrl": "Add the URL to test.",
+      "needUrlAndStory": "Add a URL and a user story to launch."
     },
     "errors": {
       "urlMissing": "Add the URL Nomad should start from.",
       "urlInvalid": "That doesn't look like a web address. Try something like https://your-app.com",
-      "targetUrlInvalid": "Target {number}: that doesn't look like a web address. Try something like https://your-app.com"
+      "targetUrlMissing": "Add this target's URL.",
+      "urlNotPublic": "Nomad tests from the cloud, so it can't reach localhost or private network addresses. Use a public URL."
     }
   },
   "runDetails": {

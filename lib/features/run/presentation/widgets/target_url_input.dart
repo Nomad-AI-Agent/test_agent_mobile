@@ -7,18 +7,25 @@ class TargetUrlInput extends StatelessWidget {
   final TextEditingController controller;
   final String hint;
   final ValueChanged<String>? onChanged;
+  final FocusNode? focusNode;
+
+  /// Shown under the field (already translated).
+  final String? errorText;
 
   const TargetUrlInput({
     super.key,
     required this.controller,
     this.hint = 'https://your-app.com',
     this.onChanged,
+    this.focusNode,
+    this.errorText,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextField(
       controller: controller,
+      focusNode: focusNode,
       onChanged: onChanged,
       keyboardType: TextInputType.url,
       autocorrect: false,
@@ -29,6 +36,7 @@ class TargetUrlInput extends StatelessWidget {
         context,
         hint: hint,
         icon: Icons.language_rounded,
+        errorText: errorText,
       ),
     );
   }

@@ -500,7 +500,6 @@ abstract class LocaleKeys {
   static const run_story_title = 'run.story.title';
   static const run_story_subtitle = 'run.story.subtitle';
   static const run_story_label = 'run.story.label';
-  static const run_story_chars = 'run.story.chars';
   static const run_story_hint = 'run.story.hint';
   static const run_story_inspiration = 'run.story.inspiration';
   static const run_story_examples_login_label =
@@ -519,16 +518,21 @@ abstract class LocaleKeys {
       'run.story.examples.checkout.story';
   static const run_story_examples_checkout = 'run.story.examples.checkout';
   static const run_story_examples = 'run.story.examples';
+  static const run_story_replaced = 'run.story.replaced';
+  static const run_story_charsOfMax = 'run.story.charsOfMax';
   static const run_story = 'run.story';
   static const run_launch_button = 'run.launch.button';
   static const run_launch_starting = 'run.launch.starting';
   static const run_launch_offline = 'run.launch.offline';
   static const run_launch_ready = 'run.launch.ready';
   static const run_launch_needStory = 'run.launch.needStory';
+  static const run_launch_needUrl = 'run.launch.needUrl';
+  static const run_launch_needUrlAndStory = 'run.launch.needUrlAndStory';
   static const run_launch = 'run.launch';
   static const run_errors_urlMissing = 'run.errors.urlMissing';
   static const run_errors_urlInvalid = 'run.errors.urlInvalid';
-  static const run_errors_targetUrlInvalid = 'run.errors.targetUrlInvalid';
+  static const run_errors_targetUrlMissing = 'run.errors.targetUrlMissing';
+  static const run_errors_urlNotPublic = 'run.errors.urlNotPublic';
   static const run_errors = 'run.errors';
   static const run = 'run';
   static const runDetails_titleLive = 'runDetails.titleLive';

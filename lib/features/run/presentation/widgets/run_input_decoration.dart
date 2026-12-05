@@ -8,6 +8,7 @@ InputDecoration runInputDecoration(
   required String hint,
   IconData? icon,
   Widget? suffix,
+  String? errorText,
 }) {
   final c = context.colors;
   OutlineInputBorder border(Color color) => OutlineInputBorder(
@@ -28,5 +29,10 @@ InputDecoration runInputDecoration(
     border: border(c.outlineVariant),
     enabledBorder: border(c.outlineVariant),
     focusedBorder: border(c.primary),
+    errorText: errorText,
+    errorMaxLines: 3,
+    errorStyle: TextStyle(fontSize: 12.sp, color: c.fail, height: 1.3),
+    errorBorder: border(c.fail),
+    focusedErrorBorder: border(c.fail),
   );
 }

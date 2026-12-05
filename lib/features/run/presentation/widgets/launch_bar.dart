@@ -8,6 +8,10 @@ import 'package:test_agent_mobile/core/design/tokens/app_palette.dart';
 class LaunchBar extends StatelessWidget {
   final bool canSubmit;
   final bool isSubmitting;
+
+  /// Whether a story / URL was entered: the hint says what's still missing.
+  final bool hasStory;
+  final bool hasUrl;
   final VoidCallback onSubmit;
 
   /// Starting a run needs the server: disabled (with a hint) while offline.
@@ -17,6 +21,8 @@ class LaunchBar extends StatelessWidget {
     super.key,
     required this.canSubmit,
     required this.isSubmitting,
+    required this.hasStory,
+    required this.hasUrl,
     required this.onSubmit,
     this.isOffline = false,
   });
@@ -40,9 +46,13 @@ class LaunchBar extends StatelessWidget {
                     ? LocaleKeys.run_launch_starting
                     : isOffline
                     ? LocaleKeys.run_launch_offline
-                    : canSubmit
-                    ? LocaleKeys.run_launch_ready
-                    : LocaleKeys.run_launch_needStory,
+                    : !hasStory && !hasUrl
+                    ? LocaleKeys.run_launch_needUrlAndStory
+                    : !hasStory
+                    ? LocaleKeys.run_launch_needStory
+                    : !hasUrl
+                    ? LocaleKeys.run_launch_needUrl
+                    : LocaleKeys.run_launch_ready,
               ),
               style: TextStyle(
                 fontSize: 12.sp,

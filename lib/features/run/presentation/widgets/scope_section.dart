@@ -35,6 +35,13 @@ class ScopeSection extends StatelessWidget {
   final ValueChanged<String> onRemoveTarget;
   final void Function(String id, {String? url, String? role}) onTargetChanged;
 
+  /// Focus of the single URL field (focused when its URL is missing).
+  final FocusNode? urlFocus;
+
+  /// What's wrong with the single URL / each target, as translation keys.
+  final String? urlError;
+  final Map<String, String> targetErrors;
+
   const ScopeSection({
     super.key,
     required this.selectedProjectId,
@@ -50,6 +57,9 @@ class ScopeSection extends StatelessWidget {
     required this.onAddTarget,
     required this.onRemoveTarget,
     required this.onTargetChanged,
+    this.urlFocus,
+    this.urlError,
+    this.targetErrors = const {},
   });
 
   @override
@@ -64,15 +74,23 @@ class ScopeSection extends StatelessWidget {
           suffix: context.tr(LocaleKeys.run_scope_optional),
         ),
         projectsAsync.when(
-          data: (result) => ProjectSelector(
-            // Rebuild when the project is set from outside (e.g. project details).
-            key: ValueKey(selectedProjectId),
-            selectedProjectId: selectedProjectId,
-            projects: result.projects
-                .map((p) => (id: p.id, name: p.name))
-                .toList(),
-            onChanged: onProjectChanged,
-          ),
+          data: (result) {
+            final projects = [
+              for (final p in result.projects) (id: p.id, name: p.name),
+            ];
+            // A project that's no longer in the list (deleted elsewhere)
+            // can't be the dropdown's value; the form also drops it.
+            final selected = projects.any((p) => p.id == selectedProjectId)
+                ? selectedProjectId
+                : null;
+            return ProjectSelector(
+              // Rebuild when the project is set from outside (e.g. project details).
+              key: ValueKey(selected),
+              selectedProjectId: selected,
+              projects: projects,
+              onChanged: onProjectChanged,
+            );
+          },
           loading: () => const ProjectSelectorLoading(),
           error: (_, _) => ProjectSelectorError(onRetry: onRetryProjects),
         ),
@@ -92,12 +110,19 @@ class ScopeSection extends StatelessWidget {
                   onAddTarget: onAddTarget,
                   onRemoveTarget: onRemoveTarget,
                   onTargetChanged: onTargetChanged,
+                  targetErrors: targetErrors,
                 )
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     RunFieldLabel(context.tr(LocaleKeys.run_scope_targetUrl)),
-                    TargetUrlInput(controller: urlController),
+                    TargetUrlInput(
+                      controller: urlController,
+                      focusNode: urlFocus,
+                      errorText: urlError == null
+                          ? null
+                          : context.tr(urlError!),
+                    ),
                     SizedBox(height: 14.h),
                     RecentUrls(
                       urls: recentUrls,
